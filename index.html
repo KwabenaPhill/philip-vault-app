@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Philip's Vault v26.4</title>
+<title>Philip's Vault v26.5</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -517,12 +517,17 @@ body[data-pg="settings"] .hdr{display:none}
 .ask-box{background:#141416;border:1px solid #1F2023}
 #fxBtn{left:auto!important;right:16px!important;bottom:108px!important;width:48px!important;height:48px!important;font-size:21px!important;background:#141416!important;border:1px solid #2C2D31!important}
 
+/* v26.5 (Philip, 22 Nov 2026): calmer top pill: one grey icon colour, equal parts, clear labels */
+.hdr-pill{border-color:#26272B!important;background:#141416!important;padding:6px 2px!important}
+.hp-item{flex:1;justify-content:center;gap:4px!important;font-size:12px!important}
+.hp-item .v26-i{font-size:13px!important;color:#8B8F97}
+.hp-sep{background:#2C2D31!important}
 </style>
 </head>
 <body>
 
 <div class="hdr" id="hdr">
-  <div class="hdr-title">Philip's Vault <span class="hdr-ver">v26.4</span></div>
+  <div class="hdr-title">Philip's Vault <span class="hdr-ver">v26.5</span></div>
   <div class="hdr-pill" id="hdrPill"></div>
 </div>
 
@@ -538,15 +543,9 @@ body[data-pg="settings"] .hdr{display:none}
     <div class="summary-box sw-box" id="ibox-making" onclick="setList('making')"><div class="box-label">Making</div><div class="box-val b-orange" id="iMaking">0</div></div>
     <div class="summary-box sw-box" id="ibox-done" onclick="setList('done')"><div class="box-label">Done</div><div class="box-val b-green" id="iDone">0</div></div>
   </div>
-  <div class="idea-cap">
-    <div class="cap-h"><b>Add an idea</b><small>Copy AI reply, then Paste</small></div>
-    <div class="cap-row">
-      <button class="cap-btn cap-idea" onclick="pasteIdea()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>Paste</button>
-      <button class="cap-btn cap-idea2" onclick="openIdeaForm()">Fill it in myself</button>
-    </div>
-  </div>
   <input class="search-input" id="searchI" placeholder="Search your ideas" oninput="renderIdeas()">
   <div class="chips" id="chipsIC"></div>
+  <div class="v26-sec" id="listLabelI">Ideas</div>
   <div id="listIdeas"></div>
 </div>
 
@@ -645,7 +644,7 @@ body[data-pg="settings"] .hdr{display:none}
 <div class="page" id="page-settings">
   <div class="v26-prof">
     <button class="v26-av" id="v26Av" aria-label="Add profile picture" onclick="document.getElementById('v26AvFile').click()">P</button>
-    <div style="flex:1;min-width:0"><b>Philip</b><small>Vault v26.4</small></div>
+    <div style="flex:1;min-width:0"><b>Philip</b><small>Vault v26.5</small></div>
     <button class="v26-lk" id="v26AvRm" onclick="v26RmProfile()" style="display:none">Remove</button>
     <input type="file" id="v26AvFile" accept="image/*" style="display:none" onchange="v26SetProfile(event)">
   </div>
@@ -1018,15 +1017,15 @@ function ringV26(pct,sz){
 function segV26(pct){let h='';for(let k=0;k<4;k++){const f=Math.max(0,Math.min(1,(pct-k*25)/25));h+=`<i><b style="width:${f>0?Math.max(f*100,12):0}%"></b></i>`;}return h;}
 function pillV26(){
   const el=document.getElementById('hdrPill');if(!el)return;
-  const d=new Date(),dt=d.toLocaleDateString('en-GB',{weekday:'short'})+' · '+d.toLocaleDateString('en-GB',{month:'short'})+' '+d.getDate();
+  const d=new Date(),dt=d.toLocaleDateString('en-GB',{weekday:'short'})+' '+d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'});
   let mid,end;
   if(page==='plans'){const n=(DB.plans||[]).length,dn=(DB.plans||[]).filter(p=>p.done).length;
-    mid=`${svgI('flame','am')}<b>${n-dn}</b><span class="hp-lbl">left</span>`;end=`${svgI('ccheck','g')}<b>${dn}/${n}</b>`;}
+    mid=`${svgI('flame')}<b>${n-dn}</b><span class="hp-lbl">left</span>`;end=`${svgI('ccheck')}<b>${dn}/${n}</b><span class="hp-lbl">done</span>`;}
   else if(page==='home'&&DB.mode==='ideas'){const a=DB.ideas||[],dn=a.filter(i=>i.status==='done').length;
-    mid=`${svgI('bulb','am')}<b>${a.filter(i=>i.status!=='done').length}</b><span class="hp-lbl">ideas</span>`;end=`${svgI('ccheck','g')}<b>${dn}/${a.length}</b>`;}
+    mid=`${svgI('bulb')}<b>${a.filter(i=>i.status!=='done').length}</b><span class="hp-lbl">ideas</span>`;end=`${svgI('ccheck')}<b>${dn}/${a.length}</b><span class="hp-lbl">done</span>`;}
   else{const a=DB.items,l=a.filter(i=>i.status==='learned').length;
-    mid=`${svgI('eye','am')}<b>${a.filter(i=>i.status==='vault').length}</b><span class="hp-lbl">to watch</span>`;end=`${svgI('ccheck','g')}<b>${l}/${a.length}</b>`;}
-  el.innerHTML=`<span class="hp-item">${svgI('cal','g')}<b>${dt}</b></span><span class="hp-sep"></span><span class="hp-item">${mid}</span><span class="hp-sep"></span><span class="hp-item">${end}</span>`;
+    mid=`${svgI('eye')}<b>${a.filter(i=>i.status==='vault').length}</b><span class="hp-lbl">to watch</span>`;end=`${svgI('ccheck')}<b>${l}/${a.length}</b><span class="hp-lbl">learned</span>`;}
+  el.innerHTML=`<span class="hp-item">${svgI('cal')}<b>${dt}</b></span><span class="hp-sep"></span><span class="hp-item">${mid}</span><span class="hp-sep"></span><span class="hp-item">${end}</span>`;
 }
 const TABS=[['home','home','Home'],['plans','plans','Plans'],['stats','stats','Stats'],['settings','settings','Settings']];
 function renderNav(){
@@ -1808,9 +1807,10 @@ function renderIdeas(){
   const rows=all.filter(i=>(iFilterC==='All'||i.cls===iFilterC)&&(i.status===iFilterS)
     &&(!q||(i.title+' '+i.who+' '+i.angle+' '+i.cls).toLowerCase().includes(q)))
     .sort((a,b)=>tsOf(b)-tsOf(a));
+  {const ll=document.getElementById('listLabelI');if(ll)ll.textContent=(iFilterS==='idea'?'Ideas':ISTATUS[iFilterS])+' · '+rows.length;}
   document.getElementById('listIdeas').innerHTML=rows.length?rows.map(ideaCard).join('')
     :emptyHTML('💡',iFilterS==='making'?'Nothing being made':iFilterS==='done'?'Nothing done yet':(all.length?'Nothing matches':'No ideas yet'),
-      iFilterS==='making'?'Open an idea and tap Start making it.':iFilterS==='done'?'Finish an idea and tap Mark as done.':'Send a screenshot and link with the word IDEA, then tap Paste.');
+      iFilterS==='making'?'Open an idea and tap Start making it.':iFilterS==='done'?'Finish an idea and tap Mark as done.':'Send a screenshot and link with the word IDEA, then tap + and Paste.');
 }
 async function openIdea(id){
   const i=DB.ideas.find(x=>x.id===id);if(!i)return;
@@ -2499,14 +2499,18 @@ window.addEventListener('load',v26InstShow);
 <button id="addBtn" title="Add a video" onclick="openAdd()">+</button>
 <div id="addSheet" onclick="if(event.target===this)closeAdd()"><div class="in">
   <div class="grab"></div>
-  <h3>Add a video</h3>
+  <h3 id="addTtl">Add a video</h3>
   <small>Copy AI reply, then Paste</small>
-  <button class="cap-btn cap-ai" onclick="closeAdd();pasteNew()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>Paste</button>
-  <button class="cap-btn cap-link" onclick="closeAdd();openForm()">Fill it in myself</button>
+  <button class="cap-btn cap-ai" id="addPaste" onclick="closeAdd();pasteNew()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>Paste</button>
+  <button class="cap-btn cap-link" id="addFill" onclick="closeAdd();openForm()">Fill it in myself</button>
 </div></div>
 <script>
-function updAddBtn(){const b=document.getElementById('addBtn');if(b)b.style.display=(page==='home'&&DB.mode!=='ideas')?'flex':'none';}
-function openAdd(){document.getElementById('addSheet').style.display='block';}
+function updAddBtn(){const b=document.getElementById('addBtn');if(!b)return;b.style.display=page==='home'?'flex':'none';b.title=DB.mode==='ideas'?'Add an idea':'Add a video';}
+function openAdd(){const i=DB.mode==='ideas';
+  document.getElementById('addTtl').textContent=i?'Add an idea':'Add a video';
+  document.getElementById('addPaste').onclick=function(){closeAdd();i?pasteIdea():pasteNew();};
+  document.getElementById('addFill').onclick=function(){closeAdd();i?openIdeaForm():openForm();};
+  document.getElementById('addSheet').style.display='block';}
 function closeAdd(){document.getElementById('addSheet').style.display='none';}
 updAddBtn();
 </script>
@@ -2767,6 +2771,7 @@ function voiceTyping(btn,box,tell){
     where==='into'?t.appendChild(b):t.parentNode.insertBefore(b,t);
   }
   move('listVault','listLabel','before');
+  move('listIdeas','listLabelI','before');
   move('listGroups','grpBtnRow','into','✳ Send to Claude');
 })();
 function v26ShowProfile(){
