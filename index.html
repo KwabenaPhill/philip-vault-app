@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Philip's Vault v26.5</title>
+<title>Philip's Vault v27.0</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
@@ -523,149 +523,143 @@ body[data-pg="settings"] .hdr{display:none}
 .hp-item .v26-i{font-size:13px!important;color:#8B8F97}
 .hp-sep{background:#2C2D31!important}
 </style>
+<style id="v27">
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(./fonts/figtree-latin-wght-normal.woff2) format('woff2')}
+body,button,input,select,textarea{font-family:'Figtree','Inter',system-ui,-apple-system,Roboto,sans-serif!important}
+body{color:#F1F2F4;padding-bottom:86px;font-variant-numeric:tabular-nums}
+.ci{display:block;flex:none}
+.page{position:relative;padding:0}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+button{transition:background-color .16s cubic-bezier(.22,1,.36,1),color .16s,opacity .16s,transform .12s}button:active{transform:scale(.98);filter:none}
+button:focus-visible,[onclick]:focus-visible{outline:2px solid #4ADE80;outline-offset:2px}
+/* bottom bar */
+.bottom-nav{height:66px}.nav-btn{font-family:'Inter',system-ui,sans-serif!important;padding:10px 4px 0}
+#fxBtn{display:none!important}
+/* top line */
+.c-top{position:absolute;z-index:3;left:0;right:0;top:0;height:56px;display:flex;align-items:center;padding:4px 4px 0 16px;color:#fff}
+.c-top>span{margin-left:auto;display:flex}.c-top.st{position:relative}
+.c-ib{width:44px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;padding:0}
+.c-top>.c-ib{margin-left:-12px}
+.c-tab{background:none;border:0;color:rgba(255,255,255,.76);font-size:18px;font-weight:500;height:48px;padding:0;margin-right:18px}.c-tab.on{color:#fff;font-weight:600}
+.c-tt{font-size:22px;font-weight:700}
+.c-dr{display:flex;align-items:center;gap:4px;background:none;border:0;color:#fff;font-size:22px;font-weight:700;height:48px;padding:0}
+/* big picture */
+.c-h{position:relative;height:356px;overflow:hidden;cursor:pointer;margin-bottom:10px}.c-h.ph{height:318px;margin-bottom:6px}
+.c-pic{position:absolute;inset:0;background:#0C0E0D}
+.c-pic .bl{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;object-position:50% 30%;filter:blur(26px) brightness(.55)}
+.c-pic .fg{position:absolute;left:50%;top:0;width:260px;height:100%;margin-left:-130px;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%)}
+.c-pic .wide{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.c-pic.none{background:#10261A;color:#2F6B47;display:flex;align-items:center;justify-content:center;padding-bottom:110px}
+.c-h:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.05) 24%,rgba(0,0,0,.05) 44%,rgba(0,0,0,.84) 70%,#000 94%)}
+.c-t{position:absolute;z-index:2;left:16px;right:16px;bottom:0}
+.c-t h1,.c-dt h1{font-size:23px;line-height:29px;font-weight:700;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.c-t p{font-size:14px;line-height:20px;color:#C9CCD2;margin:4px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-go{width:100%;min-height:46px;border-radius:8px;border:0;background:#F1F2F4;color:#0B0B0C;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;cursor:pointer}.c-go:active{background:#D9DBDF}
+.c-np{padding-top:56px}
+/* rows that slide sideways */
+.c-rh{display:flex;width:100%;justify-content:space-between;align-items:center;padding:0 12px 0 16px;height:44px;background:none;border:0;color:#F1F2F4;text-align:left}.c-rh b{font-size:18px;font-weight:600}.c-rh span{display:flex;align-items:center;gap:2px;color:#A9ADB5;font-size:14px;font-weight:400}
+div.c-rh{padding-right:16px}
+.c-rw,.c-pc,.c-gr{display:flex;gap:10px;padding:0 16px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}.c-rw::-webkit-scrollbar,.c-pc::-webkit-scrollbar,.c-gr::-webkit-scrollbar{display:none}
+.c-po{width:104px;flex:none;background:none;border:0;padding:0;text-align:left;color:#C9CCD2;display:block}
+.c-po img,.c-po .ph{display:flex;width:104px;height:148px;border-radius:8px;object-fit:cover;object-position:50% 22%;background:#17181B;color:#8E939B;align-items:center;justify-content:center}
+.c-po p{font-size:13px;line-height:18px;margin-top:6px;height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.c-pc>div{width:226px;flex:none;height:88px;border-radius:10px;background:#17181B;padding:12px 12px 0 14px;position:relative;cursor:pointer}.c-pc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:20px;font-weight:600;margin-right:36px;overflow-wrap:anywhere}.c-pc p{position:absolute;left:14px;right:14px;bottom:10px;font-size:13px;line-height:18px;color:#A9ADB5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-pc .c-o{position:absolute;right:12px;top:12px}
+.c-o{width:26px;height:26px;border-radius:50%;border:2px solid #7A7F87;flex:none;background:none;padding:0;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}.c-o:after{content:"";position:absolute;inset:-11px}.c-o.on{background:#16A34A;border-color:#16A34A}
+.c-gr button{width:104px;flex:none;background:none;border:0;padding:0;text-align:left;color:#F1F2F4}.c-gr i{display:flex;align-items:center;justify-content:center;width:104px;height:66px;border-radius:10px;background:#17181B;color:#D7DADF}.c-gr b{display:block;font-size:14px;line-height:19px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-gr p{font-size:13px;line-height:18px;color:#A9ADB5}
+/* clean lists */
+.c-ls{padding:0 16px}.c-ls>button,.c-ls>div:not(.pickpanel){display:flex;width:100%;align-items:center;gap:14px;min-height:54px;padding:8px 0;border:0;border-bottom:1px solid #1E2023;background:none;color:#F1F2F4;font-size:16px;font-weight:500;text-align:left}.c-ls>:last-child{border-bottom:0!important}
+.c-ls .ci{color:#A9ADB5}.c-ls small{display:block;font-size:13px;line-height:18px;color:#A9ADB5;font-weight:400}.c-ls>*>span{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:14px;color:#A9ADB5;font-weight:400;text-align:right}.c-ls>*>span i{font-style:normal}
+.c-ls .red,.c-ls .red .ci,.c-2 .red{color:#FF6A62!important}.c-ls>*>div{min-width:0;overflow-wrap:anywhere}
+.c-pl .c-o .ci{color:#fff}.c-pl>button:last-child{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;line-height:21px;min-height:46px}.c-pl small i{font-style:normal}.vi{color:#FF8A83}.c-de .vi span{color:#FF8A83}.c-pl.dn>button:last-child{color:#8E939B}.c-pl .pi{position:relative;flex:none;margin:0}.c-pl .pi img{width:42px;height:42px;border-radius:8px;object-fit:cover;display:block}.c-pl .pi b{position:absolute;right:-5px;bottom:-5px;min-width:18px;height:18px;border-radius:9px;background:#26282C;color:#fff;font-size:11px;line-height:18px;text-align:center}
+.c-se{font-size:18px;font-weight:600;padding:0 16px;margin-top:14px;height:40px;display:flex;align-items:center}
+.c-em{text-align:center;padding:44px 32px 28px}.c-em h3{font-size:19px;font-weight:600}.c-em p{font-size:15px;line-height:22px;color:#A9ADB5;margin:6px 0 18px}
+.c-no{color:#A9ADB5;font-size:14px;line-height:20px}
+.c-note{font-size:13px;line-height:19px;color:#8E939B;padding:0 16px;margin-top:18px}
+.c-pg{display:block;height:4px;border-radius:2px;background:#34373C;margin:4px 0 16px;overflow:hidden}.c-pg s{display:block;height:4px;border-radius:2px;background:#22C55E;min-width:4px}
+/* full pages: See all, video, idea, plan */
+#detailModal,#listModal{height:auto;bottom:66px;background:#000;align-items:stretch;z-index:90}
+#detailModal .modal-box,#listModal .modal-box{max-height:none;height:100%;border-radius:0;border:0;padding:0 0 28px;background:#000;animation:pageIn .22s cubic-bezier(.22,1,.36,1) both;position:relative;overscroll-behavior:contain}
+#listTop{position:sticky;top:0;z-index:4;background:#000}
+.c-q{margin:4px 16px 4px!important;width:calc(100% - 32px)!important;height:46px!important;font-size:16px!important;border-radius:10px!important;background:#17181B!important;border-color:#26282C!important}
+.c-fl{display:flex;gap:20px;padding:0 16px;overflow-x:auto;scrollbar-width:none}.c-fl::-webkit-scrollbar{display:none}.c-fl button{flex:none;height:44px;background:none;border:0;padding:0;font-size:15px;font-weight:500;color:#A9ADB5}.c-fl .on{color:#fff;font-weight:600}
+.c-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;padding:6px 16px 0}.c-g3 .c-po{width:auto}.c-g3 .c-po img,.c-g3 .c-po .ph{width:100%;height:auto;aspect-ratio:104/148}
+#detailBody .c-h{cursor:default;margin:0}
+.c-dt{position:relative;z-index:2;padding:0 16px;margin-top:-116px}.c-dt.np{margin-top:0;padding-top:58px}.c-dt h1{-webkit-line-clamp:6}.c-dt.np h1{font-size:28px;line-height:34px}
+.c-dt p{font-size:14px;line-height:20px;color:#C9CCD2;margin:4px 0 12px}.c-dt p span{cursor:pointer;padding:6px 0}.c-dt p.c-no{margin:10px 0 0}
+.c-ac{display:flex;padding:6px 8px 0}.c-ac button{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13px;color:#C9CCD2;padding:10px 0;background:none;border:0;font-weight:400}.c-ac .on{color:#4ADE80}
+.c-les{padding:10px 16px 0}.c-les .vt-mic{margin-top:-2px}
+.c-tap{padding:0 16px;cursor:text;min-height:28px}.c-ul{padding-left:18px;font-size:15px;line-height:22px;color:#DDE0E4}.c-ul li{margin-bottom:7px;padding-left:2px}.c-ul li::marker{color:#22C55E}
+.c-tx{font-size:15px;line-height:23px;color:#DDE0E4;white-space:pre-wrap;overflow-wrap:anywhere}.c-lk{color:#A9ADB5}
+.c-de>button,.c-de>div:not(.pickpanel){min-height:48px}
+.pickpanel{background:#17181B;border:0;border-radius:10px;padding:12px;margin:8px 0 12px}.pickpanel .k{display:none}.pickpanel .chip{height:38px;border-radius:8px;background:#26282C;border:0;color:#D7DADF;font-size:14px;font-weight:500}.pickpanel .chip.on{background:#F1F2F4!important;color:#0B0B0C!important}
+.big-shot{display:block;width:calc(100% - 32px);max-height:none;margin:0 16px 8px;border:0;border-radius:10px;background:#0D0E0F}
+.c-2{display:flex;gap:8px;padding:0 16px 18px}.c-2 button{flex:1;height:44px;border-radius:8px;border:0;background:#17181B;color:#F1F2F4;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+/* stats */
+.c-h.sh{height:264px;cursor:default;margin:0}.c-h.sh.nw{height:190px;background:#0C0E0D}.c-h.sh:after{background:linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.25) 34%,rgba(0,0,0,.82) 72%,#000 98%)}
+.c-wl{position:absolute;left:-46px;top:-34px;width:480px;display:flex;flex-wrap:wrap;gap:8px;transform:rotate(-8deg);opacity:.62}.c-wl img{width:92px;height:128px;border-radius:8px;object-fit:cover;object-position:50% 22%}
+.c-t h1.big{font-size:34px;line-height:40px}.c-t .c-pg{margin:0 0 8px}
+.c-nu{display:flex;padding:0 16px;margin:12px 0 4px}.c-nu div{flex:1}.c-nu b{display:block;font-size:26px;line-height:32px;font-weight:700}.c-nu span{font-size:14px;color:#A9ADB5}
+.c-ba>div{min-height:48px!important}.c-ba em{font-style:normal;width:92px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c-ba u{flex:1;height:4px;border-radius:2px;background:#26282C;text-decoration:none}.c-ba s{display:block;height:4px;border-radius:2px;background:#8E939B}.c-ba .top s{background:#22C55E}.c-ba>div>span{width:26px;justify-content:flex-end;font-size:15px;color:#F1F2F4}
+/* settings */
+.c-pf{padding:60px 16px 0;text-align:center}.c-pf h1{font-size:25px;line-height:32px;font-weight:700;margin-top:10px}.c-pf p{font-size:14px;line-height:20px;color:#A9ADB5;margin:2px 0 16px}.c-pf .c-bk{margin:10px 0 6px;font-size:13px}
+.c-pf .v26-av{width:92px;height:92px;font-size:38px;font-weight:600;background:#15803D;display:block;margin:0 auto}.v26-cam{width:32px;height:32px;background:#26282C;border:3px solid #000;color:#fff;font-size:15px}.c-pf .v26-lk{display:block;margin:4px auto 0;color:#A9ADB5;font-size:13px;height:32px}
+#v26Inst:not([style*="none"]){display:flex!important}
+/* sheets and forms */
+#menuModal .modal-box{background:#17181B;border:0;border-radius:20px 20px 0 0;padding:10px 4px 18px;animation:sheetUp .28s cubic-bezier(.22,1,.36,1) both}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.modal-overlay{background:rgba(0,0,0,.66)}
+.c-gb{width:36px;height:4px;border-radius:2px;background:#43474D;margin:0 auto 8px}#menuBody h3{font-size:18px;font-weight:600;padding:6px 16px 4px}
+#menuBody .c-ls>button{min-height:58px;border-color:#26282C}#menuBody .c-ls .ci{color:#D7DADF}#menuBody .c-ls .on{color:#fff}#menuBody .on span .ci{color:#4ADE80}
+#formModal .modal-box,#ideaModal .modal-box,#planModal .modal-box,#pasteModal .modal-box,.ask-box{background:#17181B;border:0}
+.modal-title{font-size:20px;font-weight:700}.modal-label{font-size:14px;color:#C9CCD2;font-weight:500;margin-bottom:6px}.hint{font-size:13px;color:#A9ADB5}
+.modal-input,.file-btn{background:#0D0E0F;border:1px solid #2C2F34;border-radius:8px;font-size:16px;color:#F1F2F4;min-height:46px}.file-btn{border-style:solid;color:#D7DADF;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+.modal-input:focus,.search-input:focus{border-color:#8E939B!important}
+.pick{height:40px;border-radius:8px;background:#26282C;border:0;color:#D7DADF;font-size:14px;font-weight:500;padding:0 13px}.pick.on{background:#F1F2F4!important;color:#0B0B0C!important}
+.ai-strip{background:#202226!important;border:0!important;border-radius:10px}.ai-strip .t{color:#C9CCD2!important;font-size:14px;font-weight:500}
+.btn-half,.btn-cancel,.btn-danger{min-height:44px;border-radius:8px!important;border:0!important;background:#2C2F34!important;color:#F1F2F4!important;font-size:15px;font-weight:500!important}.btn-danger{color:#FF6A62!important}
+.btn-half .ci{display:inline-block;vertical-align:-4px;margin-right:7px}
+.btn-save,.btn-save.yellow{min-height:46px;border-radius:8px;background:#F1F2F4!important;color:#0B0B0C!important;font-size:16px;font-weight:600}
+.ed-save{border-radius:8px;background:#F1F2F4;color:#0B0B0C;font-size:14px;font-weight:600;min-height:40px}.ed-tip{font-size:13px;color:#A9ADB5}.ed-wrap .modal-input{font-weight:400;line-height:22px;letter-spacing:0}
+.vt-mic{border:0!important;border-radius:8px!important;background:#2C2F34!important;min-height:40px;font-weight:500!important;font-size:14px!important;color:#F1F2F4!important}.vt-mic.rec{background:#B3352B!important}
+.toast{background:#2C2F34;border:0;font-weight:500;font-size:14px;bottom:84px;border-radius:12px}.t-undo{border:0;color:#4ADE80;font-weight:600;font-size:14px;min-height:32px}
+.ask-box h3{font-size:19px;font-weight:600}.ask-box p{font-size:14px;color:#A9ADB5}
+/* Fix notes */
+body #fxSheet .in{background:#17181B;font-family:'Figtree',system-ui,sans-serif}body #fxSheet button.b{background:#2C2F34;border:0;border-radius:8px;font:500 15px 'Figtree',sans-serif!important;min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px}body #fxSheet button.main{background:#F1F2F4;color:#0B0B0C;font-weight:600}body #fxSheet button.rec{background:#B3352B}body #fxSheet textarea{border-radius:8px;border-color:#2C2F34;background:#0D0E0F;font:16px/1.45 'Figtree',sans-serif}body #fxSheet h3{font-size:20px;font-weight:700}body #fxSheet .note .x .ci{margin:4px}
+body #fxSheet .muted{color:#A9ADB5}
+::placeholder{color:#8E939B!important;opacity:1}
+.c-dt+.c-rh{margin-top:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-<div class="hdr" id="hdr">
-  <div class="hdr-title">Philip's Vault <span class="hdr-ver">v26.5</span></div>
-  <div class="hdr-pill" id="hdrPill"></div>
-</div>
-
-<div class="mode-sw">
-  <button class="mode-btn l on" id="mode-learn" onclick="setMode('learn')"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Learn<span class="mode-n" id="modeLearnN">0</span></button>
-  <button class="mode-btn i" id="mode-ideas" onclick="setMode('ideas')"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Ideas<span class="mode-n" id="modeIdeasN">0</span></button>
-</div>
-
-<div class="page active" id="page-home">
-<div id="ideasHome" style="display:none">
-  <div class="summary-grid">
-    <div class="summary-box sw-box" id="ibox-idea" onclick="setList('idea')"><div class="box-label">Ideas</div><div class="box-val b-yellow" id="iIdea">0</div></div>
-    <div class="summary-box sw-box" id="ibox-making" onclick="setList('making')"><div class="box-label">Making</div><div class="box-val b-orange" id="iMaking">0</div></div>
-    <div class="summary-box sw-box" id="ibox-done" onclick="setList('done')"><div class="box-label">Done</div><div class="box-val b-green" id="iDone">0</div></div>
-  </div>
-  <input class="search-input" id="searchI" placeholder="Search your ideas" oninput="renderIdeas()">
-  <div class="chips" id="chipsIC"></div>
-  <div class="v26-sec" id="listLabelI">Ideas</div>
-  <div id="listIdeas"></div>
-</div>
-
-<div id="learnHome">
-  <div class="v26-prog" hidden>
-    <div class="v26-ring" id="clearRing"></div>
-    <div class="v26-pi"><h3>Vault cleared</h3><p id="clearSub">Nothing saved yet</p><div class="v26-seg" id="clearSeg"></div></div>
-    <span id="clearTxt" hidden></span><span id="clearBar" hidden></span>
-  </div>
-  <div class="summary-grid">
-    <div class="summary-box sw-box" id="lbox-vault" onclick="setList('vault')"><div class="box-label">To watch</div><div class="box-val" id="sVault">0</div></div>
-    <div class="summary-box sw-box" id="lbox-watching" onclick="setList('watching')"><div class="box-label">Watching</div><div class="box-val" id="sWatch">0</div></div>
-    <div class="summary-box sw-box" id="lbox-learned" onclick="setList('learned')"><div class="box-label">Learned</div><div class="box-val" id="sLearn">0</div></div>
-  </div>
-  <div id="upNext"></div>
-
-  <div class="v26-srch">
-    <input class="search-input" id="search" placeholder="Search title, creator or keyword" oninput="render()">
-    <button class="v26-sort" id="srtCycle" onclick="setSort(sortBy==='new'?'old':sortBy==='old'?'pri':'new')"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span id="srtLbl">Newest</span></button>
-    <span hidden><span id="srt-new"></span><span id="srt-old"></span><span id="srt-pri"></span></span>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="v26-sec" id="listLabel">To watch</div>
-  <div id="listVault"></div>
-</div>
-</div>
-
-<div class="page" id="page-stats">
-  <div class="v26-prog">
-    <div class="v26-ring" id="stRing"></div>
-    <div class="v26-pi"><h3>Turned into lessons</h3><p id="stSub">Nothing saved yet</p><div class="v26-seg" id="stSeg"></div></div>
-    <span id="stPct" hidden></span>
-  </div>
-  <div class="summary-grid">
-    <div class="summary-box"><div class="box-label">Applied</div><div class="box-val" id="stApplied">0</div></div>
-    <div class="summary-box mid"><div class="box-label">Quick wins</div><div class="box-val" id="stQuick">0</div></div>
-    <div class="summary-box"><div class="box-label">Saved total</div><div class="box-val" id="stTotal">0</div></div>
-  </div>
-  <div class="v26-sec">By class</div>
-  <div class="card" style="padding:4px 14px"><div id="stClasses"></div></div>
-  <div class="v26-sec">Ideas and plans</div>
-  <div class="summary-grid">
-    <div class="summary-box"><div class="box-label">Ideas</div><div class="box-val" id="stIdeas2">0</div></div>
-    <div class="summary-box mid"><div class="box-label">Plans done</div><div class="box-val" id="stPlans2">0</div></div>
-    <div class="summary-box"><div class="box-label">Plans left</div><div class="box-val" id="stPlansLeft">0</div></div>
-  </div>
-  <div class="v26-sec">By creator</div>
-  <div class="card" style="padding:4px 14px"><div id="stCreators"></div></div>
-</div>
-
-<div class="page" id="page-plans">
-  <div id="plansHome">
-    <div class="v26-two" hidden>
-      <div class="v26-mini"><div class="v26-ring" id="pRing"></div><div><b>Cleared</b><small id="pClearTxt">0 of 0</small></div></div>
-      <div class="v26-mini"><span class="v11-ti am" style="width:50px;height:50px;border-radius:14px;font-size:22px"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2-2.96 0-7-1-8 0 3.04-1.77 4.74-3 6-1.23 1.26-2 3.24-2 5a6 6 0 1 0 12 0c0-1.53-1.06-3.94-2-5-1.79 3-2.79 3-4 2z"/></svg></span><div><b class="big" id="pWeek">0</b><small>this week</small></div></div>
-      <span id="pClearBar" hidden></span>
-    </div>
-    <div class="summary-grid">
-      <div class="summary-box sw-box" id="pbox-groups" onclick="setPlanView('groups')"><div class="box-label">Groups</div><div class="box-val" id="pGroups">0</div></div>
-      <div class="summary-box sw-box" id="pbox-left" onclick="setPlanView('left')"><div class="box-label">Left</div><div class="box-val" id="pLeft">0</div></div>
-      <div class="summary-box sw-box" id="pbox-done" onclick="setPlanView('done')"><div class="box-label">Done</div><div class="box-val" id="pDone">0</div></div>
-    </div>
-    <div class="plan-cap">
-      <div class="cap-h"><b>Add a plan</b><small>Copy AI reply, then Paste</small></div>
-      <div class="cap-row">
-        <button class="cap-btn cap-plan" onclick="pastePlan()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>Paste</button>
-        <button class="cap-btn cap-plan2" onclick="openPlanForm(null)">Fill it in myself</button>
-      </div>
-    </div>
-    <div id="pvGroups">
-      <div class="v26-btnrow" id="grpBtnRow"><button class="add-btn" onclick="newGroup()">+ New group</button></div>
-      <div class="v26-sec" id="grpLabel">Your groups</div>
-      <div id="listGroups"></div>
-    </div>
-    <div id="pvList" style="display:none">
-      <input class="search-input" id="searchP" placeholder="Search plans left to do" oninput="renderPlans()">
-      <div class="sort-row" id="pSortRow"></div>
-      <div class="chips" id="pChips"></div>
-      <div id="listAllPlans"></div>
-    </div>
-  </div>
-  <div id="planGroupView" style="display:none">
-    <button class="btn-half" style="width:100%;margin-bottom:10px;height:42px" onclick="closeGroupView()">‹ All groups</button>
-    <div id="groupHead"></div>
-    <div class="plan-cap">
-      <div class="cap-h"><b>Add a plan</b><small>Copy AI reply, then Paste</small></div>
-      <div class="cap-row">
-        <button class="cap-btn cap-plan" onclick="pastePlan()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>Paste</button>
-        <button class="cap-btn cap-plan2" onclick="openPlanForm(null)">Fill it in myself</button>
-      </div>
-    </div>
-    <div id="listPlans"></div>
-  </div>
-</div>
-
+<!-- v27 (Philip, 25 Dec 2026): Cinema style. Big picture on top, rows that slide sideways, everything else behind the 3 dots. Same data, same storage. -->
+<div class="page active" id="page-home"></div>
+<div class="page" id="page-plans"></div>
+<div class="page" id="page-stats"></div>
 <div class="page" id="page-settings">
-  <div class="v26-prof">
+  <div class="c-top"><b class="c-tt">Settings</b><span><button class="c-ib" aria-label="More" onclick="menuFix()"><svg class="ci" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="12" cy="5" r="1" /><circle cx="12" cy="19" r="1" /></svg></button></span></div>
+  <div class="c-pf">
     <button class="v26-av" id="v26Av" aria-label="Add profile picture" onclick="document.getElementById('v26AvFile').click()">P</button>
-    <div style="flex:1;min-width:0"><b>Philip</b><small>Vault v26.5</small></div>
-    <button class="v26-lk" id="v26AvRm" onclick="v26RmProfile()" style="display:none">Remove</button>
+    <button class="v26-lk" id="v26AvRm" onclick="v26RmProfile()" style="display:none">Remove picture</button>
     <input type="file" id="v26AvFile" accept="image/*" style="display:none" onchange="v26SetProfile(event)">
+    <h1>Philip</h1><p id="v26Lib">checking</p>
+    <button class="c-go" onclick="exportData()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Download backup</button>
+    <p class="c-bk" id="v26Bk">Never downloaded</p>
   </div>
-  <button class="v26-inst" id="v26Inst" style="display:none" onclick="v26Install()"><span class="v11-ti gr" style="background:#16A34A;color:#fff"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>Install Vault</b><small id="v26InstSub">Put Vault on your home screen</small></span><span class="s99-chev">›</span></button>
-  <div class="v26-grid">
-    <div class="v26-tile"><span class="v11-ti vi"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg></span><b>Storage</b><small id="stoTxt">checking</small></div>
-    <div class="v26-tile"><span class="v11-ti bl"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="15.5" cy="9.5" r="1.5"/><path d="M3.5 16l5-5 4.5 4.5 2.5-2.5 5 5"/></svg></span><b>Screenshots</b><small id="stoShots">checking</small></div>
-    <div class="v26-tile"><span class="v11-ti gr"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><b>Text</b><small id="stoNote">checking</small></div>
-    <button class="v26-tile" onclick="askPersist()"><span class="v11-ti gr"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v6c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Protected</b><small id="persistState">checking</small></button>
-    <div class="v26-tile wide"><span class="v11-ti am"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg></span><span style="flex:1;min-width:0"><b>Your library</b><small id="v26Lib">checking</small></span></div>
+  <div class="c-ls">
+    <button id="v26Inst" style="display:none" onclick="v26Install()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><div>Install Vault<small id="v26InstSub">Put Vault on your home screen</small></div><span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <button onclick="document.getElementById('impFile').click()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Restore a backup<span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <button onclick="askPersist()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>Protected storage<span><i id="persistState">checking</i><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <div><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>Storage<span id="stoTxt">checking</span></div>
+    <div><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>Screenshots<span id="stoShots">checking</span></div>
+    <div><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>Text<span id="stoNote">checking</span></div>
+    <button class="red" onclick="wipeAll()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Clear data<span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
   </div>
-  <span id="stoPct" hidden></span><span id="stoBar" hidden></span>
-  <div class="s99-card s99-backup">
-    <div class="s99-bh"><span class="s99-ic" style="color:#16A34A"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg></span><span class="s99-tx"><b>Backup</b><small id="v26Bk">Never downloaded</small></span></div>
-    <div class="s99-bb"><button onclick="exportData()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg> Download</button><button onclick="document.getElementById('impFile').click()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M4 20h16"/></svg> Restore</button></div>
-    <input type="file" id="impFile" accept="application/json" style="display:none" onchange="importData(event)">
-  </div>
-  <div class="s99-card s99-red">
-    <button class="s99-row" onclick="wipeAll()"><span class="s99-ic" style="color:#FF453A;background:#2A1214"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 13h11l1-13M9 7V4h6v3"/></svg></span><span class="s99-tx"><b style="color:#FF453A">Clear data</b></span><span class="s99-chev">›</span></button>
-  </div>
-  <p class="v26-note">Everything lives inside Chrome on this phone. Download a backup every Sunday and keep it in Google Drive: it is the only copy that survives a wipe.</p>
+  <span id="stoPct" hidden></span>
+  <input type="file" id="impFile" accept="application/json" style="display:none" onchange="importData(event)">
+  <p class="c-note">Everything lives inside Chrome on this phone. Download a backup every Sunday and keep it in Google Drive: it is the only copy that survives a wipe.</p>
+  <p class="c-note">Vault <span class="ver">v27.0</span></p>
 </div>
 
 <div class="bottom-nav" id="nav"></div>
@@ -678,7 +672,7 @@ body[data-pg="settings"] .hdr{display:none}
       <div class="t">Fill this in from a copied AI reply</div>
       <div style="display:flex;gap:7px">
         <button class="btn-half purple" style="margin:0" onclick="copyPrompt()">Copy prompt</button>
-        <button class="btn-half purple" style="margin:0" onclick="pasteIntoForm()">📋 Paste</button>
+        <button class="btn-half purple" style="margin:0" onclick="pasteIntoForm()"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h8" /><path d="M16 4h2a2 2 0 0 1 2 2v2.37" /><path d="m17 17 3-3-3-3" /><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" /><rect x="8" y="2" width="8" height="4" rx="1" /></svg>Paste</button>
       </div>
       <div class="btn-row" id="linkCopyRow" style="display:none;margin-top:7px">
         <button class="btn-half blue" style="margin:0" onclick="copyLink(this.parentNode.getAttribute('data-id'))">Copy link</button>
@@ -716,7 +710,7 @@ body[data-pg="settings"] .hdr{display:none}
     <label class="modal-label">Why you saved it</label>
     <textarea class="modal-input" id="fWhy" placeholder="One line so future you remembers"></textarea>
     <label class="modal-label">Screenshot</label>
-    <button class="file-btn" onclick="document.getElementById('fImg').click()">📷 Choose screenshot</button>
+    <button class="file-btn" onclick="document.getElementById('fImg').click()"><svg class="ci" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg>Choose screenshot</button>
     <input type="file" id="fImg" accept="image/*" style="display:none">
     <img class="preview" id="preview" alt="">
     <div class="modal-btns">
@@ -731,7 +725,7 @@ body[data-pg="settings"] .hdr{display:none}
     <div class="modal-title" id="iFormTitle">Save an idea</div>
     <div class="ai-strip" style="background:#2A230D;border-color:#4A3F1A">
       <div class="t" style="color:#FFD60A">Fill this in from a copied AI reply</div>
-      <button class="btn-half yellow" style="width:100%;margin:0" onclick="pasteIntoIdeaForm()">📋 Paste</button>
+      <button class="btn-half yellow" style="width:100%;margin:0" onclick="pasteIntoIdeaForm()"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h8" /><path d="M16 4h2a2 2 0 0 1 2 2v2.37" /><path d="m17 17 3-3-3-3" /><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" /><rect x="8" y="2" width="8" height="4" rx="1" /></svg>Paste</button>
     </div>
     <label class="modal-label">The idea</label>
     <input class="modal-input" id="iName" placeholder="Your idea in one line">
@@ -746,7 +740,7 @@ body[data-pg="settings"] .hdr{display:none}
     <label class="modal-label">What makes it a good idea</label>
     <textarea class="modal-input" id="iAngle" style="min-height:110px" placeholder="One point per line"></textarea>
     <label class="modal-label">Screenshot</label>
-    <button class="file-btn" onclick="document.getElementById('iImg').click()">📷 Choose screenshot</button>
+    <button class="file-btn" onclick="document.getElementById('iImg').click()"><svg class="ci" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg>Choose screenshot</button>
     <input type="file" id="iImg" accept="image/*" style="display:none">
     <img class="preview" id="iPreview" alt="">
     <div class="modal-btns">
@@ -764,7 +758,7 @@ body[data-pg="settings"] .hdr{display:none}
       <div class="t" style="color:#32ADE6">Fill this in from a copied AI reply</div>
       <div style="display:flex;gap:7px">
         <button class="btn-half blue" style="margin:0" onclick="copyPlanPrompt()">Copy prompt</button>
-        <button class="btn-half blue" style="margin:0" onclick="pastePlanIntoForm()">📋 Paste</button>
+        <button class="btn-half blue" style="margin:0" onclick="pastePlanIntoForm()"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h8" /><path d="M16 4h2a2 2 0 0 1 2 2v2.37" /><path d="m17 17 3-3-3-3" /><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" /><rect x="8" y="2" width="8" height="4" rx="1" /></svg>Paste</button>
       </div>
     </div>
     <label class="modal-label">Group</label>
@@ -779,7 +773,7 @@ body[data-pg="settings"] .hdr{display:none}
     <label class="modal-label">Importance</label>
     <div class="pick-row" id="pfPicks"></div>
     <label class="modal-label">Screenshots</label>
-    <button class="file-btn" onclick="pickPlanFormShot()">📷 Add a screenshot</button>
+    <button class="file-btn" onclick="pickPlanFormShot()"><svg class="ci" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg>Add a screenshot</button>
     <div class="shots" id="pfShots"></div>
     <div class="hint" id="pfShotHint" style="margin:8px 0 0;display:none">Tap a screenshot to remove it.</div>
     <div class="modal-btns" style="margin-top:14px">
@@ -789,8 +783,9 @@ body[data-pg="settings"] .hdr{display:none}
   </div>
 </div>
 
+<div class="modal-overlay" id="listModal"><div class="modal-box"><div id="listTop"></div><div id="listGrid"></div></div></div>
 <div class="modal-overlay" id="detailModal"><div class="modal-box" id="detailBody"></div></div>
-<div class="modal-overlay" id="timeModal"><div class="modal-box" id="timeBody"></div></div>
+<div class="modal-overlay" id="menuModal"><div class="modal-box" id="menuBody"></div></div>
 <div class="modal-overlay" id="pasteModal">
   <div class="modal-box">
     <div class="modal-title">Paste the reply</div>
@@ -1007,6 +1002,8 @@ const IC={
   dumb:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
   chev:'<path d="M9 6l6 6-6 6"/>'
 };
+/* v27 icons: Lucide (ISC licence) */
+const CI={"search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />", "plus": "<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />", "dots": "<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"12\" cy=\"5\" r=\"1\" /><circle cx=\"12\" cy=\"19\" r=\"1\" />", "back": "<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />", "hammer": "<path d=\"m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9\" /><path d=\"m18 15 4-4\" /><path d=\"m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5\" />", "send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /><path d=\"M20.7 3.3 9.34 14.66\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />", "sort": "<path d=\"m21 16-4 4-4-4\" /><path d=\"M17 20V4\" /><path d=\"m3 8 4-4 4 4\" /><path d=\"M7 4v16\" />", "chevD": "<path d=\"m6 9 6 6 6-6\" />", "chevR": "<path d=\"m9 18 6-6-6-6\" />", "cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /><path d=\"M22 10v6\" /><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "cam": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />", "trash": "<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "undo": "<path d=\"M9 14 4 9l5-5\" /><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\" />", "down": "<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />", "up": "<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />", "db": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5v14a9 3 0 0 0 18 0V5\" /><path d=\"M3 12a9 3 0 0 0 18 0\" />", "pic": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "file": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />", "circ": "<circle cx=\"12\" cy=\"12\" r=\"10\" />", "bulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /><path d=\"M9 18h6\" /><path d=\"M10 22h4\" />", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\" /><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\" /><path d=\"m9 15 6-6\" />", "paste": "<path d=\"M12 14h8\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v2.37\" /><path d=\"m17 17 3-3-3-3\" /><path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37\" /><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\" />", "stop": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "mic": "<path d=\"M12 19v3\" /><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />", "x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\" /><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />", "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />", "layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />", "cpu": "<path d=\"M12 20v2\" /><path d=\"M12 2v2\" /><path d=\"M17 20v2\" /><path d=\"M17 2v2\" /><path d=\"M2 12h2\" /><path d=\"M2 17h2\" /><path d=\"M2 7h2\" /><path d=\"M20 12h2\" /><path d=\"M20 17h2\" /><path d=\"M20 7h2\" /><path d=\"M7 20v2\" /><path d=\"M7 2v2\" /><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" />", "brief": "<path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "clap": "<path d=\"m12.296 3.464 3.02 3.956\" /><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" /><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /><path d=\"m6.18 5.276 3.1 3.899\" />", "brain": "<path d=\"M12 18V5\" /><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\" /><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\" /><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\" /><path d=\"M18 18a4 4 0 0 0 2-7.465\" /><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\" /><path d=\"M6 18a4 4 0 0 1-2-7.465\" /><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\" />", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" /><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />", "heart": "<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />", "tools": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />", "ball": "<path d=\"M11 7a16 16 20 0 1 10.98 4.362\" /><path d=\"M12 12a13 13 0 0 1-8.66 5\" /><path d=\"M16.83 13.634a16 16 0 0 1-9.267 7.328\" /><path d=\"M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10\" /><path d=\"M8.17 15.366a16 16 0 0 1-1.713-11.69\" /><circle cx=\"12\" cy=\"12\" r=\"10\" />", "book": "<path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />", "dumb": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /><path d=\"m2.5 21.5 1.4-1.4\" /><path d=\"m20.1 3.9 1.4-1.4\" /><path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /><path d=\"m9.6 14.4 4.8-4.8\" />"};
 function svgI(k,cls){return `<svg class="v26-i${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;}
 const CLS_IC={Tech:['cpu','bl'],Business:['brief','ye'],Content:['movie','pk'],Mindset:['brain','am'],Money:['coin','gr'],Health:['heart','re'],Skills:['tools','vi'],Other:['dots','']};
 function clsBox(c){const x=CLS_IC[c]||CLS_IC.Other;return `<span class="v11-ti ${x[1]}">${svgI(x[0])}</span>`;}
@@ -1028,31 +1025,12 @@ function pillV26(){
   el.innerHTML=`<span class="hp-item">${svgI('cal')}<b>${dt}</b></span><span class="hp-sep"></span><span class="hp-item">${mid}</span><span class="hp-sep"></span><span class="hp-item">${end}</span>`;
 }
 const TABS=[['home','home','Home'],['plans','plans','Plans'],['stats','stats','Stats'],['settings','settings','Settings']];
+function navGo(k){['menuModal','detailModal','listModal'].forEach(m=>{if(isOpen(m))closeModal(m);});go(k);}
 function renderNav(){
   document.getElementById('nav').innerHTML=TABS.map(([k,ic,lab])=>
-    `<button class="nav-btn ${k===page?'active':''}" onclick="go('${k}')"><span class="nav-icon">${svgI(ic)}</span>${lab}<span class="nav-dot"></span></button>`).join('');
+    `<button class="nav-btn ${k===page?'active':''}" onclick="navGo('${k}')"><span class="nav-icon">${svgI(ic)}</span>${lab}<span class="nav-dot"></span></button>`).join('');
   document.body.dataset.pg=page;pillV26();
 }
-function go(p){
-  if(planGroup||LAYERS.some(l=>l.id==='group')){planGroup=null;dropLayer('group');}
-  if(p==='plans'){planView='groups';pGroupF='All';pSort='pri';}
-  page=p;
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelector('.mode-sw').style.display=(p==='home')?'flex':'none';
-  if(typeof updAddBtn==='function')updAddBtn();
-  renderNav();window.scrollTo(0,0);
-  if(p==='plans')renderPlans();
-  else if(p==='settings'){renderStorage();render();}
-  else render();
-}
-function setList(k){
-  if(DB.mode==='ideas')iFilterS=k; else listTab=k;
-  DB.mode==='ideas'?renderIdeas():render();
-  window.scrollTo(0,0);
-}
-function setSort(s){sortBy=s;['new','old','pri'].forEach(x=>document.getElementById('srt-'+x).classList.toggle('on',x===s));render();}
-
 /* ---- clipboard ---- */
 /* Reads the copied AI reply. If Chrome blocks the clipboard, an in-app paste screen opens.
    Returns the text, or null if cancelled. */
@@ -1277,130 +1255,167 @@ function copyAll(id){copyText(fullText(DB.items.find(x=>x.id===id)),'Whole entry
 /* ---- render ---- */
 function tsOf(i){if(i.ts)return i.ts;const m=/^v(\d{13})/.exec(i.id||'');if(m)return +m[1];return Date.parse(i.added)||0;}
 function thumbOf(i){return i.thumb||THUMBS[i.id]||'';}
-function cardHTML(i){
-  const c=CLS_COLOR[i.cls]||'#8A8A8A';
-  const th=thumbOf(i);
-  const bare=(!i.learn&&(!i.tags||!i.tags.length));
-  const lrn=i.status==='learned';
-  return `<div class="v-card ${lrn?'learned':''} ${bare?'bare':''}" onclick="pickOpen=null;openDetail('${i.id}')">
-    <div class="vc-top">
-      ${th?`<img class="thumb" src="${th}" alt="">`:`<div class="thumb-ph">${svgI('play')}</div>`}
-      <div class="v-meta">
-        <span class="vc-tag ${lrn?'done':''}">${lrn?svgI('check')+' Learned':esc(i.cls)+' · '+esc(i.source)}</span>
-        <div class="v-title">${esc(i.title)}</div>
-        ${i.who?`<div class="v-who">${esc(i.who)}</div>`:''}
-        ${(i.tags&&i.tags.length)?`<div class="v-tags">${esc(i.tags.join(' · '))}</div>`:''}
-      </div>
-    </div>
-    <div class="vc-bot">
-      <span class="vc-chip">${svgI('clock')}${esc(i.len)}</span>
-      ${i.pri!=='Normal'&&!lrn?`<span class="vc-imp ${i.pri==='Very Important'?'vi':'im'}">${i.pri.toUpperCase()}</span>`:''}
-      ${i.applied?`<span class="vc-imp ok">APPLIED</span>`:''}
-      ${bare?`<span class="vc-imp ai">NEEDS AI</span>`:''}
-      <button class="vc-ck ${lrn?'on':''}" aria-label="${lrn?'Learned':'Open to log as learned'}" onclick="event.stopPropagation();pickOpen=null;openDetail('${i.id}')">${svgI('check')}</button>
-    </div>
-  </div>`;
+/* ================= v27 CINEMA VIEWS (Philip, 25 Dec 2026) =================
+   Only what is drawn on the screen. Saving, pasting, backup and the forms are the same as before. */
+/* emoji in a saved name is only hidden on the screen; the saved name is not changed */
+const NOEMO=/(?:[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{2300}-\u{23FF}\u{25B6}\u{25C0}\u{E0020}-\u{E007F}]|[\u{FE0F}\u{200D}\u{20E3}])+[ \t]*/gu;
+function noEmo(s){const a=String(s==null?'':s),b=a.replace(NOEMO,'').replace(/[ \t]+$/gm,'');return b.trim()?b:a;}
+function tx(s){return esc(noEmo(s));}
+function cI(k,z,w){return `<svg class="ci" width="${z||22}" height="${z||22}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CI[k]||''}</svg>`;}
+function cPlay(z){return `<svg class="ci" width="${z||18}" height="${z||18}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.2-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg>`;}
+const CLS_CI={Tech:'cpu',Business:'brief',Content:'clap',Mindset:'brain',Money:'wallet',Health:'heart',Skills:'tools',Other:'layers'};
+const VNAME={vault:'To watch',watching:'Watching',learned:'Learned',all:'All videos'};
+const INAME={idea:'Ideas',making:'Making',done:'Done',all:'All ideas'};
+const SORTN={new:'Newest',old:'Oldest',pri:'Importance'};
+let LS={kind:'v',st:'vault',f:'All',q:'',search:false}, gSort='pri', curShots=[], heroTok=0;
+function niceDate(s){const d=new Date(String(s||'')+'T00:00:00');return isNaN(d)?(s||''):d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'})+' '+d.getFullYear();}
+function ib(k,lab,js){return `<button class="c-ib" aria-label="${lab}" onclick="${js}">${cI(k,k==='plus'?24:22)}</button>`;}
+function rowHead(t,n,js){return js?`<button class="c-rh" onclick="${js}"><b>${t}</b><span>${n}${cI('chevR',18)}</span></button>`:`<div class="c-rh"><b>${t}</b><span>${n}</span></div>`;}
+/* big picture: soft background + the sharp picture in the middle. The small copy shows at once, the full one replaces it. */
+function heroPic(src,cls){return src?`<div class="c-pic"><img class="bl" src="${src}" alt=""><img class="fg" src="${src}" alt=""></div>`:`<div class="c-pic none">${cls?cI(cls,120,1):''}</div>`;}
+async function heroFull(id,root){const t=++heroTok;const f=await idbGet('images',id);if(!f||t!==heroTok)return;const el=root.querySelector('.c-pic .fg');if(el)el.src=f;}
+function poster(id,src,title,ic,js,done){return `<button class="c-po" onclick="${js}">${src?`<img src="${src}" alt="" loading="lazy">`:`<i class="ph">${cI(ic,30,1.6)}</i>`}<p>${tx(title)}</p></button>`;}
+function keepRows(el,html){const pos={};el.querySelectorAll('[data-rw]').forEach(r=>pos[r.dataset.rw]=r.scrollLeft);el.innerHTML=html;el.querySelectorAll('[data-rw]').forEach(r=>{if(pos[r.dataset.rw])r.scrollLeft=pos[r.dataset.rw];});}
+function sortV(a){return a.slice().sort(sortBy==='pri'?(x,y)=>((PO[x.pri]??9)-(PO[y.pri]??9))||(tsOf(y)-tsOf(x)):sortBy==='old'?(x,y)=>tsOf(x)-tsOf(y):(x,y)=>tsOf(y)-tsOf(x));}
+function byWatch(a){return a.slice().sort((x,y)=>(y.watchAt||tsOf(y))-(x.watchAt||tsOf(x)));}
+function vPoster(i){return poster(i.id,thumbOf(i),i.title,CLS_CI[i.cls]||'layers',`openV('${i.id}')`);}
+function iPoster(i){return poster(i.id,thumbOf(i),i.title,'bulb',`openI('${i.id}')`);}
+function openV(id){pickOpen=null;lessonOpen=false;openDetail(id);}
+function openI(id){pickOpen=null;openIdea(id);}
+function linkOf(l){l=String(l||'').trim();return !l?'':/^https?:/i.test(l)?l:'https://'+l.replace(/^\/+/,'');}
+/* tap play: opens the video and keeps it on top as "Continue watching" until it is marked as learned */
+function watchItem(id,ev){
+  if(ev)ev.stopPropagation();
+  const i=DB.items.find(x=>x.id===id);if(!i)return;
+  const u=linkOf(i.link);
+  if(!u){if(!isOpen('detailModal'))openV(id);toast('This one has no link yet. Add it under Details.');return;}
+  if(i.status!=='learned'){i.status='watching';i.watchAt=Date.now();save();render();if(isOpen('detailModal')&&curDetail==='v:'+id)openDetail(id);}
+  window.open(u,'_blank','noopener');
 }
-function upNextHTML(i){
-  if(!i)return '';
-  const th=thumbOf(i),x=CLS_IC[i.cls]||CLS_IC.Other;
-  return `<div class="v26-sec">Up next</div>
-  <div class="v26-up" onclick="pickOpen=null;openDetail('${i.id}')">
-    ${th?`<img src="${th}" alt="">`:`<span class="fb">${svgI(x[0])}</span>`}<div class="ov"></div>
-    <span class="v26-dp">${esc(i.cls)} · ${esc(i.source)}</span>
-    <span class="v26-tb">${i.pri==='Very Important'?'TOP':i.pri==='Important'?'IMPORTANT':'NEXT'}</span>
-    <div class="v26-wtx">
-      <div class="v26-bt">${esc(i.title)}</div>
-      ${i.who?`<div class="v26-who">${esc(i.who)}</div>`:''}
-      <div class="v26-gps">${i.link?`<button class="v26-gp go" onclick="event.stopPropagation();window.open('${esc(i.link).replace(/'/g,'%27')}','_blank')">${svgI('play')}Watch</button>`:''}<span class="v26-gp">${svgI('clock')}${esc(i.len)}</span></div>
-    </div>
-    <button class="v26-ck" aria-label="Open to log as learned" onclick="event.stopPropagation();pickOpen=null;openDetail('${i.id}')">${svgI('check')}</button>
-  </div>`;
+function homeTop(ideas){return `<div class="c-top"><button class="c-tab ${ideas?'':'on'}" onclick="setMode('learn')">Learn</button><button class="c-tab ${ideas?'on':''}" onclick="setMode('ideas')">Ideas</button><span>${ib('search','Search',`openList('${ideas?'i':'v'}','all',true)`)}${ib('plus',ideas?'Add an idea':'Add a video','openAdd()')}${ib('dots','More','menuHome()')}</span></div>`;}
+function homeLearn(){
+  const el=document.getElementById('page-home'),by=s=>DB.items.filter(i=>i.status===s);
+  const v=sortV(by('vault')),w=byWatch(by('watching')),l=by('learned').sort((a,b)=>String(b.done||'').localeCompare(String(a.done||''))||tsOf(b)-tsOf(a));
+  let hero=w[0]||null;const cont=!!hero;
+  if(!hero&&v.length){const imp=v.filter(i=>i.pri==='Very Important'||i.pri==='Important');
+    hero=(imp.length?imp:v).slice().sort((a,b)=>((PO[a.pri]??9)-(PO[b.pri]??9))||(tsOf(a)-tsOf(b)))[0];}
+  let h='';
+  if(hero)h+=`<div class="c-h" onclick="openV('${hero.id}')">${heroPic(thumbOf(hero),CLS_CI[hero.cls])}<div class="c-t"><h1>${tx(hero.title)}</h1><p>${[hero.who,hero.source,hero.len].filter(Boolean).map(tx).join(' · ')}</p><button class="c-go" onclick="watchItem('${hero.id}',event)">${cPlay()}${cont?'Continue watching':'Start watching'}</button></div></div>`;
+  h+=homeTop(false);
+  const row=(k,a)=>a.length?rowHead(VNAME[k],DB.items.filter(i=>i.status===k).length,`openList('v','${k}')`)+`<div class="c-rw" data-rw="${k}">${a.slice(0,20).map(vPoster).join('')}</div>`:'';
+  h+=row('vault',v.filter(i=>!hero||i.id!==hero.id))+row('watching',w.slice(1))+row('learned',l);
+  if(!DB.items.length)h+=`<div class="c-em" style="padding-top:150px"><h3>Your Vault is empty</h3><p>Send a screenshot and link to Claude with the word VAULT, then tap + and Paste.</p><button class="c-go" onclick="openAdd()">${cI('plus',21,2.3)}Add a video</button></div>`;
+  keepRows(el,`<div class="${hero?'':'c-np'}">${h}</div>`);
+  if(hero&&hero.hasImg)heroFull(hero.id,el);
 }
-function emptyHTML(ico,h,p){return `<div class="empty"><div class="ico">${ico}</div><h3>${h}</h3><p>${p}</p></div>`;}
-
+function homeIdeas(){
+  const el=document.getElementById('page-home'),all=DB.ideas,by=s=>all.filter(i=>i.status===s).sort((a,b)=>tsOf(b)-tsOf(a));
+  const a=by('idea'),m=by('making'),d=by('done'),hero=m[0]||a[0]||null,mk=!!m[0];
+  let h='';
+  if(hero)h+=`<div class="c-h" onclick="openI('${hero.id}')">${heroPic(thumbOf(hero),'bulb')}<div class="c-t"><h1>${tx(hero.title)}</h1><p>${[hero.cls,hero.source,mk?'Making it now':''].filter(Boolean).map(tx).join(' · ')}</p><button class="c-go" onclick="event.stopPropagation();setIdeaStatus('${hero.id}','${mk?'done':'making'}')">${mk?cI('circ',19,2.4)+'Mark as done':cI('hammer',19,2.1)+'Start making it'}</button></div></div>`;
+  h+=homeTop(true);
+  const row=(k,x)=>x.length?rowHead(INAME[k],by(k).length,`openList('i','${k}')`)+`<div class="c-rw" data-rw="i${k}">${x.slice(0,20).map(iPoster).join('')}</div>`:'';
+  h+=row('idea',a)+row('making',m.slice(1))+row('done',d);
+  if(!all.length)h+=`<div class="c-em" style="padding-top:150px"><h3>No ideas yet</h3><p>Send a screenshot and link with the word IDEA, then tap + and Paste.</p><button class="c-go" onclick="openAdd()">${cI('plus',21,2.3)}Add an idea</button></div>`;
+  keepRows(el,`<div class="${hero?'':'c-np'}">${h}</div>`);
+  if(hero&&hero.hasImg)heroFull(hero.id,el);
+}
 function render(){
-  const v=DB.items.filter(i=>i.status==='vault');
-  const w=DB.items.filter(i=>i.status==='watching');
-  const l=DB.items.filter(i=>i.status==='learned');
-  document.getElementById('sVault').textContent=v.length;
-  document.getElementById('sWatch').textContent=w.length;
-  document.getElementById('sLearn').textContent=l.length;
-  const pct=pctOf(l.length,DB.items.length);
-  document.getElementById('clearRing').innerHTML=ringV26(pct,62);
-  document.getElementById('clearSeg').innerHTML=segV26(pct);
-  document.getElementById('clearSub').innerHTML=DB.items.length?`<b>${l.length} of ${DB.items.length}</b> learned · ${w.length} watching`:'Nothing saved yet';
-  document.getElementById('modeLearnN').textContent=v.length;
-  document.getElementById('modeIdeasN').textContent=(DB.ideas||[]).filter(i=>i.status!=='done').length;
-  pillV26();
-
-  ['vault','watching','learned'].forEach(k=>{
-    const el=document.getElementById('lbox-'+k);if(!el)return;
-    el.classList.toggle('on',k===listTab);
-    el.style.setProperty('--sel',k==='vault'?'#BF5AF2':k==='watching'?'#FF9F0A':'#30D158');
-  });
-  const chipRow=(list,cur,setter)=>['All',...new Set(list.map(i=>i.cls))].map(c=>
-    `<button class="chip ${c===cur?'on':''}" style="--c:${c==='All'?'#BF5AF2':CLS_COLOR[c]}" onclick="${setter}='${c}';render()">${c}</button>`).join('');
-  const active=listTab==='watching'?w:listTab==='learned'?l:v;
-  if(filterClass!=='All'&&!active.some(i=>i.cls===filterClass))filterClass='All';
-  document.getElementById('chips').innerHTML=chipRow(active,filterClass,'filterClass');
-  document.getElementById('search').placeholder=listTab==='learned'?'Search your lessons':listTab==='watching'?'Search what you are watching':'Search title, creator or keyword';
-
-  const q=document.getElementById('search').value.toLowerCase().trim();
-  const li=n=>LENS.indexOf(n);
-  let rows=active.filter(i=>{
-    if(filterClass!=='All'&&i.cls!==filterClass)return false;
-    if(!q)return true;
-    return (i.title+' '+i.who+' '+i.cls+' '+(i.tags||[]).join(' ')+' '+i.why+' '+(i.learn||'')+' '+(i.lesson||'')).toLowerCase().includes(q);
-  });
-  if(sortBy==='pri')rows.sort((a,b)=>((PO[a.pri]??9)-(PO[b.pri]??9))||(tsOf(b)-tsOf(a)));
-  else if(sortBy==='old')rows.sort((a,b)=>tsOf(a)-tsOf(b));
-  else rows.sort((a,b)=>tsOf(b)-tsOf(a));
-  /* v26: Up next = most important video still to watch (newest first). Shown on top, not repeated in the list. */
-  let up=null;
-  /* v26.2: Up next = an important video you saved long ago (Very Important first, then Important; oldest first) */
-  if(listTab==='vault'&&v.length){const imp=v.filter(i=>i.pri==='Very Important'||i.pri==='Important');
-    up=(imp.length?imp:v).slice().sort((a,b)=>((PO[a.pri]??9)-(PO[b.pri]??9))||(tsOf(a)-tsOf(b)))[0];}
-  document.getElementById('upNext').innerHTML=upNextHTML(up);
-  if(up&&!q&&filterClass==='All')rows=rows.filter(i=>i.id!==up.id);
-  document.getElementById('listLabel').textContent=(listTab==='watching'?'Watching':listTab==='learned'?'Learned':'To watch')+' · '+active.length;
-  document.getElementById('srtLbl').textContent=sortBy==='old'?'Oldest':sortBy==='pri'?'Importance':'Newest';
-
-  document.getElementById('listVault').innerHTML=rows.length?rows.map(cardHTML).join('')
-    :(up&&!q&&filterClass==='All')?''
-    :listTab==='watching'?emptyHTML('▶️','Nothing in progress','Open a video and tap Move to Watching when you start it.')
-    :listTab==='learned'?emptyHTML('🎓','No lessons yet','Finish a video, write one line on what you learned, and it lands here for good.')
-    :emptyHTML('📥','Vault is empty','Send a screenshot and link to Claude with the word VAULT, then tap Paste.');
-  renderStats(l);
+  if(page==='home'){DB.mode==='ideas'?homeIdeas():homeLearn();}
+  else if(page==='stats')renderStats();
+  if(isOpen('listModal'))listBody();
 }
-function renderStats(l){
-  const all=DB.items;
-  const pct=pctOf(l.length,all.length);
-  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
-  set('stIdeas2',DB.ideas.length);
-  set('stPlans2',DB.plans.filter(p=>p.done).length);
-  set('stPlansLeft',DB.plans.filter(p=>!p.done).length);
-  document.getElementById('stPct').textContent=pct+'%';
-  document.getElementById('stRing').innerHTML=ringV26(pct,62);
-  document.getElementById('stSeg').innerHTML=segV26(pct);
-  document.getElementById('stSub').innerHTML=all.length?`<b>${l.length} of ${all.length}</b> learned`:'Nothing saved yet';
-  document.getElementById('stApplied').textContent=l.filter(i=>i.applied).length;
-  document.getElementById('stQuick').textContent=all.filter(i=>i.status!=='learned'&&(i.len==='Under 5 min'||i.len==='5 to 15 min')).length;
-  document.getElementById('stTotal').textContent=all.length;
-  const byC={};all.forEach(i=>byC[i.cls]=(byC[i.cls]||0)+1);
-  const mx=Math.max(1,...Object.values(byC));
-  document.getElementById('stClasses').innerHTML=Object.keys(byC).length
-    ?Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,n])=>
-      `<div class="cls-row">${clsBox(c)}<span class="cls-name">${esc(c)}</span>
-       <span class="cls-bar"><i style="width:${n/mx*100}%"></i></span><span class="cls-n">${n}</span></div>`).join('')
-    :`<p style="font-size:12px;color:#8A8A8A">Nothing saved yet.</p>`;
-  const byW={};all.forEach(i=>{if(i.who)byW[i.who]=(byW[i.who]||0)+1;});
-  const mw=Math.max(1,...Object.values(byW));
-  document.getElementById('stCreators').innerHTML=Object.keys(byW).length
-    ?Object.entries(byW).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,n])=>
-      `<div class="cls-row"><span class="v11-ti">${svgI('user')}</span><span class="cls-name" style="width:auto;flex:0 1 110px">${esc(c)}</span>
-       <span class="cls-bar"><i style="width:${n/mw*100}%"></i></span><span class="cls-n">${n}</span></div>`).join('')
-    :`<p style="font-size:12px;color:#8A8A8A">Add creator names and they will rank here.</p>`;
+function renderIdeas(){render();}
+function go(p){
+  if(planGroup||LAYERS.some(l=>l.id==='group')){planGroup=null;dropLayer('group');}
+  page=p;
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  renderNav();window.scrollTo(0,0);
+  if(p==='plans')renderPlans();
+  else if(p==='settings')renderStorage();
+  else render();
+}
+function setSort(s){sortBy=s;render();}
+
+/* ---- See all: videos, ideas, plans and groups ---- */
+function openList(kind,st,search,f){LS={kind:kind,st:st,f:f||'All',q:'',search:!!search};listHead();listBody();openModal('listModal');document.querySelector('#listModal .modal-box').scrollTop=0;
+  if(search){const s=document.getElementById('lsQ');if(s)s.focus();}}
+function lsTitle(){return LS.kind==='v'?VNAME[LS.st]:LS.kind==='i'?INAME[LS.st]:LS.kind==='g'?'Groups':LS.st==='done'?'Done':'To do';}
+function listHead(){
+  const sw=LS.kind!=='g';
+  document.getElementById('listTop').innerHTML=`<div class="c-top st">${ib('back','Back',"closeModal('listModal')")}<${sw?'button onclick="menuSwitch()"':'div'} class="c-dr">${lsTitle()}${sw?cI('chevD',20):''}</${sw?'button':'div'}><span>${ib('search','Search','toggleSearch()')}${LS.kind==='v'||LS.kind==='p'?ib('sort','Sort','menuSort()'):''}${LS.kind==='g'?ib('plus','New group','newGroup()'):''}${ib('dots','More','menuList()')}</span></div>
+    ${LS.search?`<input class="search-input c-q" id="lsQ" placeholder="${LS.kind==='v'?'Title, creator or keyword':LS.kind==='i'?'Search your ideas':LS.kind==='g'?'Search your groups':'Search your plans'}" oninput="LS.q=this.value;listBody()">`:''}
+    <div class="c-fl" id="lsF"></div>`;
+  const s=document.getElementById('lsQ');if(s)s.value=LS.q;
+}
+function toggleSearch(){LS.search=!LS.search;if(!LS.search)LS.q='';listHead();listBody();const s=document.getElementById('lsQ');if(s)s.focus();}
+function setLs(k,v){LS[k]=v;if(k==='st')LS.f='All';listHead();listBody();document.querySelector('#listModal .modal-box').scrollTop=0;}
+function listBody(){
+  const q=LS.q.toLowerCase().trim(),B=document.getElementById('listGrid'),F=document.getElementById('lsF');let h='',tabs=[];
+  if(LS.kind==='v'||LS.kind==='i'){
+    const V=LS.kind==='v',base=(V?DB.items:DB.ideas).filter(i=>LS.st==='all'||i.status===LS.st);
+    const cls=CLASSES.filter(c=>base.some(i=>i.cls===c));if(LS.f!=='All'&&!cls.includes(LS.f))LS.f='All';
+    tabs=[['All','All '+base.length],...cls.map(c=>[c,c])];
+    let rows=base.filter(i=>(LS.f==='All'||i.cls===LS.f)&&(!q||[i.title,i.who,i.cls,(i.tags||[]).join(' '),i.why,i.learn,i.lesson,i.angle].join(' ').toLowerCase().includes(q)));
+    rows=V?(LS.st==='watching'?byWatch(rows):sortV(rows)):rows.sort((a,b)=>tsOf(b)-tsOf(a));
+    h=rows.length?`<div class="c-g3">${rows.map(V?vPoster:iPoster).join('')}</div>`:emptyC(q||LS.f!=='All'?'Nothing matches':V?(LS.st==='watching'?'Nothing in progress':LS.st==='learned'?'No lessons yet':'Nothing to watch'):'Nothing here yet',q||LS.f!=='All'?'Try another word or topic.':V?(LS.st==='watching'?'Tap play on a video and it stays here until you learn it.':LS.st==='learned'?'Open a video, tap Learned and write one line on what you learned.':'Tap + on Home to add a video.'):'Tap + on Ideas to add one.');
+  }else if(LS.kind==='g'){
+    const rows=DB.groups.filter(g=>!q||g.name.toLowerCase().includes(q));
+    h=rows.length?`<div class="c-ls">${rows.map(g=>{const s=groupStats(g.id);return `<button onclick="closeModal('listModal');openGroup('${g.id}')">${cI(groupCi(g.name),22)}<div>${tx(g.name)}<small>${s.n?s.done+' of '+s.n+' done':'No plans yet'}</small></div><span>${cI('chevR',18)}</span></button>`;}).join('')}</div>`:emptyC(q?'Nothing matches':'No groups yet','Tap + to make a group.');
+  }else{
+    const dn=LS.st==='done',base=DB.plans.filter(p=>!!p.done===dn),gl=DB.groups.filter(g=>base.some(p=>p.gid===g.id));
+    if(LS.f!=='All'&&!gl.some(g=>g.id===LS.f))LS.f='All';
+    tabs=[['All','All '+base.length],...gl.map(g=>[g.id,noEmo(g.name)])];
+    const rows=sortPlans(base.filter(p=>(LS.f==='All'||p.gid===LS.f)&&(!q||(planTitle(p)+' '+(p.text||'')+' '+groupName(p.gid)).toLowerCase().includes(q))),dn&&pSort==='pri'?'new':pSort,dn);
+    h=rows.length?`<div class="c-ls">${rows.map(p=>planRow(p,true)).join('')}</div>`:emptyC(q?'Nothing matches':dn?'Nothing finished yet':'All clear',q?'Try another word.':dn?'Tap the circle on a plan and it lands here.':'Every plan is done.');
+  }
+  F.innerHTML=tabs.length>1?tabs.map(([k,l])=>`<button class="${k===LS.f?'on':''}" onclick="setLs('f','${k}')">${esc(l)}</button>`).join(''):'';
+  B.innerHTML=h;
+}
+function emptyC(a,b){return `<div class="c-em"><h3>${a}</h3><p>${b}</p></div>`;}
+
+/* ---- the 3 dots and other small menus ---- */
+let MENU=[];
+function openMenu(title,items){
+  MENU=items.filter(Boolean);
+  document.getElementById('menuBody').innerHTML=`<div class="c-gb"></div>${title?`<h3>${title}</h3>`:''}<div class="c-ls">${MENU.map((m,k)=>`<button class="${m.red?'red':''} ${m.on?'on':''}" onclick="menuRun(${k})">${m.i?cI(m.i,22):''}<div>${m.t}${m.s?`<small>${m.s}</small>`:''}</div>${m.on?`<span>${cI('check',20,2.4)}</span>`:m.n!=null?`<span>${m.n}</span>`:''}</button>`).join('')}</div>`;
+  openModal('menuModal');
+}
+function menuRun(k){const m=MENU[k];closeModal('menuModal');if(m)m.f();}
+function mFix(){const c=document.getElementById('fxCount'),n=c&&c.style.display!=='none'?c.textContent:'';return {i:'pencil',t:'Fix notes',s:'Write or speak a fix or an idea',n:n||null,f:()=>document.getElementById('fxBtn').click()};}
+function menuFix(){openMenu('',[mFix()]);}
+function menuHome(){const i=DB.mode==='ideas';openMenu('',[
+  {i:'send',t:i?'Send all ideas to Claude':'Send all to Claude',s:i?'Every idea, with pictures':'Every video you have not learned yet',f:()=>sendAllToClaude(i?'i':'v')},mFix(),
+  i?null:{i:'sort',t:'Sort',s:SORTN[sortBy],f:menuSort}]);}
+function menuList(){const k=LS.kind;if(k==='g'||k==='p'){openMenu('',[{i:'send',t:'Send all plans to Claude',s:'Every plan left to do',f:()=>sendAllToClaude('p')},mFix()]);return;}
+  openMenu('',[{i:'send',t:k==='i'?'Send all ideas to Claude':'Send all to Claude',s:k==='i'?'Every idea, with pictures':'Every video you have not learned yet',f:()=>sendAllToClaude(k)},mFix()]);}
+function menuSort(){const p=isOpen('listModal')&&LS.kind==='p',cur=p?pSort:sortBy;openMenu('Sort',['new','old','pri'].map(s=>({t:SORTN[s],on:cur===s,f:()=>{if(p){pSort=s;listBody();}else setSort(s);}})));}
+function menuSwitch(){
+  const V=LS.kind==='v',I=LS.kind==='i';
+  const o=V?Object.keys(VNAME).map(s=>[s,VNAME[s],s==='all'?DB.items.length:DB.items.filter(i=>i.status===s).length]):I?Object.keys(INAME).map(s=>[s,INAME[s],s==='all'?DB.ideas.length:DB.ideas.filter(i=>i.status===s).length]):[['left','To do',DB.plans.filter(p=>!p.done).length],['done','Done',DB.plans.filter(p=>p.done).length]];
+  openMenu('Show',o.map(([s,t,n])=>({t:t,n:n,on:LS.st===s,f:()=>setLs('st',s)})));
+}
+function openAdd(){const i=DB.mode==='ideas';openMenu(i?'Add an idea':'Add a video',[
+  {i:'paste',t:'Paste',s:'Copy the AI reply first',f:()=>i?pasteIdea():pasteNew()},{i:'pencil',t:'Fill it in myself',f:()=>i?openIdeaForm():openForm()}]);}
+function openAddPlan(){openMenu('Add a plan',[
+  {i:'paste',t:'Paste',s:'Copy the AI reply first',f:pastePlan},{i:'pencil',t:'Fill it in myself',f:()=>openPlanForm(null)},planGroup?null:{i:'folder',t:'New group',f:newGroup}]);}
+
+/* ---- stats ---- */
+function renderStats(){
+  const all=DB.items,l=all.filter(i=>i.status==='learned'),n=s=>all.filter(i=>i.status===s).length,pct=pctOf(l.length,all.length);
+  const th=[...all.map(thumbOf),...DB.ideas.map(thumbOf)].filter(Boolean);let wall='';
+  if(th.length>=4)for(let k=0;k<20;k++)wall+=`<img src="${th[k%th.length]}" alt="">`;
+  const count=f=>{const o={};all.forEach(i=>{const k=f(i);if(k)o[k]=(o[k]||0)+1;});return Object.entries(o).sort((a,b)=>b[1]-a[1]);};
+  const bars=(rows,ic)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.map(([c,x],k)=>`<div>${cI(ic||CLS_CI[c]||'layers',21)}<em>${tx(c)}</em><u class="${k?'':'top'}"><s style="width:${x/m*100}%"></s></u><span>${x}</span></div>`).join('');};
+  const nums=a=>`<div class="c-nu">${a.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>`;
+  const C=count(i=>i.cls),W=count(i=>i.who).slice(0,8);
+  document.getElementById('page-stats').innerHTML=`<div class="c-h sh ${wall?'':'nw'}">${wall?`<div class="c-wl">${wall}</div>`:''}<div class="c-t"><h1 class="big">${l.length} of ${all.length} learned</h1><p>${n('vault')} to watch, ${n('watching')} watching</p><u class="c-pg"><s style="width:${pct}%"></s></u></div></div>
+  <div class="c-top"><b class="c-tt">Stats</b><span>${ib('dots','More','menuFix()')}</span></div>
+  ${nums([[all.filter(i=>i.status!=='learned'&&(i.len==='Under 5 min'||i.len==='5 to 15 min')).length,'Quick wins'],[DB.plans.filter(p=>p.done).length,'Plans done'],[l.filter(i=>i.applied).length,'Applied']])}
+  <div class="c-se">Topics</div><div class="c-ls c-ba">${bars(C)||'<p class="c-no">Nothing saved yet.</p>'}</div>
+  <div class="c-se">Creators</div><div class="c-ls c-ba">${bars(W,'user')||'<p class="c-no">Add creator names and they will rank here.</p>'}</div>
+  <div class="c-se">Everything saved</div>${nums([[all.length,'Videos'],[DB.ideas.length,'Ideas'],[DB.plans.filter(p=>!p.done).length,'Plans left']])}`;
 }
 async function renderStorage(){
   let txt='Not reported',pct=0;
@@ -1444,7 +1459,7 @@ function startEdit(ev,o){
   if(el.querySelector('.ed-wrap'))return;
   if(curEdit){curEdit.finish('save');return;}
   const multi=!!o.multi;
-  el.innerHTML=`<span class="ed-wrap">${multi?'<textarea class="modal-input ed-box" rows="2"></textarea>':'<input class="modal-input ed-box" type="text">'}<span class="ed-bar"><span class="ed-tip">${multi?'Tap anywhere in the text to move the cursor':'Press Enter or tap Save'}</span><button type="button" class="ed-save">✓ Save</button></span></span>`;
+  el.innerHTML=`<span class="ed-wrap">${multi?'<textarea class="modal-input ed-box" rows="2"></textarea>':'<input class="modal-input ed-box" type="text">'}<span class="ed-bar"><span class="ed-tip">${multi?'Tap anywhere in the text to move the cursor':'Press Enter or tap Save'}</span><button type="button" class="ed-save">Save</button></span></span>`;
   const wrap=el.querySelector('.ed-wrap'),inp=el.querySelector('.ed-box'),btn=el.querySelector('.ed-save');
   wrap.addEventListener('click',e=>e.stopPropagation());
   inp.value=o.val||'';if(o.ph)inp.placeholder=o.ph;
@@ -1502,59 +1517,48 @@ function pickPanelHTML(kind,id){
   </div></div>`;
 }
 
-/* ---- detail ---- */
-function learnHTML(txt){
-  if(!txt)return '';
-  const lines=txt.split('\n').map(s=>s.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);
-  if(!lines.length)return '';
-  return `<div class="learn-box"><span class="lk">What I will learn from this video</span><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`;
-}
+/* ---- video page ---- */
+let lessonOpen=false;
+function pts(txt){return String(txt||'').split('\n').map(s=>s.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);}
+function act(ic,t,js,on){return `<button class="${on?'on':''}" onclick="${js}">${cI(ic,23)}${t}</button>`;}
+function dRow(lab,val,js,cls){return js?`<button class="${cls||''}" onclick="${js}">${lab}<span>${val}</span></button>`:`<div>${lab}<span>${val}</span></div>`;}
+function pageTop(menu){return `<div class="c-top">${ib('back','Back',"closeModal('detailModal')")}<span>${ib('dots','More',menu)}</span></div>`;}
+function listSec(title,arr,js){return `<div class="c-se">${title}</div><div class="c-tap" onclick="${js}">${arr.length?`<ul class="c-ul">${arr.map(l=>`<li>${tx(l)}</li>`).join('')}</ul>`:'<p class="c-no">Tap to add</p>'}</div>`;}
+function textSec(title,txt,js){return `<div class="c-se">${title}</div><div class="c-tap c-tx" onclick="${js}">${txt?tx(txt):'<span class="c-no">Tap to add</span>'}</div>`;}
 async function openDetail(id){
   const i=DB.items.find(x=>x.id===id);if(!i)return;
-  const c=CLS_COLOR[i.cls]||'#8A8A8A';
-  const full=(i.hasImg?await idbGet('images',id):null)||i.thumb||THUMBS[id]||'';
-  const lost=i.hasImg&&!full;
+  const full=(i.hasImg?await idbGet('images',id):null)||i.thumb||THUMBS[id]||'',lost=i.hasImg&&!full,L=i.status==='learned';
   curDetail='v:'+id;
-  document.getElementById('detailBody').innerHTML=`
-    ${full?`<img class="d-img" src="${full}" alt="" onclick="addShotTo('${i.id}')">`:''}
-    ${lost?`<div class="warn">The screenshot for this one was lost. Tap Add screenshot below.</div>`:''}
-    ${!full?`<button class="btn-half purple" style="width:100%;margin-bottom:12px" onclick="addShotTo('${i.id}')">📷 Add screenshot</button>`:''}
-    <div class="d-title ed" onclick="editField('v','${i.id}','title',false,event)">${esc(i.title)}</div>
-    <div class="d-who"><span class="ed" onclick="editField('v','${i.id}','who',false,event)">${i.who?esc(i.who):'add creator'}</span> · <span class="ed" onclick="openPick('v','${i.id}','source',event)">${esc(i.source)}</span></div>
-    <div class="d-meta">
-      <div class="d-cell tap" onclick="openPick('v','${i.id}','cls',event)"><div class="k">Class</div><div class="v" style="color:${c}">${esc(i.cls)}</div></div>
-      <div class="d-cell tap" onclick="openPick('v','${i.id}','len',event)"><div class="k">Length</div><div class="v">${esc(i.len)}</div></div>
-      <div class="d-cell tap" onclick="openPick('v','${i.id}','pri',event)"><div class="k">Importance</div><div class="v" style="color:${PRI_COLOR[i.pri]||'#fff'}">${esc(i.pri)}</div></div>
-      <div class="d-cell"><div class="k">Saved</div><div class="v">${esc(i.added)}</div></div>
-    </div>
-    ${pickPanelHTML('v',i.id)}
-    <div class="d-cell tap" style="margin-bottom:12px" onclick="editField('v','${i.id}','tags',false,event)"><div class="k">Keywords</div><div class="v" style="font-size:12px;font-weight:700;line-height:1.5">${(i.tags&&i.tags.length)?esc(i.tags.join(', ')):'tap to add'}</div></div>
-    <div class="linkbox" onclick="editField('v','${i.id}','link',false,event)">${i.link?esc(i.link):'tap to add a link'}</div>
-    <div onclick="editField('v','${i.id}','learn',true,event)">${learnHTML(i.learn)||`<div class="learn-box"><span class="lk">What I will learn from this video</span><div style="font-size:13px;color:#8A8A8A">tap to add</div></div>`}</div>
-    <div class="note" onclick="editField('v','${i.id}','why',true,event)"><span class="nk">Why you saved it</span>${i.why?esc(i.why):'tap to add'}</div>
-    ${i.lesson?`<div class="note green" onclick="editField('v','${i.id}','lesson',true,event)"><span class="nk">What you learned</span>${esc(i.lesson)}</div>`:''}
-    <div class="tiphint">Tap any part above to change it</div>
-
-    <div class="btn-row" style="margin-top:0">
-      ${i.link?`<button class="btn-half blue" onclick="window.open('${esc(i.link)}','_blank','noopener')">▶ Open video</button>`:''}
-      <button class="btn-half purple" onclick="copyAll('${i.id}')">📋 Copy everything</button>
-    </div>
-    <div class="btn-row">
-      ${i.status!=='watching'?`<button class="btn-half orange" onclick="setStatus('${i.id}','watching')">Move to Watching</button>`:''}
-      ${i.status!=='vault'?`<button class="btn-half" onclick="setStatus('${i.id}','vault')">Back to Vault</button>`:''}
-      <button class="btn-half yellow" onclick="sendToIdeas('${i.id}')">💡 Send to Ideas</button>
-    </div>
-    ${i.status!=='learned'?`
-      <label class="modal-label" style="margin-top:16px">What did you learn</label>
-      <textarea class="modal-input" id="dLesson" placeholder="One or two lines you can actually use">${esc(i.lesson)}</textarea>
-      <button class="btn-green" onclick="markLearned('${i.id}')">Mark as learned</button>`
-    :`<button class="${i.applied?'btn-half':'btn-green'}" style="width:100%;margin-top:6px" onclick="toggleApplied('${i.id}')">${i.applied?'✓ Applied in real life':'Mark as applied in real life'}</button>`}
-    <div class="btn-row">
-      <button class="btn-danger" style="flex:1" onclick="delItem('${i.id}')">Delete</button>
-    </div>
-    <button class="btn-half" style="width:100%;margin-top:10px" onclick="closeModal('detailModal')">Close</button>`;
+  const E=(k,m)=>`editField('v','${id}','${k}',${!!m},event)`,P=k=>`openPick('v','${id}','${k}',event)`;
+  document.getElementById('detailBody').innerHTML=`${full?`<div class="c-h">${heroPic(full)}</div>`:''}${pageTop(`menuVideo('${id}')`)}
+    <div class="c-dt ${full?'':'np'}"><h1 onclick="${E('title')}">${tx(i.title)}</h1>
+      <p><span onclick="${E('who')}">${i.who?tx(i.who):'Add creator'}</span> · <span onclick="${P('source')}">${esc(i.source)}</span> · <span onclick="${P('len')}">${esc(i.len)}</span></p>
+      ${['source','len'].includes(pickOpen)?pickPanelHTML('v',id):''}
+      ${i.link?`<button class="c-go" onclick="watchItem('${id}',event)">${cPlay()}${i.status==='watching'?'Continue watching':L?'Watch again':'Start watching'}</button>`:''}
+      ${lost?'<p class="c-no">The screenshot for this one was lost. Tap Picture to add it again.</p>':''}</div>
+    <div class="c-ac">${act('cap','Learned',L?`toast('You learned this one. Use the 3 dots to move it back.')`:`openLesson('${id}')`,L)}${act('bulb','To Ideas',`sendToIdeas('${id}')`)}${act('copy','Copy',`copyAll('${id}')`)}${full?act('send','Claude',`sendOneToClaude('v','${id}')`):act('cam','Picture',`addShotTo('${id}')`)}</div>
+    ${!L&&lessonOpen?`<div class="c-les"><label class="modal-label">What did you learn</label><textarea class="modal-input" id="dLesson" placeholder="One or two lines you can actually use">${esc(i.lesson)}</textarea><button class="c-go" onclick="lessonOpen=false;markLearned('${id}')">Mark as learned</button></div>`:''}
+    ${L?textSec('What you learned',i.lesson,E('lesson',1)):''}
+    ${listSec('What you will learn',pts(i.learn),E('learn',1))}
+    ${textSec('Why you saved it',i.why,E('why',1))}
+    <div class="c-se">Details</div><div class="c-ls c-de">
+      ${dRow('Importance',esc(i.pri),P('pri'),i.pri==='Very Important'?'vi':'')}${pickOpen==='pri'?pickPanelHTML('v',id):''}
+      ${dRow('Topic',esc(i.cls),P('cls'))}${pickOpen==='cls'?pickPanelHTML('v',id):''}
+      ${L?dRow('Applied in real life',i.applied?'Yes':'Not yet',`toggleApplied('${id}')`):''}
+      ${dRow('Saved',niceDate(i.added))}</div>
+    ${textSec('Keywords',(i.tags||[]).join(', '),E('tags'))}
+    <div class="c-se">Link</div><div class="c-tap c-tx c-lk" onclick="${E('link')}">${i.link?esc(i.link):'<span class="c-no">Tap to add a link</span>'}</div>
+    <p class="c-note">Tap any part to change it.</p>`;
   openModal('detailModal');
 }
+function openLesson(id){lessonOpen=!lessonOpen;openDetail(id).then(()=>{const t=document.getElementById('dLesson');if(t){t.focus();t.scrollIntoView({block:'center'});}});}
+function menuVideo(id){const i=DB.items.find(x=>x.id===id);if(!i)return;openMenu('',[
+  {i:'send',t:'Send to Claude',s:'Teach me this one',f:()=>sendOneToClaude('v',id)},
+  i.status!=='watching'?{i:'eye',t:'Move to Watching',f:()=>setStatus(id,'watching')}:null,
+  i.status!=='vault'?{i:'undo',t:'Move back to To watch',f:()=>setStatus(id,'vault')}:null,
+  i.link?{i:'link',t:'Copy link',f:()=>copyLink(id)}:null,
+  {i:'cam',t:i.hasImg||i.thumb?'Change picture':'Add picture',f:()=>addShotTo(id)},mFix(),
+  {i:'trash',t:'Delete',red:1,f:()=>delItem(id)}]);}
 async function refillFromAI(id){
   const txt=await readClip();if(txt===null)return;
   const d=parseBlock(txt);
@@ -1567,7 +1571,7 @@ async function refillFromAI(id){
   save();render();openDetail(id);toast('Entry filled in from the AI');
 }
 function copyLink(id){copyText(DB.items.find(x=>x.id===id).link,'Link copied');}
-function setStatus(id,s){const i=DB.items.find(x=>x.id===id);i.status=s;if(s!=='learned')i.done='';save();closeModal('detailModal');render();toast(s==='watching'?'Moved to Watching':'Back in the vault');}
+function setStatus(id,s){const i=DB.items.find(x=>x.id===id);i.status=s;if(s!=='learned')i.done='';if(s==='watching')i.watchAt=Date.now();save();closeModal('detailModal');render();toast(s==='watching'?'Moved to Watching':'Back in To watch');}
 function markLearned(id){
   const i=DB.items.find(x=>x.id===id);if(!i)return;
   const prev={status:i.status,done:i.done||'',lesson:i.lesson||''};
@@ -1588,25 +1592,6 @@ async function delItem(id){
   DB.items=DB.items.filter(x=>x.id!==id);
   await idbDel('images',id);await idbDel('thumbs',id);delete THUMBS[id];
   save();closeModal('detailModal');render();toast('Deleted');
-}
-
-/* ---- time filter ---- */
-function fitsTime(i,band){
-  if(band==='short')return i.len==='Under 5 min';
-  if(band==='mid')return i.len==='Under 5 min'||i.len==='5 to 15 min';
-  return i.len!=='Over 45 min';
-}
-function openTime(b){
-  const name={short:'5 min',mid:'20 min',long:'1 hour'}[b];
-  const list=DB.items.filter(i=>i.status==='vault'&&fitsTime(i,b))
-    .sort((x,y)=>((PO[x.pri]??9)-(PO[y.pri]??9))||(tsOf(y)-tsOf(x)));
-  document.getElementById('timeBody').innerHTML=`
-    <div class="modal-title">Fits in ${name} · ${list.length} video${list.length===1?'':'s'}</div>
-    ${list.length?list.map(i=>cardHTML(i).replace(`onclick="pickOpen=null;openDetail('${i.id}')"`,`onclick="swapOutModal('timeModal');pickOpen=null;openDetail('${i.id}')"`)).join('')
-      :emptyHTML('⏱','Nothing fits that window','Nothing in your vault is short enough for this. Try a longer time.')}
-    <button class="btn-half" style="width:100%;margin-top:10px" onclick="closeModal('timeModal')">Close</button>`;
-  openModal('timeModal');
-  document.querySelector('#timeModal .modal-box').scrollTop=0;
 }
 
 /* ---- backup ---- */
@@ -1633,14 +1618,14 @@ function importData(e){
       DB.items.forEach(it=>{if(!it.thumb&&THUMBS[it.id])it.thumb=THUMBS[it.id];});
       DB.ideas.forEach(it=>{if(!it.thumb&&THUMBS[it.id])it.thumb=THUMBS[it.id];});
     }else{await adoptV2(d.items);}
-    ensureIdeas();save();render();renderIdeas();renderPlans();toast('Backup restored');
+    ensureIdeas();save();render();renderPlans();renderStorage();toast('Backup restored');
   }catch(err){toast('That file is not a Learn Vault backup');}};
   r.readAsText(f);e.target.value='';
 }
 async function wipeAll(){
   if(!confirm('Erase every saved video, lesson, idea, plan and screenshot? This cannot be undone.'))return;
   if(!confirm('Last check. Export a backup first if you want to keep anything.'))return;
-  DB={items:[],ideas:[],groups:[],plans:[],mode:'learn'};THUMBS={};planGroup=null;planView='groups';
+  DB={items:[],ideas:[],groups:[],plans:[],mode:'learn'};THUMBS={};planGroup=null;
   await idbClear('images');await idbClear('thumbs');
   save();render();renderPlans();renderStorage();toast('Vault erased');
 }
@@ -1651,15 +1636,7 @@ const ISTATUS={idea:'Idea',making:'Making',done:'Done'};
 let planGroup=null, pendingPlanImg=null, listTab='vault';
 let iFilterC='All', iFilterS='idea', iEditId=null, iImgFull='', iImgThumb='', iImgChanged=false, iSource='TikTok', iClass='Content';
 
-function setMode(m){
-  DB.mode=m;save();
-  const ideas=m==='ideas';
-  document.getElementById('mode-learn').classList.toggle('on',!ideas);
-  document.getElementById('mode-ideas').classList.toggle('on',ideas);
-  document.getElementById('learnHome').style.display=ideas?'none':'block';
-  document.getElementById('ideasHome').style.display=ideas?'block':'none';
-  go('home');
-}
+function setMode(m){DB.mode=m;save();go('home');}
 function normIdea(o){
   return {id:o.id||uid(),ts:o.ts||0,title:o.title||'Untitled idea',link:o.link||'',who:o.who||'',
     source:o.source||'Other',cls:o.cls||'Other',angle:o.angle||'',status:ISTATUS[o.status]?o.status:'idea',
@@ -1772,84 +1749,31 @@ async function saveIdea(){
   const wasEdit=!!iEditId;
   save();closeModal('ideaModal');renderIdeas();toast(wasEdit?'Updated':'Added to ideas');
 }
-function ideaCard(i){
-  const c=CLS_COLOR[i.cls]||'#8A8A8A', th=thumbOf(i);
-  const dn=i.status==='done';
-  return `<div class="v-card ${dn?'idea-done':''}" onclick="pickOpen=null;openIdea('${i.id}')">
-    <div class="vc-top">
-      ${th?`<img class="thumb" src="${th}" alt="">`:`<div class="thumb-ph">${svgI('bulb')}</div>`}
-      <div class="v-meta">
-        <span class="vc-tag ${dn?'done':''}">${dn?svgI('check')+' Done':esc(i.cls)+' · '+esc(i.source)}</span>
-        <div class="v-title">${esc(i.title)}</div>
-        ${i.who?`<div class="v-who">${esc(i.who)}</div>`:''}
-        ${i.angle?`<div class="v-tags">${esc(String(i.angle).split('\n')[0].replace(/^[-•\s]+/,''))}</div>`:''}
-      </div>
-    </div>
-    <div class="vc-bot">
-      <span class="vc-chip">${svgI('bulb')}${ISTATUS[i.status]}</span>
-      <button class="vc-ck ${dn?'on':''}" aria-label="Open idea" onclick="event.stopPropagation();pickOpen=null;openIdea('${i.id}')">${svgI('check')}</button>
-    </div></div>`;
-}
-function renderIdeas(){
-  const all=DB.ideas;
-  document.getElementById('iIdea').textContent=all.filter(i=>i.status==='idea').length;
-  document.getElementById('iMaking').textContent=all.filter(i=>i.status==='making').length;
-  document.getElementById('iDone').textContent=all.filter(i=>i.status==='done').length;
-  ['idea','making','done'].forEach(k=>{
-    const el=document.getElementById('ibox-'+k);if(!el)return;
-    el.classList.toggle('on',k===iFilterS);
-    el.style.setProperty('--sel',k==='idea'?'#FFD60A':k==='making'?'#FF9F0A':'#30D158');
-  });
-  if(iFilterC!=='All'&&!all.some(i=>i.cls===iFilterC))iFilterC='All';
-  document.getElementById('chipsIC').innerHTML=['All',...new Set(all.map(i=>i.cls))].map(c=>
-    `<button class="chip ${c===iFilterC?'on':''}" style="--c:${c==='All'?'#FFD60A':CLS_COLOR[c]}" onclick="iFilterC='${c}';renderIdeas()">${c}</button>`).join('');
-  const q=document.getElementById('searchI').value.toLowerCase().trim();
-  const rows=all.filter(i=>(iFilterC==='All'||i.cls===iFilterC)&&(i.status===iFilterS)
-    &&(!q||(i.title+' '+i.who+' '+i.angle+' '+i.cls).toLowerCase().includes(q)))
-    .sort((a,b)=>tsOf(b)-tsOf(a));
-  {const ll=document.getElementById('listLabelI');if(ll)ll.textContent=(iFilterS==='idea'?'Ideas':ISTATUS[iFilterS])+' · '+rows.length;}
-  document.getElementById('listIdeas').innerHTML=rows.length?rows.map(ideaCard).join('')
-    :emptyHTML('💡',iFilterS==='making'?'Nothing being made':iFilterS==='done'?'Nothing done yet':(all.length?'Nothing matches':'No ideas yet'),
-      iFilterS==='making'?'Open an idea and tap Start making it.':iFilterS==='done'?'Finish an idea and tap Mark as done.':'Send a screenshot and link with the word IDEA, then tap + and Paste.');
-}
 async function openIdea(id){
   const i=DB.ideas.find(x=>x.id===id);if(!i)return;
-  const c=CLS_COLOR[i.cls]||'#8A8A8A';
-  const full=(i.hasImg?await idbGet('images',id):null)||i.thumb||THUMBS[id]||'';
-  const lines=(i.angle||'').split('\n').map(x=>x.replace(/^[-•*]\s*/,'').trim()).filter(Boolean);
-  const next=i.status==='idea'?['making','Start making it']:i.status==='making'?['done','Mark as done']:null;
+  const full=(i.hasImg?await idbGet('images',id):null)||i.thumb||THUMBS[id]||'',lost=i.hasImg&&!full;
   curDetail='i:'+id;
-  document.getElementById('detailBody').innerHTML=`
-    ${full?`<img class="d-img" src="${full}" alt="" onclick="addShotToIdea('${i.id}')">`:''}
-    ${i.hasImg&&!full?`<div class="warn">The screenshot for this one was lost. Tap Add screenshot below.</div>`:''}
-    ${!full?`<button class="btn-half yellow" style="width:100%;margin-bottom:12px" onclick="addShotToIdea('${i.id}')">📷 Add screenshot</button>`:''}
-    <div class="d-title ed" onclick="editField('i','${i.id}','title',false,event)">${esc(i.title)}</div>
-    <div class="d-who" style="color:#FFD60A">From <span class="ed" onclick="editField('i','${i.id}','who',false,event)">${i.who?esc(i.who):'add creator'}</span> · <span class="ed" onclick="openPick('i','${i.id}','source',event)">${esc(i.source)}</span></div>
-    <div class="d-meta">
-      <div class="d-cell tap" onclick="openPick('i','${i.id}','cls',event)"><div class="k">Class</div><div class="v" style="color:${c}">${esc(i.cls)}</div></div>
-      <div class="d-cell tap" onclick="openPick('i','${i.id}','status',event)"><div class="k">Status</div><div class="v">${ISTATUS[i.status]}</div></div>
-    </div>
-    ${pickPanelHTML('i',i.id)}
-    <div class="linkbox" onclick="editField('i','${i.id}','link',false,event)">${i.link?esc(i.link):'tap to add a link'}</div>
-    <div onclick="editField('i','${i.id}','angle',true,event)">${lines.length
-      ?`<div class="learn-box" style="background:#1A160D;border-color:#4A3F1A"><span class="lk" style="color:#FFD60A">What makes it a good idea</span><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`
-      :`<div class="learn-box" style="background:#1A160D;border-color:#4A3F1A"><span class="lk" style="color:#FFD60A">What makes it a good idea</span><div style="font-size:13px;color:#8A8A8A">tap to add</div></div>`}</div>
-    <div class="tiphint">Tap any part above to change it</div>
-    <div class="btn-row" style="margin-top:0">
-      ${i.link?`<button class="btn-half blue" onclick="window.open('${esc(i.link)}','_blank','noopener')">▶ Open video</button>`:''}
-      <button class="btn-half yellow" onclick="copyIdea('${i.id}')">📋 Copy everything</button>
-    </div>
-    <div class="btn-row">
-      ${i.status==='idea'?`<button class="btn-half orange" onclick="setIdeaStatus('${i.id}','making')">Start making it</button>`:''}
-      ${i.status!=='done'?`<button class="btn-half green" onclick="setIdeaStatus('${i.id}','done')">✓ Mark as done</button>`:''}
-      ${i.status!=='idea'?`<button class="btn-half" onclick="setIdeaStatus('${i.id}','idea')">Back to Idea</button>`:''}
-    </div>
-    <div class="btn-row">
-      <button class="btn-danger" style="flex:1" onclick="delIdea('${i.id}')">Delete</button>
-    </div>
-    <button class="btn-half" style="width:100%;margin-top:10px" onclick="closeModal('detailModal')">Close</button>`;
+  const E=(k,m)=>`editField('i','${id}','${k}',${!!m},event)`,P=k=>`openPick('i','${id}','${k}',event)`;
+  document.getElementById('detailBody').innerHTML=`${full?`<div class="c-h">${heroPic(full)}</div>`:''}${pageTop(`menuIdea('${id}')`)}
+    <div class="c-dt ${full?'':'np'}"><h1 onclick="${E('title')}">${tx(i.title)}</h1>
+      <p><span onclick="${E('who')}">${i.who?tx(i.who):'Add creator'}</span> · <span onclick="${P('source')}">${esc(i.source)}</span></p>
+      ${pickOpen==='source'?pickPanelHTML('i',id):''}
+      ${i.status!=='done'?`<button class="c-go" onclick="setIdeaStatus('${id}','${i.status==='making'?'done':'making'}')">${i.status==='making'?cI('circ',19,2.4)+'Mark as done':cI('hammer',19,2.1)+'Start making it'}</button>`:''}
+      ${lost?'<p class="c-no">The screenshot for this one was lost. Tap Picture to add it again.</p>':''}</div>
+    <div class="c-ac">${i.link?act('play','Video',`window.open(linkOf(DB.ideas.find(x=>x.id==='${id}').link),'_blank','noopener')`):''}${act('copy','Copy',`copyIdea('${id}')`)}${act('cam','Picture',`addShotToIdea('${id}')`)}${act('send','Claude',`sendOneToClaude('i','${id}')`)}</div>
+    ${listSec('What makes it a good idea',pts(i.angle),E('angle',1))}
+    <div class="c-se">Details</div><div class="c-ls c-de">
+      ${dRow('Status',ISTATUS[i.status],P('status'))}${pickOpen==='status'?pickPanelHTML('i',id):''}
+      ${dRow('Topic',esc(i.cls),P('cls'))}${pickOpen==='cls'?pickPanelHTML('i',id):''}
+      ${dRow('Saved',niceDate(i.added))}</div>
+    <div class="c-se">Link</div><div class="c-tap c-tx c-lk" onclick="${E('link')}">${i.link?esc(i.link):'<span class="c-no">Tap to add a link</span>'}</div>
+    <p class="c-note">Tap any part to change it.</p>`;
   openModal('detailModal');
 }
+function menuIdea(id){const i=DB.ideas.find(x=>x.id===id);if(!i)return;openMenu('',[
+  i.status!=='done'?{i:'circ',t:'Mark as done',f:()=>setIdeaStatus(id,'done')}:null,
+  i.status!=='idea'?{i:'undo',t:'Back to Ideas',f:()=>setIdeaStatus(id,'idea')}:null,mFix(),
+  {i:'trash',t:'Delete',red:1,f:()=>delIdea(id)}]);}
 function setIdeaStatus(id,s){
   const i=DB.ideas.find(x=>x.id===id);if(!i)return;
   const prev=i.status;i.status=s;save();closeModal('detailModal');renderIdeas();
@@ -1878,7 +1802,7 @@ function sendToIdeas(id){
 
 
 /* ================= PLANS ================= */
-let planView='groups', pSort='pri', pGroupF='All', doneOpen=false, planPick=null;
+let pSort='pri', doneOpen=false, planPick=null;
 function groupStats(gid){
   const rows=DB.plans.filter(p=>p.gid===gid);
   return {n:rows.length,done:rows.filter(p=>p.done).length};
@@ -1899,10 +1823,6 @@ function newGroup(){
 function newPlan(){openPlanForm(null);}
 function openGroup(gid){planGroup=gid;doneOpen=false;enterGroupLayer();renderPlans();window.scrollTo(0,0);}
 function closeGroupView(){planGroup=null;dropLayer('group');renderPlans();window.scrollTo(0,0);}
-function setPlanView(v){
-  if(v!==planView){planView=v;pSort=v==='done'?'new':'pri';pGroupF='All';}
-  renderPlans();
-}
 function setPlanDone(id,val,ev){
   if(ev)ev.stopPropagation();
   const p=DB.plans.find(x=>x.id===id);if(!p)return;
@@ -1925,133 +1845,41 @@ function sortPlans(rows,mode,byDone){
   if(mode==='old')return rows.sort((a,b)=>t(a)-t(b));
   return rows.sort((a,b)=>((PO[a.pri]??9)-(PO[b.pri]??9))||(tsOf(a)-tsOf(b)));
 }
-function planRowHTML(p,showGroup){
-  const a=AGE(tsOf(p)),c=PRI_COLOR[p.pri]||'#8A8A8A',imgs=p.imgs||[];
-  const g=showGroup?groupName(p.gid):'';
-  return `<div class="p-row" onclick="openPlan('${p.id}')">
-    <div class="edge" style="--e:${c}"></div>
-    ${imgs.length?`<div class="p-th"><img src="${imgs[0].thumb}" alt="">${imgs.length>1?`<span class="p-more">+${imgs.length-1}</span>`:''}</div>`:''}
-    <div class="p-main">
-      <div class="p-title">${esc(planTitle(p))}</div>
-      <div class="p-sub">${g?`<span style="color:#32ADE6">${esc(g)}</span> · `:''}<span style="color:${c}">${esc(p.pri)}</span> · <span style="color:${a.col}">${a.lab}</span></div>
-    </div>
-    <button class="p-done" onclick="setPlanDone('${p.id}',true,event)">✓ Done</button>
-  </div>`;
-}
-function doneRowHTML(p,showGroup){
-  const g=showGroup?groupName(p.gid):'',imgs=p.imgs||[];
-  const when=p.doneAt?'done '+AGE(p.doneAt).lab:'';
-  const sub=showGroup?[g?esc(g):'',when].filter(Boolean).join(' · '):'';
-  return `<div class="p-drow" onclick="openPlan('${p.id}')">
-    ${imgs.length?`<div class="p-th dim"><img src="${imgs[0].thumb}" alt="">${imgs.length>1?`<span class="p-more">+${imgs.length-1}</span>`:''}</div>`:''}
-    <div class="p-main"><div class="p-title">${esc(planTitle(p))}</div>${sub?`<div class="p-sub">${sub}</div>`:''}</div>
-    <button class="p-undo" onclick="setPlanDone('${p.id}',false,event)">Undo</button>
-  </div>`;
-}
-function ringSVG(pct,col,sz){
-  const r=26,C=2*Math.PI*r,d=C*Math.min(100,pct)/100;
-  return `<svg class="ring" width="${sz}" height="${sz}" viewBox="0 0 62 62" aria-hidden="true">
-    <circle cx="31" cy="31" r="26" fill="none" stroke="#262626" stroke-width="6"/>
-    ${pct>0?`<circle cx="31" cy="31" r="26" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${d.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 31 31)"/>`:''}
-    <text x="31" y="36" text-anchor="middle" fill="${col}" font-size="${pct>=100?13:15}" font-weight="800" font-family="Outfit,system-ui,sans-serif">${pct}%</text></svg>`;
-}
-function groupSub(st,inside){
-  if(!st.n)return inside?'No plans yet.':'No plans yet. Tap to add one.';
-  if(st.done===st.n)return `<span style="color:#30D158;font-weight:800">✓ All done</span> · ${st.n} plan${st.n===1?'':'s'}`;
-  return `<b>${st.n}</b> plan${st.n===1?'':'s'} · <b style="color:#30D158">${st.done}</b> done · <b style="color:#FF9F0A">${st.n-st.done}</b> left`;
-}
-/* v26: each group gets an icon box like the fitness Settings tiles */
-function groupIcon(name,idx){
-  const n=(name||'').toLowerCase();
-  const pick=[[/bet|sure|stake|match|football/,'ball'],[/content|youtube|video|channel|cine|movie/,'movie'],[/remind/,'bell'],[/vault|learn|lesson/,'book'],
-    [/fitness|gym|health|workout/,'dumb'],[/finance|money|budget|cash/,'coin'],[/life|track|habit/,'heart'],[/idea/,'bulb']].find(x=>x[0].test(n));
-  const cols=['vi','bl','am','gr','pk','ye'];
-  return `<span class="v11-ti ${cols[idx%cols.length]}">${svgI(pick?pick[1]:'folder')}</span>`;
-}
-function groupCardHTML(g,idx){
-  const st=groupStats(g.id),pct=pctOf(st.done,st.n),full=st.n&&st.done===st.n;
-  return `<div class="grp-card g2 ${!st.n?'g-empty':''} ${full?'full':''}" onclick="openGroup('${g.id}')">
-    ${full?`<span class="v11-ti gr">${svgI('check')}</span>`:groupIcon(g.name,idx||0)}
-    <div class="g2-main"><div class="g2-name">${esc(g.name)}</div><div class="g2-sub">${groupSub(st,false)}</div></div>
-    ${full?`<span class="v26-gck">${svgI('check')}</span>`:st.n?`<span class="v26-ring" style="width:44px;height:44px">${ringV26(pct,44).replace('<span>','<span style="font-size:11px">')}</span>`:'<span class="chev">›</span>'}
-  </div>`;
-}
+function groupCi(name){const n=(name||'').toLowerCase();
+  const p=[[/bet|sure|stake|match|football/,'ball'],[/content|youtube|video|channel|cine|movie/,'clap'],[/remind/,'bell'],[/vault|learn|lesson/,'book'],[/fitness|gym|health|workout/,'dumb'],[/finance|money|budget|cash/,'wallet'],[/life|track|habit/,'heart'],[/idea/,'bulb']].find(x=>x[0].test(n));return p?p[1]:'folder';}
+function tickBtn(p){return `<button class="c-o ${p.done?'on':''}" aria-label="${p.done?'Mark as not done':'Mark as done'}" onclick="setPlanDone('${p.id}',${!p.done},event)">${p.done?cI('check',17,3):''}</button>`;}
+function planRow(p,showGroup){const im=(p.imgs||[])[0],n=(p.imgs||[]).length,g=showGroup?groupName(p.gid):'';
+  const s=[g?tx(g):'',p.done?(p.doneAt?'Done '+AGE(p.doneAt).lab:'Done'):`<i class="${p.pri==='Very Important'?'vi':''}">${esc(p.pri)}</i>`,p.done?'':AGE(tsOf(p)).lab].filter(Boolean).join(' · ');
+  return `<div class="c-pl ${p.done?'dn':''}">${tickBtn(p)}<button onclick="openPlan('${p.id}')"><div>${tx(planTitle(p))}<small>${s}</small></div>${im?`<span class="pi"><img src="${im.thumb}" alt="">${n>1?`<b>${n}</b>`:''}</span>`:''}</button></div>`;}
 function renderPlans(){
-  const home=document.getElementById('plansHome'),gv=document.getElementById('planGroupView');
-  const all=DB.plans,n=all.length,doneN=all.filter(p=>p.done).length;
-  const pct=pctOf(doneN,n),col=pctCol(pct,n);
-  document.getElementById('pGroups').textContent=DB.groups.length;
-  document.getElementById('pLeft').textContent=n-doneN;
-  document.getElementById('pDone').textContent=doneN;
-  document.getElementById('pClearTxt').innerHTML=`<b style="display:inline;font-size:12px;color:#4ADE80">${doneN}</b> of ${n}`;
-  document.getElementById('pRing').innerHTML=ringV26(pct,50);
-  const ws=weekStart(),wk=all.filter(p=>p.done&&p.doneAt&&p.doneAt>=ws).length;
-  document.getElementById('pWeek').textContent=wk;
-  const gl0=document.getElementById('grpLabel');if(gl0)gl0.textContent='Your groups · '+DB.groups.length;
-  pillV26();
-  [['groups','#32ADE6'],['left','#FF9F0A'],['done','#30D158']].forEach(([k,c])=>{
-    const el=document.getElementById('pbox-'+k);el.classList.toggle('on',k===planView);el.style.setProperty('--sel',c);});
-
+  if(isOpen('listModal')&&(LS.kind==='p'||LS.kind==='g'))listBody();
+  if(page!=='plans')return;
+  const el=document.getElementById('page-plans');
   if(planGroup){
-    const g=DB.groups.find(x=>x.id===planGroup);
-    if(!g){closeGroupView();return;}
-    home.style.display='none';gv.style.display='block';
-    const st=groupStats(g.id),gp=pctOf(st.done,st.n),gc=pctCol(gp,st.n),full=st.n&&st.done===st.n;
-    document.getElementById('groupHead').innerHTML=`
-      <div class="card g2head ${full?'full':''}">
-        <div class="g2-top">
-          <div class="g2-main"><div class="g2-name"><span class="ed" onclick="renameGroup('${g.id}',event)">${esc(g.name)}</span></div><div class="g2-sub">${groupSub(st,true)}</div></div>
-          ${st.n?`<span class="v26-ring" style="width:58px;height:58px">${ringV26(gp,58)}</span>`:''}
-        </div>
-        <button class="btn-danger" style="width:100%;margin-top:14px" onclick="delGroup('${g.id}')">Delete this group</button>
-      </div>`;
-    const rows=DB.plans.filter(p=>p.gid===g.id);
-    const todo=rows.filter(p=>!p.done).sort((a,b)=>((PO[a.pri]??9)-(PO[b.pri]??9))||(tsOf(b)-tsOf(a)));
-    const dn=rows.filter(p=>p.done).sort((a,b)=>(b.doneAt||tsOf(b))-(a.doneAt||tsOf(a)));
-    let h='';
-    if(!rows.length)h=emptyHTML('📝','Nothing here yet','Tap Add a plan and write what you will do.');
-    else{
-      h+=`<div class="p-sec">To do · ${todo.length}</div>`;
-      h+=todo.length?todo.map(p=>planRowHTML(p,false)).join('')
-        :`<div class="empty" style="padding:22px 16px;margin-bottom:8px"><div class="ico">✅</div><h3>All done here</h3><p>Every plan in this group is finished.</p></div>`;
-      if(dn.length){
-        h+=`<button class="p-dsec" onclick="doneOpen=!doneOpen;renderPlans()"><span>✓ Done · ${dn.length}</span><span>${doneOpen?'▴':'▾'}</span></button>`;
-        if(doneOpen)h+=`<div class="p-dlist">${dn.map(p=>doneRowHTML(p,false)).join('')}</div>`;
-      }
-    }
-    document.getElementById('listPlans').innerHTML=h;
+    const g=DB.groups.find(x=>x.id===planGroup);if(!g){closeGroupView();return;}
+    const rows=DB.plans.filter(p=>p.gid===g.id),st=groupStats(g.id),todo=sortPlans(rows.filter(p=>!p.done),gSort,false),dn=sortPlans(rows.filter(p=>p.done),'new',true);
+    el.innerHTML=`<div class="c-top">${ib('back','All groups','closeGroupView()')}<span>${ib('search','Search',`openList('p','left',true,'${g.id}')`)}${ib('dots','More','menuGroup()')}</span></div>
+      <div class="c-dt np"><h1 class="gn" onclick="renameGroup('${g.id}',event)">${tx(g.name)}</h1><p>${st.n?st.done+' of '+st.n+' plans done':'No plans yet'}</p>${st.n?`<u class="c-pg"><s style="width:${pctOf(st.done,st.n)}%"></s></u>`:''}
+      <button class="c-go" onclick="openAddPlan()">${cI('plus',21,2.3)}Add a plan</button></div>
+      ${todo.length?`<button class="c-rh" onclick="menuGSort()"><b>To do</b><span>${SORTN[gSort]}${cI('chevD',17)}</span></button><div class="c-ls">${todo.map(p=>planRow(p,false)).join('')}</div>`:rows.length?emptyC('All done here','Every plan in this group is finished.'):emptyC('Nothing here yet','Tap Add a plan and write what you will do.')}
+      ${dn.length?`<button class="c-rh" onclick="doneOpen=!doneOpen;renderPlans()"><b>Done</b><span>${dn.length}${cI(doneOpen?'chevD':'chevR',18)}</span></button>${doneOpen?`<div class="c-ls">${dn.map(p=>planRow(p,false)).join('')}</div>`:''}`:''}`;
     return;
   }
-
-  home.style.display='block';gv.style.display='none';
-  const onGroups=planView==='groups';
-  document.getElementById('pvGroups').style.display=onGroups?'block':'none';
-  document.getElementById('pvList').style.display=onGroups?'none':'block';
-  if(onGroups){
-    document.getElementById('listGroups').innerHTML=DB.groups.length?DB.groups.map((g,k)=>groupCardHTML(g,k)).join('')
-      :emptyHTML('📋','No groups yet','Tap New group and name it, like YouTube Plans or Plans After Vacation.');
-    return;
-  }
-  const isDone=planView==='done';
-  const base=all.filter(p=>!!p.done===isDone);
-  const gl=DB.groups.filter(g=>base.some(p=>p.gid===g.id));
-  if(pGroupF!=='All'&&!gl.some(g=>g.id===pGroupF))pGroupF='All';
-  document.getElementById('pChips').innerHTML=[{id:'All',name:'All'},...gl].map(g=>
-    `<button class="chip ${g.id===pGroupF?'on':''}" style="--c:#32ADE6" onclick="pGroupF='${g.id}';renderPlans()">${esc(g.name)}</button>`).join('');
-  document.getElementById('pSortRow').innerHTML=[['pri','Importance'],['old','Oldest'],['new','Newest']].map(([k,l])=>
-    `<button class="sort-btn ${k===pSort?'on':''}" onclick="pSort='${k}';renderPlans()">${l}</button>`).join('');
-  const si=document.getElementById('searchP');
-  si.placeholder=isDone?'Search finished plans':'Search plans left to do';
-  const q=si.value.toLowerCase().trim();
-  const rows=sortPlans(base.filter(p=>(pGroupF==='All'||p.gid===pGroupF)
-    &&(!q||(planTitle(p)+' '+(p.text||'')+' '+groupName(p.gid)).toLowerCase().includes(q))),pSort,isDone);
-  let h;
-  if(rows.length)h=isDone?`<div class="p-dlist">${rows.map(p=>doneRowHTML(p,true)).join('')}</div>`:rows.map(p=>planRowHTML(p,true)).join('');
-  else if(!base.length)h=isDone?emptyHTML('🏁','Nothing finished yet','Tap ✓ Done on a plan and it lands here.')
-    :(n?emptyHTML('🎉','All clear','Every plan is done. Add new ones inside a group.'):emptyHTML('📋','No plans yet','Open a group and tap Add a plan.'));
-  else h=emptyHTML('🔍','Nothing matches','Try another word or pick All.');
-  document.getElementById('listAllPlans').innerHTML=h;
+  const left=sortPlans(DB.plans.filter(p=>!p.done),'pri',false),dn=DB.plans.length-left.length,h=left[0]||null;let x='';
+  if(h){const im=(h.imgs||[])[0];
+    x+=`<div class="c-h ph" onclick="openPlan('${h.id}')">${im?heroPic(im.thumb):'<div class="c-pic"><img class="wide" src="./icons/plan-hero.webp" alt=""></div>'}<div class="c-t"><h1>${tx(planTitle(h))}</h1><p>${[groupName(h.gid),h.pri].filter(Boolean).map(tx).join(' · ')}</p><button class="c-go" onclick="setPlanDone('${h.id}',true,event)">${cI('circ',19,2.4)}Mark as done</button></div></div>`;}
+  x+=`<div class="c-top"><b class="c-tt">Plans</b><span>${ib('search','Search',"openList('p','left',true)")}${ib('plus','Add a plan','openAddPlan()')}${ib('dots','More','menuPlans()')}</span></div>`;
+  if(left.length)x+=rowHead('To do',left.length,"openList('p','left')")+(left.length>1?`<div class="c-pc" data-rw="todo">${left.slice(1,13).map(p=>`<div onclick="openPlan('${p.id}')"><b>${tx(planTitle(p))}</b><p>${[groupName(p.gid),AGE(tsOf(p)).lab].filter(Boolean).map(tx).join(' · ')}</p>${tickBtn(p)}</div>`).join('')}</div>`:'');
+  if(DB.groups.length)x+=rowHead('Groups',DB.groups.length,"openList('g','')")+`<div class="c-gr" data-rw="grp">${DB.groups.map(g=>{const s=groupStats(g.id);return `<button onclick="openGroup('${g.id}')"><i>${cI(groupCi(g.name),27,1.7)}</i><b>${tx(g.name)}</b><p>${!s.n?'No plans yet':s.done===s.n?'All done':(s.n-s.done)+' left'}</p></button>`;}).join('')}</div>`;
+  if(dn)x+=rowHead('Done',dn,"openList('p','done')");
+  if(!h)x+=`<div class="c-em"><h3>${DB.plans.length?'All clear':'No plans yet'}</h3><p>${DB.plans.length?'Every plan is done.':'Write your first plan, or paste one from Claude.'}</p><button class="c-go" onclick="openAddPlan()">${cI('plus',21,2.3)}Add a plan</button></div>`;
+  keepRows(el,`<div class="${h?'':'c-np'}">${x}</div>`);
+  if(h&&(h.imgs||[])[0])heroFull(h.imgs[0].id,el);
 }
+function menuPlans(){openMenu('',[{i:'send',t:'Send all plans to Claude',s:'Every plan left to do',f:()=>sendAllToClaude('p')},mFix(),{i:'folder',t:'New group',f:newGroup}]);}
+function menuGroup(){const id=planGroup;openMenu('',[{i:'send',t:'Send this group to Claude',s:'Every plan left to do',f:()=>sendAllToClaude('p')},mFix(),
+  {i:'pencil',t:'Rename group',f:()=>renameGroup(id,{stopPropagation(){}})},{i:'trash',t:'Delete this group',red:1,f:()=>delGroup(id)}]);}
+function menuGSort(){openMenu('Sort',['pri','new','old'].map(s=>({t:SORTN[s],on:gSort===s,f:()=>{gSort=s;renderPlans();}})));}
 function renameGroup(gid,ev){
   ev.stopPropagation();
   const g=DB.groups.find(x=>x.id===gid);
@@ -2069,40 +1897,24 @@ async function delGroup(gid){
 }
 async function openPlan(id){
   const p=DB.plans.find(x=>x.id===id);if(!p)return;
-  const shots=[];
-  for(const im of (p.imgs||[])){const full=await idbGet('images',im.id);shots.push({id:im.id,src:full||im.thumb});}
-  const a=AGE(tsOf(p)),hasT=!!(p.title||'').trim(),g=groupName(p.gid);
+  curShots=[];
+  for(const im of (p.imgs||[])){const full=await idbGet('images',im.id);curShots.push({id:im.id,src:full||im.thumb});}
+  const hasT=!!(p.title||'').trim(),g=groupName(p.gid),h=curShots[0];
   curDetail='p:'+id;
-  document.getElementById('detailBody').innerHTML=`
-    <div class="d-title ed ${hasT?'':'auto-t'}" onclick="editPlan('title','${p.id}',event)">${esc(planTitle(p))}</div>
-    <div class="d-who" style="color:#32ADE6">${g?'In '+esc(g):'Plan'}${hasT?'':' · <span style="color:#8A8A8A">tap the title to name it</span>'}</div>
-    <div class="p-textbox" onclick="editPlan('text','${p.id}',event)">
-      <div class="top"><span class="lab">Your plan</span><button class="p-copy" onclick="event.stopPropagation();copyPlan('${p.id}')">📋 Copy</button></div>
-      <div class="p-full">${esc(p.text)}</div>
-      <div class="p-tap">Tap the text to edit it</div>
-    </div>
-    <div class="d-meta">
-      <div class="d-cell tap" onclick="openPlanPick('${p.id}',event)"><div class="k">Importance</div><div class="v" style="color:${PRI_COLOR[p.pri]}">${esc(p.pri)}</div></div>
-      <div class="d-cell"><div class="k">Status</div><div class="v" style="color:${p.done?'#30D158':'#FF9F0A'}">${p.done?'Done'+(p.doneAt?' '+AGE(p.doneAt).lab:''):'To do'}</div></div>
-      <div class="d-cell"><div class="k">Added</div><div class="v">${esc(p.added)}</div></div>
-      <div class="d-cell"><div class="k">Age</div><div class="v" style="color:${a.col}">${a.lab}</div></div>
-    </div>
-    ${planPick===p.id?`<div class="pickpanel"><div class="k">Importance</div><div class="row2">
-      ${PRIS.map(o=>`<button class="chip ${o===p.pri?'on':''}" style="--c:${PRI_COLOR[o]}" onclick="setPlanPri('${p.id}','${o}')">${o}</button>`).join('')}</div></div>`:''}
-    ${shots.map((sh,n)=>`<img class="big-shot" src="${sh.src}" alt="">
-      <div class="btn-row" style="margin:-4px 0 12px">
-        <button class="btn-half blue" onclick="saveImage('${sh.src}',${n})">⬇ Save to gallery</button>
-        <button class="btn-danger" style="flex:1" onclick="removeShot('${p.id}','${sh.id}')">Remove</button>
-      </div>`).join('')}
-    <button class="btn-half blue" style="width:100%" onclick="addPlanShot('${p.id}')">📷 Add screenshot</button>
-    <div class="tiphint" style="margin-top:8px">Tap the title or the text to change it.</div>
-    <button class="${p.done?'btn-half':'btn-green'}" style="width:100%" onclick="planDoneFromDetail('${p.id}',${!p.done})">${p.done?'↩ Mark as not done':'✓ Mark as done'}</button>
-    <div class="btn-row">
-      <button class="btn-danger" style="flex:1" onclick="delPlan('${p.id}')">Delete</button>
-    </div>
-    <button class="btn-half" style="width:100%;margin-top:10px" onclick="closeModal('detailModal')">Close</button>`;
+  document.getElementById('detailBody').innerHTML=`${h?`<div class="c-h">${heroPic(h.src)}</div>`:''}${pageTop(`menuPlan('${id}')`)}
+    <div class="c-dt ${h?'':'np'}"><h1 onclick="editPlan('title','${id}',event)">${tx(planTitle(p))}</h1><p>${[g,p.pri].filter(Boolean).map(tx).join(' · ')}${hasT?'':' · tap the title to name it'}</p>
+      <button class="c-go" onclick="planDoneFromDetail('${id}',${!p.done})">${p.done?cI('undo',19,2.2)+'Mark as not done':cI('circ',19,2.4)+'Mark as done'}</button></div>
+    <div class="c-ac">${act('copy','Copy',`copyPlan('${id}')`)}${act('cam','Pictures',`addPlanShot('${id}')`)}${act('send','Claude',`sendOneToClaude('p','${id}')`)}</div>
+    <div class="c-se">Your plan</div><div class="c-tap c-tx" onclick="editPlan('text','${id}',event)">${tx(p.text)}</div>
+    <div class="c-se">Details</div><div class="c-ls c-de">
+      ${dRow('Importance',esc(p.pri),`openPlanPick('${id}',event)`,p.pri==='Very Important'?'vi':'')}
+      ${planPick===id?`<div class="pickpanel"><div class="row2">${PRIS.map(o=>`<button class="chip ${o===p.pri?'on':''}" onclick="setPlanPri('${id}','${o}')">${o}</button>`).join('')}</div></div>`:''}
+      ${dRow('Status',p.done?'Done'+(p.doneAt?' '+AGE(p.doneAt).lab:''):'To do')}${dRow('Added',niceDate(p.added)+', '+AGE(tsOf(p)).lab)}</div>
+    ${curShots.length?`<div class="c-se">Pictures</div>${curShots.map((s,n)=>`<img class="big-shot" src="${s.src}" alt=""><div class="c-2"><button onclick="saveImage(curShots[${n}].src,${n})">${cI('down',18)}Save to gallery</button><button class="red" onclick="removeShot('${id}','${s.id}')">${cI('trash',18)}Remove</button></div>`).join('')}`:''}
+    <p class="c-note">Tap the title or the text to change it.</p>`;
   openModal('detailModal');
 }
+function menuPlan(id){openMenu('',[{i:'cam',t:'Add pictures',f:()=>addPlanShot(id)},mFix(),{i:'trash',t:'Delete',red:1,f:()=>delPlan(id)}]);}
 function editPlan(field,id,ev){
   const p=DB.plans.find(x=>x.id===id);if(!p)return;
   startEdit(ev,{val:field==='title'?(p.title||''):p.text,multi:field==='text',
@@ -2176,14 +1988,14 @@ function renderPfShots(){
 function pickPlanFormShot(){pendingPlanImg='__form__';document.getElementById('pImg').click();}
 let pfGid='';
 function findGroupByName(n){
-  const t=(n||'').trim().toLowerCase();if(!t)return null;
-  const ex=DB.groups.find(g=>g.name.trim().toLowerCase()===t);if(ex)return ex;
-  const loose=DB.groups.filter(g=>{const x=g.name.trim().toLowerCase();return x.includes(t)||t.includes(x);});
+  const K=x=>noEmo(x).trim().toLowerCase(),t=K(n||'');if(!t)return null;
+  const ex=DB.groups.find(g=>K(g.name)===t);if(ex)return ex;
+  const loose=DB.groups.filter(g=>{const x=K(g.name);return x.includes(t)||t.includes(x);});
   return loose.length===1?loose[0]:null;
 }
 function buildPfGroups(){
   document.getElementById('pfGroups').innerHTML=DB.groups.map(g=>
-    `<button class="pick ${g.id===pfGid?'on':''}" style="--c:#32ADE6" onclick="pickPfGroup('${g.id}')">${esc(g.name)}</button>`).join('')
+    `<button class="pick ${g.id===pfGid?'on':''}" style="--c:#32ADE6" onclick="pickPfGroup('${g.id}')">${tx(g.name)}</button>`).join('')
     +`<button class="pick ${pfGid==='__new__'?'on':''}" style="--c:#30D158" onclick="pickPfGroup('__new__')">+ New group</button>`;
   document.getElementById('pfNewWrap').style.display=pfGid==='__new__'?'block':'none';
 }
@@ -2314,7 +2126,7 @@ function normalize(o){
     link:o.link||'',title:o.title||'Untitled video',who:o.who||'',source:o.source||'Other',
     cls:o.cls||'Other',tags:o.tags||[],len:o.len||'5 to 15 min',pri:normPri(o.pri),
     learn:o.learn||'',why:o.why||'',lesson:o.lesson||'',applied:!!o.applied,
-    added:o.added||today(),done:o.done||'',hasImg:!!o.hasImg||!!o.img||!!o.thumb,thumb:o.thumb||'',ts:o.ts||0};
+    added:o.added||today(),done:o.done||'',hasImg:!!o.hasImg||!!o.img||!!o.thumb,thumb:o.thumb||'',ts:o.ts||0,watchAt:+o.watchAt||0};
 }
 async function adoptV2(items){
   const out=[];
@@ -2352,11 +2164,6 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.onclick=e=>{if(e.target
   loadText();
   buildPickers();
   page='home';
-  const isIdeas=DB.mode==='ideas';
-  document.getElementById('mode-learn').classList.toggle('on',!isIdeas);
-  document.getElementById('mode-ideas').classList.toggle('on',isIdeas);
-  document.getElementById('learnHome').style.display=isIdeas?'none':'block';
-  document.getElementById('ideasHome').style.display=isIdeas?'block':'none';
   renderNav();go('home');
   IDB=await idbOpen();
   if(await migrate())render();
@@ -2366,7 +2173,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>m.onclick=e=>{if(e.target
   DB.items.forEach(it=>{if(!it.thumb&&THUMBS[it.id]){it.thumb=THUMBS[it.id];it.hasImg=true;moved=true;}});
   DB.ideas.forEach(it=>{if(!it.thumb&&THUMBS[it.id]){it.thumb=THUMBS[it.id];it.hasImg=true;moved=true;}});
   if(moved)save();
-  render();renderIdeas();renderPlans();renderStorage();
+  render();renderPlans();renderStorage();
   if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted){
     const already=await navigator.storage.persisted();
     if(!already)navigator.storage.persist();
@@ -2401,17 +2208,17 @@ window.addEventListener('load',v26InstShow);
   function addMic(box){
     if(box.dataset.vt||box.type==='url'||box.type==='number'||box.type==='date'||box.classList.contains('search-input')||box.inputMode==='url') return;
     box.dataset.vt='1';
-    var b=document.createElement('button'); b.type='button'; b.className='vt-mic'; b.textContent='🎤 Speak';
+    var b=document.createElement('button'); b.type='button'; b.className='vt-mic'; b.innerHTML=cI('mic',17)+'Speak';
     b.onclick=function(){
-      if(!SR){ alert('Voice typing is not in this browser. Tap the box and use the 🎤 on your keyboard instead.'); box.focus(); return; }
+      if(!SR){ alert('Voice typing is not in this browser. Tap the box and use the microphone on your keyboard instead.'); box.focus(); return; }
       if(live){ var was=live.btn; live.rec.stop(); if(was===b) return; }
       var rec=new SR(); rec.lang='en-GB'; rec.continuous=true; rec.interimResults=false;
       var base=box.value, got='';
       rec.onresult=function(e){ for(var i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) got+=e.results[i][0].transcript+' ';
         var sep=box.tagName==='TEXTAREA'?'\n':' '; box.value=(base?base+(base.endsWith('\n')?'':sep):'')+got.trim(); box.dispatchEvent(new Event('input',{bubbles:true})); };
-      rec.onend=function(){ live=null; b.textContent='🎤 Speak'; b.classList.remove('rec'); };
+      rec.onend=function(){ live=null; b.innerHTML=cI('mic',17)+'Speak'; b.classList.remove('rec'); };
       rec.onerror=function(ev){ if(ev&&ev.error==='not-allowed') alert('Allow the microphone for this app, then tap Speak again.'); };
-      rec.start(); live={rec:rec,btn:b}; b.textContent='⏹ Stop'; b.classList.add('rec');
+      rec.start(); live={rec:rec,btn:b}; b.innerHTML=cI('stop',17)+'Stop'; b.classList.add('rec');
     };
     box.insertAdjacentElement('afterend',b);
   }
@@ -2471,48 +2278,7 @@ window.addEventListener('load',v26InstShow);
     head=head.replace('Please help me do this.','Please help me do these, one at a time, starting with the most important.').replace('Please teach me this,','Please teach me these one at a time,').replace('put this idea','put these ideas');
     await share(head+(pics.length?'\nPictures attached: '+Math.min(pics.length,10)+(pics.length>10?' (first 10)':''):'')+'\n\n'+parts.join('\n\n----------\n\n'),pics);
   };
-  function addOneBtn(kind,id){ var b=document.getElementById('detailBody'); if(!b||b.querySelector('.stc-btn')) return;
-    var x=document.createElement('button'); x.className='stc-btn'; x.textContent='✳ Send to Claude'+(kind==='v'?' (teach me)':''); x.onclick=function(){ sendOneToClaude(kind,id); }; b.insertBefore(x,b.firstChild); }
-  var oP=openPlan, oD=openDetail, oI=openIdea;
-  openPlan=async function(id){ await oP.apply(this,arguments); addOneBtn('p',id); };
-  openDetail=async function(id){ await oD.apply(this,arguments); addOneBtn('v',id); };
-  openIdea=async function(id){ await oI.apply(this,arguments); addOneBtn('i',id); };
-  function bar(before,kind,label){ var el=document.getElementById(before); if(!el||el.previousElementSibling&&el.previousElementSibling.classList.contains('stc-all')) return;
-    var x=document.createElement('button'); x.className='stc-btn stc-all'; x.textContent=label; x.onclick=function(){ sendAllToClaude(kind); }; el.parentNode.insertBefore(x,el); }
-  bar('listVault','v','✳ Send all to Claude (teach me)');
-  bar('listIdeas','i','✳ Send all ideas to Claude');
-  bar('listGroups','p','✳ Send all plans to Claude');
-  bar('listPlans','p','✳ Send this group to Claude');
 })();
-</script>
-<!-- v26.4 (Philip, 16 Nov 2026): Add a video moved into a green + button above Fix notes; Free moment and videos-waiting banner removed -->
-<style>
-#addBtn{position:fixed;right:16px;bottom:166px;z-index:9998;width:48px;height:48px;border-radius:50%;border:0;background:#16A34A;color:#fff;font-size:30px;font-weight:400;line-height:48px;padding:0;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-#addBtn:active{transform:scale(.94)}
-#addSheet{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:none}
-#addSheet .in{position:absolute;left:0;right:0;bottom:0;background:#141416;border-top:1px solid #1F2023;border-radius:22px 22px 0 0;padding:16px 16px 30px;animation:popIn .24s cubic-bezier(.22,.8,.3,1) both}
-#addSheet .grab{width:38px;height:4px;border-radius:2px;background:#2C2D31;margin:0 auto 14px}
-#addSheet h3{margin:0 0 4px;font-size:16px;font-weight:800;color:#F4F4F5}
-#addSheet small{display:block;font-size:12px;color:#8B8F97;margin-bottom:14px}
-#addSheet .cap-btn{width:100%;height:50px;margin-bottom:10px;font-size:15px}
-</style>
-<button id="addBtn" title="Add a video" onclick="openAdd()">+</button>
-<div id="addSheet" onclick="if(event.target===this)closeAdd()"><div class="in">
-  <div class="grab"></div>
-  <h3 id="addTtl">Add a video</h3>
-  <small>Copy AI reply, then Paste</small>
-  <button class="cap-btn cap-ai" id="addPaste" onclick="closeAdd();pasteNew()"><svg class="v26-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 11h6M9 15h4"/></svg>Paste</button>
-  <button class="cap-btn cap-link" id="addFill" onclick="closeAdd();openForm()">Fill it in myself</button>
-</div></div>
-<script>
-function updAddBtn(){const b=document.getElementById('addBtn');if(!b)return;b.style.display=page==='home'?'flex':'none';b.title=DB.mode==='ideas'?'Add an idea':'Add a video';}
-function openAdd(){const i=DB.mode==='ideas';
-  document.getElementById('addTtl').textContent=i?'Add an idea':'Add a video';
-  document.getElementById('addPaste').onclick=function(){closeAdd();i?pasteIdea():pasteNew();};
-  document.getElementById('addFill').onclick=function(){closeAdd();i?openIdeaForm():openForm();};
-  document.getElementById('addSheet').style.display='block';}
-function closeAdd(){document.getElementById('addSheet').style.display='none';}
-updAddBtn();
 </script>
 <!-- v24.4 (Philip, 28 Oct 2026): FIX NOTES - save fixes and ideas with pictures and voice, then send them all to Claude in one go -->
 <style>
@@ -2533,24 +2299,24 @@ updAddBtn();
 #fxSheet .note .x{float:right;background:none;border:0;color:#999;font-size:18px}
 #fxSheet .muted{color:#9a9a9a;font-size:13px}
 </style>
-<button id="fxBtn" title="Fix notes">📝<b id="fxCount" style="display:none"></b></button>
+<button id="fxBtn" title="Fix notes"><b id="fxCount" style="display:none"></b></button>
 <div id="fxSheet"><div class="in">
-  <h3>📝 Fix notes · <span id="fxApp"></span></h3>
+  <h3>Fix notes · <span id="fxApp"></span></h3>
   <div class="muted">Write or speak a fix or idea, add screenshots, save. When you are ready, tap <b>Send all to Claude</b>: every note and picture goes in one share.</div>
-  <textarea id="fxText" placeholder="What should change? (tap 🎤 to speak)"></textarea>
+  <textarea id="fxText" placeholder="What should change? (or tap Speak)"></textarea>
   <div class="row">
-    <button class="b" id="fxMic">🎤 Speak</button>
-    <button class="b" id="fxPic">🖼️ Add pictures</button>
+    <button class="b" id="fxMic"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><rect x="9" y="2" width="6" height="13" rx="3" /></svg>Speak</button>
+    <button class="b" id="fxPic"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>Add pictures</button>
     <input type="file" id="fxFile" accept="image/*" multiple style="display:none">
   </div>
   <div class="pics" id="fxNewPics"></div>
   <div class="row"><button class="b main" id="fxSave">Save note</button></div>
   <div class="row">
-    <button class="b main" id="fxSend">📤 Send all to Claude</button>
-    <button class="b" id="fxCopy">📋 Copy all text</button>
+    <button class="b main" id="fxSend"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /><path d="M20.7 3.3 9.34 14.66" /></svg>Send all to Claude</button>
+    <button class="b" id="fxCopy"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy all text</button>
   </div>
-  <div class="row"><button class="b" id="fxDone">✓ Clear sent notes</button><button class="b" id="fxClose">Close</button></div>
-  <div class="row"><button class="b" id="fxKey">🔗 Laptop sync</button></div>
+  <div class="row"><button class="b" id="fxDone">Clear sent notes</button><button class="b" id="fxClose">Close</button></div>
+  <div class="row"><button class="b" id="fxKey"><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /><path d="m9 15 6-6" /></svg>Laptop sync</button></div>
   <div class="muted" id="fxSyncLine" style="margin:2px 0 6px"></div>
   <div id="fxList"></div>
 </div></div>
@@ -2573,11 +2339,11 @@ updAddBtn();
   async function draw(){const L=(await all()).filter(n=>!n.gone);const open=L.filter(n=>st(n)==='new');const c=$('fxCount');c.style.display=open.length?'block':'none';c.textContent=open.length;
     /* 1.3 (Philip, 30 Oct): grouped like the laptop Fix Hub - New on top, then Sent to Claude, then Fixed */
     /* 1.4 (Philip, 1 Nov): the notes look like the laptop Fix Hub: status chip, phone/laptop chip, date, colour line */
-    const TG={new:['NEW','#3a1e1f','#ff8a8d','#ff5a5f'],sent:['SENT ✓','#1d2a3d','#6aa8ff','#4b8bf5'],fixed:['FIXED ✅','#173326','#4ade80','#22c55e']};
+    const TG={new:['NEW','#3a1e1f','#ff8a8d','#ff5a5f'],sent:['SENT','#1d2a3d','#6aa8ff','#4b8bf5'],fixed:['FIXED','#173326','#4ade80','#22c55e']};
     const chip=(t,bg,fg)=>`<span style="display:inline-block;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;letter-spacing:.3px;margin:0 5px 5px 0;background:${bg};color:${fg}">${t}</span>`;
-    const card=n=>{const T=TG[st(n)]||TG.new;return `<div class="note" style="border-left:4px solid ${T[3]}${st(n)==='fixed'?';background:#13201a':''}"><button class="x" data-del="${n.id}">✕</button><div>${chip(T[0],T[1],T[2])}${chip(n.src==='laptop'?'💻 Laptop':'📱 Phone','#222226','#bbb')}${chip(new Date(n.id).toLocaleString([],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),'#222226','#999')}</div><div style="margin-top:2px;line-height:1.4">${esc(n.text||'(picture only)').replace(/\n/g,'<br>')}</div>${(n.pics||[]).length?`<div class="pics">${n.pics.map(p=>`<img src="${p}">`).join('')}</div>`:''}</div>`;};const R=L.slice().reverse();const gN=R.filter(n=>st(n)==='new'),gS=R.filter(n=>st(n)==='sent'),gF=R.filter(n=>st(n)==='fixed');
+    const card=n=>{const T=TG[st(n)]||TG.new;return `<div class="note" style="border-left:4px solid ${T[3]}${st(n)==='fixed'?';background:#13201a':''}"><button class="x" data-del="${n.id}" aria-label="Delete this note">${cI('x',18)}</button><div>${chip(T[0],T[1],T[2])}${chip(n.src==='laptop'?'Laptop':'Phone','#222226','#bbb')}${chip(new Date(n.id).toLocaleString([],{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),'#222226','#999')}</div><div style="margin-top:2px;line-height:1.4">${esc(n.text||'(picture only)').replace(/\n/g,'<br>')}</div>${(n.pics||[]).length?`<div class="pics">${n.pics.map(p=>`<img src="${p}">`).join('')}</div>`:''}</div>`;};const R=L.slice().reverse();const gN=R.filter(n=>st(n)==='new'),gS=R.filter(n=>st(n)==='sent'),gF=R.filter(n=>st(n)==='fixed');
     const grp=(t,a,open,col)=>a.length?`<details ${open?'open':''} style="margin:10px 0"><summary style="cursor:pointer;font-weight:800;padding:11px 14px;border-radius:14px;background:#1b1c1f;border:1px solid #2a2b2f;color:${col||'#fff'}">${t} (${a.length})</summary>${a.map(card).join('')}</details>`:'';
-    $('fxList').innerHTML=L.length?(`<div style="font-weight:700;margin:10px 0 4px">🆕 New (${gN.length})</div>`+(gN.length?gN.map(card).join(''):'<div class="muted">Nothing new. Sent notes are below.</div>')+grp('📤 Sent to Claude',gS,false,'#6aa8ff')+grp('✅ Fixed',gF,false,'#4ade80')):'<div class="muted">No notes yet.</div>';
+    $('fxList').innerHTML=L.length?(`<div style="font-weight:700;margin:10px 0 4px">New (${gN.length})</div>`+(gN.length?gN.map(card).join(''):'<div class="muted">Nothing new. Sent notes are below.</div>')+grp('Sent to Claude',gS,false,'#6aa8ff')+grp('Fixed',gF,false,'#4ade80')):'<div class="muted">No notes yet.</div>';
     syncLine();}
   function drawNew(){$('fxNewPics').innerHTML=newPics.map(p=>`<img src="${p}">`).join('');}
   $('fxBtn').onclick=()=>{$('fxSheet').style.display='block';draw();kick();};
@@ -2628,9 +2394,9 @@ function voiceTyping(btn,box,tell){
   sel.innerHTML='<option value="light">Auto-correct: Light</option><option value="off">Auto-correct: Off</option>';
   sel.value=voiceMode();sel.onchange=()=>{try{localStorage.setItem('voice_clean',sel.value);}catch(_){}};
   btn.insertAdjacentElement('afterend',sel);
-  const label=()=>{const s=Math.floor((Date.now()-st.t0)/1000);btn.textContent=`⏹ Stop ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
+  const label=()=>{const s=Math.floor((Date.now()-st.t0)/1000);btn.innerHTML=cI('stop',18)+`Stop ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
   const show=()=>{box.value=[st.base,st.done,st.sess].filter(Boolean).join(' ');box.scrollTop=box.scrollHeight;
-    liveEl.textContent=st.live?'🎤 '+st.live:'';};
+    liveEl.textContent=st.live||'';};
   const keep=()=>{const s=[st.sess,st.live].filter(Boolean).join(' ').trim();st.sess='';st.live='';
     if(!s)return;if(st.done&&!/[.!?]$/.test(st.done))st.done+='.';st.done=(st.done+' '+s).trim();};
   function one(){
@@ -2648,13 +2414,13 @@ function voiceTyping(btn,box,tell){
     r.onend=()=>{keep();show();if(st.on)one();else end();};
     try{r.start();}catch(e){setTimeout(()=>{if(st.on)one();},300);}
   }
-  function end(){clearInterval(st.tick);st.tick=null;btn.textContent='🎤 Speak';btn.classList.remove('rec');
+  function end(){clearInterval(st.tick);st.tick=null;btn.innerHTML=cI('mic',18)+'Speak';btn.classList.remove('rec');
     try{st.lock&&st.lock.release();}catch(_){}st.lock=null;
     keep();const said=voiceClean(st.done);box.value=[st.base,said].filter(Boolean).join(' ');st.done='';liveEl.textContent='';
     box.dispatchEvent(new Event('input',{bubbles:true}));}
   function stop(){st.on=false;try{if(st.rec)st.rec.stop();else end();}catch(_){end();}}
   btn.onclick=async()=>{
-    if(!SR){tell&&tell('Voice typing is not in this browser. Tap the box and use the 🎤 on your keyboard (or Win+H).');box.focus();return;}
+    if(!SR){tell&&tell('Voice typing is not in this browser. Tap the box and use the microphone on your keyboard (or Win+H).');box.focus();return;}
     if(st.on){stop();return;}
     st.on=true;st.done='';st.sess='';st.live='';st.base=box.value.trim();st.t0=Date.now();
     btn.classList.add('rec');label();st.tick=setInterval(label,1000);
@@ -2667,7 +2433,7 @@ function voiceTyping(btn,box,tell){
   function bundle(L){return `FIXES FOR ${APP.toUpperCase()} (${L.length} notes, ${new Date().toLocaleDateString()})\n\n`+L.map((n,i)=>`${i+1}. ${n.text||'(see picture)'}${(n.pics||[]).length?`  [pictures: ${n.pics.map((_,k)=>`note${i+1}-${k+1}.jpg`).join(', ')}]`:''}`).join('\n\n');}
   async function toFile(data,name){const b=await (await fetch(data)).blob();return new File([b],name,{type:'image/jpeg'});}
   const openNotes=async()=>(await all()).filter(n=>!n.gone&&st(n)==='new');
-  $('fxCopy').onclick=async()=>{const L=await openNotes();try{await navigator.clipboard.writeText(bundle(L));alert('Copied ✓');}catch(e){prompt('Copy this:',bundle(L));}};
+  $('fxCopy').onclick=async()=>{const L=await openNotes();try{await navigator.clipboard.writeText(bundle(L));alert('Copied');}catch(e){prompt('Copy this:',bundle(L));}};
   $('fxSend').onclick=async()=>{const L=await openNotes();if(!L.length){alert('No new notes to send.');return;}
     const txt=bundle(L);const files=[new File([txt],'fixes.txt',{type:'text/plain'})];
     for(let i=0;i<L.length;i++)for(let k=0;k<(L[i].pics||[]).length;k++)files.push(await toFile(L[i].pics[k],`note${i+1}-${k+1}.jpg`));
@@ -2709,7 +2475,7 @@ function voiceTyping(btn,box,tell){
     catch(e){lastErr=String(e.message||e).slice(0,80);}finally{busy=false;syncLine();}}
   function kick(){clearTimeout(kt);kt=setTimeout(run,1200);}
   function syncLine(){const e=$('fxSyncLine');if(!e)return;const c=cfg();
-    e.textContent=!c.token?'💻 Laptop Fix Hub: off · tap 🔗 Laptop sync to connect':!c.on?'💻 Laptop Fix Hub: turned off':lastErr?'💻 Laptop Fix Hub: problem · '+lastErr:lastOk?'💻 Laptop Fix Hub: in step ✓ '+new Date(lastOk).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'💻 Laptop Fix Hub: on';}
+    e.textContent=!c.token?'Laptop Fix Hub: off · tap Laptop sync to connect':!c.on?'Laptop Fix Hub: turned off':lastErr?'Laptop Fix Hub: problem · '+lastErr:lastOk?'Laptop Fix Hub: in step '+new Date(lastOk).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Laptop Fix Hub: on';}
   $('fxKey').onclick=()=>{const c=cfg();
     if(!c.token){const t=prompt('Paste the GitHub key for the private mailbox (surestake707-sync). It stays only on this phone:');if(!t||!t.trim())return;
       try{localStorage.setItem('fixhub_sync',JSON.stringify({repo:REPO,token:t.trim(),on:true}));}catch(e){}run();return;}
@@ -2736,7 +2502,7 @@ function voiceTyping(btn,box,tell){
     const b='background:#1c1c1f;color:#fff;border:1px solid #333;border-radius:12px;font:700 16px system-ui,sans-serif;padding:10px 16px;min-width:48px;cursor:pointer';
     v.innerHTML='<div id="fxPicRec" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:14px;color:#ff5a5f;font:700 13px system-ui,sans-serif"></div>'+
       '<img id="fxPicImg" alt="" style="max-width:100%;max-height:80vh;object-fit:contain;border-radius:10px;touch-action:pinch-zoom">'+
-      '<div style="display:flex;gap:10px;align-items:center;margin-top:14px"><button data-pv="-1" style="'+b+'">‹</button><span id="fxPicN" style="color:#bbb;font:600 13px system-ui,sans-serif;min-width:44px;text-align:center"></span><button data-pv="1" style="'+b+'">›</button><button data-pv="0" style="'+b+'">✕ Close</button></div>';
+      '<div style="display:flex;gap:10px;align-items:center;margin-top:14px"><button data-pv="-1" style="'+b+'">‹</button><span id="fxPicN" style="color:#bbb;font:600 13px system-ui,sans-serif;min-width:44px;text-align:center"></span><button data-pv="1" style="'+b+'">›</button><button data-pv="0" style="'+b+'">Close</button></div>';
     document.body.appendChild(v);
     v.addEventListener('click',e=>{e.stopPropagation();const k=e.target.closest('[data-pv]');
       if(k){const d=+k.dataset.pv;if(!d){hide();return;}i=(i+d+L.length)%L.length;show();return;}
@@ -2747,9 +2513,9 @@ function voiceTyping(btn,box,tell){
   function rec(){const s=document.getElementById('fxSheet');return !!(s&&s.querySelector('.rec'));}
   function show(){v.querySelector('#fxPicImg').src=L[i];v.querySelector('#fxPicN').textContent=L.length>1?(i+1)+' / '+L.length:'';
     v.querySelectorAll('[data-pv="-1"],[data-pv="1"]').forEach(x=>x.style.visibility=L.length>1?'visible':'hidden');
-    v.querySelector('#fxPicRec').textContent=rec()?'🎤 Still recording':'';}
+    v.querySelector('#fxPicRec').textContent=rec()?'Still recording':'';}
   function hide(){if(v)v.style.display='none';}
-  setInterval(()=>{if(v&&v.style.display==='flex')v.querySelector('#fxPicRec').textContent=rec()?'🎤 Still recording':'';},1000);
+  setInterval(()=>{if(v&&v.style.display==='flex')v.querySelector('#fxPicRec').textContent=rec()?'Still recording':'';},1000);
   document.addEventListener('click',e=>{
     const im=e.target&&e.target.closest&&e.target.closest('#fxSheet img');if(!im||!im.src)return;
     e.preventDefault();e.stopPropagation();
@@ -2762,18 +2528,6 @@ function voiceTyping(btn,box,tell){
 
 <script>
 /* v26.0 (Philip, 15 Nov 2026): fitness-style layout helpers. Profile picture is kept in its own key (plv_profile), never inside the vault data. */
-(function(){
-  function move(btnBefore,target,where,label){
-    const list=document.getElementById(btnBefore);if(!list)return;
-    const b=list.previousElementSibling&&list.previousElementSibling.classList.contains('stc-all')?list.previousElementSibling:null;
-    const t=document.getElementById(target);if(!b||!t)return;
-    if(label)b.textContent=label;
-    where==='into'?t.appendChild(b):t.parentNode.insertBefore(b,t);
-  }
-  move('listVault','listLabel','before');
-  move('listIdeas','listLabelI','before');
-  move('listGroups','grpBtnRow','into','✳ Send to Claude');
-})();
 function v26ShowProfile(){
   const av=document.getElementById('v26Av'),rm=document.getElementById('v26AvRm');if(!av)return;
   let p='';try{p=localStorage.getItem('plv_profile')||'';}catch(e){}
