@@ -744,7 +744,7 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
 .c-plb{position:absolute;z-index:3;left:12px;top:calc(64px + env(safe-area-inset-top));height:30px;padding:0 10px 0 7px;border-radius:15px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;pointer-events:none}
 .tk{position:relative;display:inline-block;flex:none}.tk i{position:absolute;inset:0;display:block;font-style:normal}.tk i:nth-child(1):not(:only-child){transform:translate(-1px,-1px)}.tk i:nth-child(2){transform:translate(1px,1px)}
 .c-lab{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:6px}.c-lab.pin{color:#FACC15}.c-lab.go{color:#4ADE80}.c-lab.old{color:#A9ADB5}
-.c-vr em{font-style:normal}.c-vr small.l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0;color:#8E939B}.c-vr .dy.hot{color:#FACC15}.c-vr .im{color:#FF9F0A}.c-vr .pg{color:#4ADE80}
+.c-vr small.ln{color:#4ADE80;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}.c-vr em{font-style:normal}.c-vr small.l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0;color:#8E939B}.c-vr .dy.hot{color:#FACC15}.c-vr .im{color:#FF9F0A}.c-vr .pg{color:#4ADE80}
 .c-pgm{display:block;height:3px;width:120px;border-radius:2px;background:#26282C;margin-top:7px;overflow:hidden;text-decoration:none}.c-pgm s{display:block;height:100%;background:#22C55E;border-radius:2px}
 /* today's pick */
 .c-tp{display:flex;align-items:center;gap:8px;margin:2px 16px 8px;padding:10px 10px 10px 12px;border-radius:14px;background:#141417}.c-tp>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:#F1F2F4;text-align:left}
@@ -820,7 +820,7 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
   <span id="stoPct" hidden></span>
   <input type="file" id="impFile" accept="application/json" style="display:none" onchange="importData(event)">
   <p class="c-note">Everything lives inside Chrome on this phone. Download a backup every Sunday and keep it in Google Drive: it is the only copy that survives a wipe.</p>
-  <p class="c-note">Vault <span class="ver">v30.1</span></p>
+  <p class="c-note">Vault <span class="ver">v30.2</span></p>
 </div>
 
 <div id="cxb" aria-hidden="true"></div>
@@ -854,20 +854,16 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
     <label class="modal-label">Keywords</label>
     <input class="modal-input" id="fTags" placeholder="body language, focus, editing">
     <div class="hint">Separate with commas. Search reads these.</div>
-    <div class="two">
-      <div>
-        <label class="modal-label">Length</label>
-        <select class="modal-input" id="fLen">
-          <option>Under 5 min</option><option>5 to 15 min</option>
-          <option>15 to 45 min</option><option>Over 45 min</option>
-        </select>
-      </div>
-      <div>
-        <label class="modal-label">Priority</label>
-        <select class="modal-input" id="fPri"><option>Very Important</option><option>Important</option><option>Normal</option></select>
-      </div>
-    </div>
-    <label class="modal-label">What I will learn from this video</label>
+    <label class="modal-label">Length</label>
+    <div class="pick-row" id="pickLen"></div>
+    <label class="modal-label">Importance</label>
+    <div class="pick-row" id="pickPri"></div>
+    <select class="modal-input" id="fLen" hidden>
+      <option>Under 5 min</option><option>5 to 15 min</option>
+      <option>15 to 45 min</option><option>Over 45 min</option>
+    </select>
+    <select class="modal-input" id="fPri" hidden><option>Very Important</option><option>Important</option><option>Normal</option></select>
+    <label class="modal-label">What you will learn</label>
     <textarea class="modal-input" id="fLearn" style="min-height:110px" placeholder="One point per line"></textarea>
     <label class="modal-label">Why you saved it</label>
     <textarea class="modal-input" id="fWhy" placeholder="One line so future you remembers"></textarea>
@@ -1048,7 +1044,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function toast(m){const t=document.getElementById('toast');if(SBAD&&Date.now()-SBAD<900)m=FULLMSG;t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),m===FULLMSG?6000:2600);}
 /* ================= v28: the same in all of Philip's apps =================
    Undo for 5 seconds, green Done, new version by itself, pull down to refresh, right day after midnight */
-const KIT={ver:'30.1',pre:'plv_'};
+const KIT={ver:'30.2',pre:'plv_'};
 const STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 const UX=document.createElement('div');UX.id='cxu';UX.setAttribute('role','status');document.body.appendChild(UX);
 const PX=document.createElement('div');PX.id='cxp';PX.setAttribute('aria-hidden','true');PX.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.4h-4.4"/></svg>';document.body.appendChild(PX);
@@ -1466,7 +1462,7 @@ function fillForm(d){
   if(d.who)document.getElementById('fWho').value=d.who;
   if(d.tags.length)document.getElementById('fTags').value=d.tags.join(', ');
   document.getElementById('fLen').value=d.len;
-  document.getElementById('fPri').value=d.pri;
+  document.getElementById('fPri').value=d.pri;buildPickers();
   if(d.learn)document.getElementById('fLearn').value=d.learn;
   if(d.why)document.getElementById('fWhy').value=d.why;
   pickedSource=d.source;pickedClass=d.cls;buildPickers();
@@ -1522,6 +1518,8 @@ function buildPickers(){
     `<button class="pick ${s===pickedSource?'on':''}" style="--c:#32ADE6" onclick="setSource('${s}')">${s}</button>`).join('');
   document.getElementById('pickClass').innerHTML=CLASSES.map(c=>
     `<button class="pick ${c===pickedClass?'on':''}" style="--c:${CLS_COLOR[c]}" onclick="setClass('${c}')">${c}</button>`).join('');
+  /* v30.2: Length and Importance as chips; the hidden boxes under them keep the value */
+  [['pickLen','fLen',LENS],['pickPri','fPri',PRIS]].forEach(([row,sel,opts])=>{const v=document.getElementById(sel).value;document.getElementById(row).innerHTML=opts.map(o=>`<button class="pick ${o===v?'on':''}" onclick="document.getElementById('${sel}').value='${o}';buildPickers()">${o}</button>`).join('');});
 }
 function setSource(s){pickedSource=s;buildPickers();}
 function setClass(c){pickedClass=c;buildPickers();}
@@ -1537,7 +1535,7 @@ async function openForm(id,prefill){
   document.getElementById('fWho').value=it?it.who:'';
   document.getElementById('fTags').value=it?(it.tags||[]).join(', '):'';
   document.getElementById('fLen').value=it?it.len:'5 to 15 min';
-  document.getElementById('fPri').value=it?it.pri:'Important';
+  document.getElementById('fPri').value=it?it.pri:'Important';buildPickers();
   document.getElementById('fLearn').value=it?(it.learn||''):'';
   document.getElementById('fWhy').value=it?it.why:'';
   pickedSource=it?it.source:'TikTok';pickedClass=it?it.cls:'Tech';
@@ -1676,6 +1674,7 @@ function watchItem(id,ev){
 /* ================= v30 (Philip, 1 Jan 2027): pin, platform badge, days, today's pick, how far, notes, swipe, open with, own boxes ================= */
 let PEND=null,NOTE=null,OW=null,pfFrom='';
 const PROGN={start:'Just started',half:'About half',near:'Nearly done'},PROGL={start:'just started',half:'about half left',near:'a few minutes left'},PROGP={start:15,half:50,near:85};
+function doneTs(i){return Date.parse((i.done||'')+'T12:00:00')||tsOf(i);}
 function daysOf(i){return Math.max(0,Math.floor((dayNum(Date.now())-dayNum(tsOf(i)||Date.now()))/86400000));}
 CI.pin='<path d="M12 17v5M5 17h14l-2-5V6l1-3H6l1 3v6z"/>';CI.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>';
 const PLOGO={TikTok:'<path d="M16 3c.4 2.6 2 4.2 4.5 4.4v3.2c-1.7 0-3.2-.5-4.5-1.4v6.3a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.1.1v3.3a2.4 2.4 0 1 0 1.3 2.2V3H16z" fill="currentColor" stroke="none"/>',
@@ -1714,7 +1713,7 @@ function openWith(u,p){OW={u:u,p:p};MENU=[];
   openModal('menuModal');}
 function chooseOpen(c){const o=OW;OW=null;const al=document.getElementById('owAlways');closeModal('menuModal');if(!o)return;if(al&&al.checked){DB.open=DB.open||{};DB.open[o.p]=c;save();settingRows();}goLink(o.u,o.p,c);}
 function openWithSettings(){const o=DB.open||{};openMenu('Open videos with',Object.keys(PKG).map(p=>({t:p,s:o[p]==='app'?p+' app':o[p]==='web'?'Browser':'Asks the first time',on:o[p]==='app',f:()=>{DB.open=DB.open||{};DB.open[p]=o[p]==='app'?'web':'app';save();settingRows();openWithSettings();}})));}
-function settingRows(){const o=DB.open||{},e=document.getElementById('stOpen');if(e){const a=Object.keys(PKG).filter(p=>o[p]==='app');e.textContent=!ANDROID?'Browser':a.length?a.join(', ')+(a.length<5?', rest asks':''):'Asks each platform once';}
+function settingRows(){const o=DB.open||{},e=document.getElementById('stOpen');if(e){const a=Object.keys(PKG).filter(p=>o[p]==='app');e.textContent=!ANDROID?'Browser':a.length?a.join(', '):Object.keys(o).length?'Browser':'Ask';}
   const p=document.getElementById('stPin'),i=DB.items.find(x=>x.pin&&x.status!=='learned');if(p)p.textContent=i?noEmo(i.title).slice(0,18)+(i.title.length>18?'…':''):'None';
   const so=document.getElementById('stSort');if(so)so.textContent=SORTN[sortBy]||'Oldest';}
 /* this week, for Stats */
@@ -1762,7 +1761,8 @@ function homeLearn(){
   if(pk)h+=`<div class="c-tp" data-r="${pk.id}"><button onclick="openV('${pk.id}')">${cover('row',thumbOf(pk),pk,CLS_CI[pk.cls]||'layers')}<div><i>TODAY'S PICK</i><b>${tx(pk.title)}</b><small>${esc(pk.len)} · ${daysOf(pk)} days</small></div></button><span><button class="c-mini" onclick="watchItem('${pk.id}',event)">Watch</button><button class="c-lt" onclick="skipPick('${pk.id}')">Skip</button></span></div>`;
   const row=(k,n,a)=>n?rowHead(VNAME[k],n,`openList('v','${k}')`)+a.slice(0,HOMEROWS).map(i=>easyRow(i,1)).join(''):'';
   const wr=w.filter(i=>!hero||i.id!==hero.id);
-  h+=(wr.length?row('watching',w.length,wr):'')+row('vault',v.length,v.filter(i=>!hero||i.id!==hero.id))+row('learned',l.length,[]);
+  const ll=l.slice().sort((a,b)=>doneTs(b)-doneTs(a))[0];
+  h+=(wr.length?row('watching',w.length,wr):'')+row('vault',v.length,v.filter(i=>!hero||i.id!==hero.id))+row('learned',l.length,[])+(ll?`<div class="c-vr"><button onclick="openV('${ll.id}')">${cover('row',thumbOf(ll),ll,'cap')}<div><b>${tx(ll.title)}</b><small class="${ll.lesson?'ln':''}">${ll.lesson?'You learned: '+tx(ll.lesson):'Learned '+AGE(doneTs(ll)).lab+'. Tap to add a note'}</small></div></button>${cI('chevR',18,2).replace('class="ci"','class="ci cvn"')}</div>`:'');
   if(!DB.items.length)h+=`<div class="c-em" style="padding-top:150px"><h3>Your Vault is empty</h3><p>Send a screenshot and link to Claude with the word VAULT, then tap + and Paste.</p><button class="c-go" onclick="openAdd()">${cI('plus',21,2.3)}Add a video</button></div>`;
   else if(!hero)h+=emptyC('You watched everything','Tap + to add the next video.');
   setH(el,`<div class="${hero?'':'c-np'}">${h}</div>`);
@@ -1770,7 +1770,7 @@ function homeLearn(){
 }
 /* "Nandre (@dresdistrict)": the name without the handle */
 function noAt(s){const a=noEmo(s).replace(/\s*\(@[^)]*\)\s*$/,'').trim();return a||s;}
-function homeHero(x,js,ic,sub,btn,lab){return `<div class="c-h v" onclick="${js}"><div class="c-pic ${thumbOf(x)?'':'none'}">${thumbOf(x)||FULL.has(x.id)?cover('hero',FULL.get(x.id)||thumbOf(x),x):cI(ic,96,1)}</div>${lab?platBadge(x):''}<div class="c-t">${lab||''}<h1>${tx(x.title)}</h1><p>${sub.filter(Boolean).map(tx).join(', ')}</p>${btn}</div></div>`;}
+function homeHero(x,js,ic,sub,btn,lab){return `<div class="c-h v" onclick="${js}"><div class="c-pic ${thumbOf(x)?'':'none'}">${thumbOf(x)||FULL.has(x.id)?cover('hero',FULL.get(x.id)||thumbOf(x),x):cI(ic,96,1)}</div>${platBadge(x)}<div class="c-t">${lab||''}<h1>${tx(x.title)}</h1><p>${sub.filter(Boolean).map(tx).join(', ')}</p>${btn}</div></div>`;}
 function homeIdeas(){
   const el=document.getElementById('page-home'),all=DB.ideas,by=s=>all.filter(i=>i.status===s).sort((a,b)=>tsOf(b)-tsOf(a));
   const a=by('idea'),m=by('making'),d=by('done'),hero=m[0]||a[0]||null,mk=!!m[0];
@@ -1813,7 +1813,7 @@ function listHead(){
   const sw=LS.kind!=='g';
   document.getElementById('listTop').innerHTML=`<div class="c-top st">${ib('back','Back',"vback('listModal')")}<${sw?'button onclick="menuSwitch()"':'div'} class="c-dr">${lsTitle()}${sw?cI('chevD',20):''}</${sw?'button':'div'}><span>${ib('search','Search','toggleSearch()')}${LS.kind==='v'||LS.kind==='p'?ib('sort','Sort','menuSort()'):''}${LS.kind==='g'?ib('plus','New group','newGroup()'):''}${ib('dots','More','menuList()')}</span></div>
     ${LS.search?`<input class="search-input c-q" id="lsQ" placeholder="${LS.kind==='v'?'Title, creator or keyword':LS.kind==='i'?'Search your ideas':LS.kind==='g'?'Search your groups':'Search your plans'}" oninput="LS.q=this.value;listBody()">`:''}
-    ${LS.kind==='v'&&LS.st!=='watching'?`<div class="c-sc">${['old','new','short','pri'].map(k=>`<button class="${sortBy===k?'on':''}" onclick="setSort('${k}');listHead();listBody()">${SORTN[k]}</button>`).join('')}</div>`:''}
+    ${LS.kind==='v'&&LS.st!=='watching'?`<div class="c-sc">${['old','new','short','pri'].map(k=>`<button class="${sortBy===k?'on':''}" onclick="setSort('${k}');listHead();listBody()">${LS.st==='learned'&&k==='old'?'Learned first':LS.st==='learned'&&k==='new'?'Learned last':SORTN[k]}</button>`).join('')}</div>`:''}
     <div class="c-fl" id="lsF"></div>`;
   const s=document.getElementById('lsQ');if(s)s.value=LS.q;
 }
@@ -1827,7 +1827,7 @@ function listBody(){
     const cls=CLASSES.filter(c=>base.some(i=>i.cls===c));if(LS.f!=='All'&&!cls.includes(LS.f))LS.f='All';
     tabs=[['All','All '+base.length],...cls.map(c=>[c,c])];
     let rows=base.filter(i=>(LS.f==='All'||i.cls===LS.f)&&(!q||[i.title,i.who,i.cls,(i.tags||[]).join(' '),i.why,i.learn,i.lesson,i.angle].join(' ').toLowerCase().includes(q)));
-    rows=V?(LS.st==='watching'?byWatch(rows):sortV(rows)):rows.sort((a,b)=>tsOf(b)-tsOf(a));
+    rows=V?(LS.st==='watching'?byWatch(rows):LS.st==='learned'&&(sortBy==='old'||sortBy==='new')?rows.sort((a,b)=>(sortBy==='new'?1:-1)*(doneTs(b)-doneTs(a))):sortV(rows)):rows.sort((a,b)=>tsOf(b)-tsOf(a));
     h=rows.length?`<div class="c-g3">${rows.map(V?vPoster:iPoster).join('')}</div>`:emptyC(q||LS.f!=='All'?'Nothing matches':V?(LS.st==='watching'?'Nothing in progress':LS.st==='learned'?'No lessons yet':'Nothing to watch'):'Nothing here yet',q||LS.f!=='All'?'Try another word or topic.':V?(LS.st==='watching'?'Tap play on a video and it stays here until you learn it.':LS.st==='learned'?'Open a video, tap Learned and write one line on what you learned.':'Tap + on Home to add a video.'):'Tap + on Ideas to add one.');
   }else if(LS.kind==='g'){
     const rows=DB.groups.filter(g=>!q||g.name.toLowerCase().includes(q));
@@ -2049,8 +2049,8 @@ async function openDetail(id){
     <div class="c-se">Details</div><div class="c-ls c-de">
       ${dRow('Importance',esc(i.pri),P('pri'),i.pri==='Very Important'?'vi':'')}${pickOpen==='pri'?pickPanelHTML('v',id):''}
       ${dRow('Topic',esc(i.cls),P('cls'))}${pickOpen==='cls'?pickPanelHTML('v',id):''}
-      ${L?dRow('Used in real life',i.applied?'Yes':'Not yet',`toggleApplied('${id}')`):''}
-      ${dRow('Saved',niceDate(i.added))}</div>
+      ${L?dRow('Used in real life',i.applied?'Yes':'Not yet',`toggleApplied('${id}')`):dRow('Pinned',i.pin?'Yes, in the big spot':'No',`pinVideo('${id}')`)}
+      ${dRow('Saved',niceDate(i.added)+', '+AGE(tsOf(i)).lab)}</div>
     ${textSec('Keywords',(i.tags||[]).join(', '),E('tags'))}
     <div class="c-se">Link</div><div class="c-tap c-tx c-lk" onclick="${E('link')}">${i.link?esc(i.link):'<span class="c-no">Tap to add a link</span>'}</div>
     <p class="c-note">Tap any part to change it.</p>`;
@@ -2276,7 +2276,7 @@ async function openIdea(id){
   const full=FULL.get(id)||thumbOf(i),lost=i.hasImg&&!full&&LOST.has(id);
   keepLesson();curDetail='i:'+id;
   const E=(k,m)=>`editField('i','${id}','${k}',${!!m},event)`,P=k=>`openPick('i','${id}','${k}',event)`;
-  document.getElementById('detailBody').innerHTML=`${full?`<div class="c-h">${heroPic(full)}</div>`:''}${pageTop(`menuIdea('${id}')`)}
+  document.getElementById('detailBody').innerHTML=`${full?`<div class="c-h">${heroPic(full)}${platBadge(i)}</div>`:''}${pageTop(`menuIdea('${id}')`)}
     <div class="c-dt ${full?'':'np'}"><h1 onclick="${E('title')}">${tx(i.title)}</h1>
       <p><span onclick="${E('who')}">${i.who?tx(i.who):'Add creator'}</span>, <span onclick="${P('source')}">${esc(i.source)}</span></p>
       ${pickOpen==='source'?pickPanelHTML('i',id):''}
@@ -2388,7 +2388,7 @@ function plansHTML(pg){
     const g=DB.groups.find(x=>x.id===pg);
     const rows=DB.plans.filter(p=>p.gid===g.id),st=groupStats(g.id),todo=sortPlans(rows.filter(p=>!p.done),gSort,false),dn=sortPlans(rows.filter(p=>p.done),'new',true);
     return `<div class="c-top">${ib('back','All groups',"vt('pb',closeGroupView)")}<span>${ib('search','Search',`openList('p','left',true,'${g.id}')`)}${ib('dots','More','menuGroup()')}</span></div>
-      <div class="c-dt np"><h1 class="gn" onclick="renameGroup('${g.id}',event)">${tx(g.name)}</h1><p>${st.n?st.done+' of '+st.n+' plans done':'No plans yet'}</p>${st.n?`<u class="c-pg"><s style="width:${pctOf(st.done,st.n)}%"></s></u>`:''}
+      <div class="c-dt np"><h1 class="gn" onclick="renameGroup('${g.id}',event)">${tx(g.name)}</h1><p>${st.n?st.done+' of '+st.n+(st.n===1?' plan done':' plans done'):'No plans yet'}</p>${st.n?`<u class="c-pg"><s style="width:${pctOf(st.done,st.n)}%"></s></u>`:''}
       <button class="c-go" onclick="openAddPlan()">${cI('plus',21,2.3)}Add a plan</button></div>
       ${todo.length?`<button class="c-rh" onclick="menuGSort()"><b>To do</b><span>${SORTN[gSort]}${cI('chevD',17)}</span></button><div class="c-ls">${todo.map(p=>planRow(p,false)).join('')}</div>`:rows.length?emptyC('All done here','Every plan in this group is finished.'):emptyC('Nothing here yet','Tap Add a plan and write what you will do.')}
       ${dn.length?`<button class="c-rh" onclick="doneOpen=!doneOpen;renderPlans()"><b>Done</b><span>${dn.length}${cI(doneOpen?'chevD':'chevR',18)}</span></button>${doneOpen?`<div class="c-ls">${dn.map(p=>planRow(p,false)).join('')}</div>`:''}`:''}`;

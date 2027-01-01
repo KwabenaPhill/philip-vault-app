@@ -1,4 +1,4 @@
-const CACHE='philip-vault-v30.1';
+const CACHE='philip-vault-v30.2';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png?v=26','./icons/icon-512.png?v=26','./icons/icon-maskable-512.png?v=26','./icons/c-clip.webp','./icons/c-bars.webp','./fonts/figtree-latin-wght-normal.woff2','./icons/q-add.png','./icons/q-idea.png','./icons/q-plan.png','./icons/q-find.png'];
 const MINE=k=>k.indexOf('philip-vault-')===0;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
