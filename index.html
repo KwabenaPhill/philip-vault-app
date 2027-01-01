@@ -741,10 +741,10 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
 </style>
 <style id="v30">
 /* v30 (Philip, 1 Jan 2027): pin, platform badge, days, today's pick, how far, notes, swipe rows, open with, grouped settings, own boxes */
-.c-plb{position:absolute;z-index:3;left:12px;top:64px;height:30px;padding:0 10px 0 7px;border-radius:15px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;pointer-events:none}
+.c-plb{position:absolute;z-index:3;left:12px;top:calc(64px + env(safe-area-inset-top));height:30px;padding:0 10px 0 7px;border-radius:15px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;pointer-events:none}
 .tk{position:relative;display:inline-block;flex:none}.tk i{position:absolute;inset:0;display:block;font-style:normal}.tk i:nth-child(1):not(:only-child){transform:translate(-1px,-1px)}.tk i:nth-child(2){transform:translate(1px,1px)}
 .c-lab{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:6px}.c-lab.pin{color:#FACC15}.c-lab.go{color:#4ADE80}.c-lab.old{color:#A9ADB5}
-.c-vr em{font-style:normal}.c-vr .dy.hot{color:#FACC15}.c-vr .im{color:#FF9F0A}.c-vr .pg{color:#4ADE80}
+.c-vr em{font-style:normal}.c-vr small.l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:0;color:#8E939B}.c-vr .dy.hot{color:#FACC15}.c-vr .im{color:#FF9F0A}.c-vr .pg{color:#4ADE80}
 .c-pgm{display:block;height:3px;width:120px;border-radius:2px;background:#26282C;margin-top:7px;overflow:hidden;text-decoration:none}.c-pgm s{display:block;height:100%;background:#22C55E;border-radius:2px}
 /* today's pick */
 .c-tp{display:flex;align-items:center;gap:8px;margin:2px 16px 8px;padding:10px 10px 10px 12px;border-radius:14px;background:#141417}.c-tp>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:#F1F2F4;text-align:left}
@@ -820,7 +820,7 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
   <span id="stoPct" hidden></span>
   <input type="file" id="impFile" accept="application/json" style="display:none" onchange="importData(event)">
   <p class="c-note">Everything lives inside Chrome on this phone. Download a backup every Sunday and keep it in Google Drive: it is the only copy that survives a wipe.</p>
-  <p class="c-note">Vault <span class="ver">v30.0</span></p>
+  <p class="c-note">Vault <span class="ver">v30.1</span></p>
 </div>
 
 <div id="cxb" aria-hidden="true"></div>
@@ -1048,7 +1048,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function toast(m){const t=document.getElementById('toast');if(SBAD&&Date.now()-SBAD<900)m=FULLMSG;t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),m===FULLMSG?6000:2600);}
 /* ================= v28: the same in all of Philip's apps =================
    Undo for 5 seconds, green Done, new version by itself, pull down to refresh, right day after midnight */
-const KIT={ver:'30.0',pre:'plv_'};
+const KIT={ver:'30.1',pre:'plv_'};
 const STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 const UX=document.createElement('div');UX.id='cxu';UX.setAttribute('role','status');document.body.appendChild(UX);
 const PX=document.createElement('div');PX.id='cxp';PX.setAttribute('aria-hidden','true');PX.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.4h-4.4"/></svg>';document.body.appendChild(PX);
@@ -1646,9 +1646,10 @@ function vPoster(i){return poster(i.id,thumbOf(i),i.title,CLS_CI[i.cls]||'layers
 function iPoster(i){return poster(i.id,thumbOf(i),i.title,'bulb',`openI('${i.id}')`,i);}
 /* one line of the easy list: cover, title, topic and length, round play button */
 function easyRow(i,V){
-  let s=(V?[i.cls,low(i.len)]:[i.cls,i.source]).filter(Boolean).map(tx).join(', ');
-  if(V&&i.status==='vault'){const d=daysOf(i);s+=`, <em class="dy${d>=30?' hot':''}">${d<1?'today':d===1?'1 day':d+' days'}</em>`+(i.pri!=='Normal'?`, <em class="${i.pri==='Very Important'?'vi':'im'}">${i.pri.toLowerCase()}</em>`:'');}
-  if(V&&i.status==='watching'&&PROGN[i.prog])s+=`, <em class="pg">${PROGN[i.prog]}</em>`;
+  let s=(V?[i.cls,low(i.len)]:[i.cls,i.source]).filter(Boolean).map(tx).join(', '),s2='';
+  if(V&&i.status==='vault'){const d=daysOf(i);s2=`<em class="dy${d>=30?' hot':''}">${d<1?'Today':d===1?'1 day':d+' days'}</em>`+(i.pri!=='Normal'?` / <em class="${i.pri==='Very Important'?'vi':'im'}">${i.pri.toLowerCase()}</em>`:'');}
+  if(V&&i.status==='watching'&&PROGN[i.prog])s2=`<em class="pg">${PROGN[i.prog]}</em>`;
+  if(s2)s+=`</small><small class="l2">${s2}`;
   const bar=V&&i.status==='watching'&&PROGP[i.prog]?`<u class="c-pgm"><s style="width:${PROGP[i.prog]}%"></s></u>`:'',sw=V&&i.status!=='learned';
   const r=`<div class="c-vr" ${sw?'':`data-r="${i.id}"`}><button onclick="${V?'openV':'openI'}('${i.id}')">${cover('row',thumbOf(i),i,V?CLS_CI[i.cls]||'layers':'bulb')}<div><b>${tx(i.title)}</b><small>${s}</small>${bar}</div></button>${V||i.link?`<button class="c-pb" aria-label="Watch ${tx(i.title)}" onclick="${V?`watchItem('${i.id}',event)`:`watchIdea('${i.id}')`}">${cPlay(15)}</button>`:cI('chevR',18,2).replace('class="ci"','class="ci cvn"')}</div>`;
   if(!sw)return r;
@@ -2033,7 +2034,7 @@ async function openDetail(id){
   const full=FULL.get(id)||thumbOf(i),lost=i.hasImg&&!full&&LOST.has(id),L=i.status==='learned';
   keepLesson();curDetail='v:'+id;
   const E=(k,m)=>`editField('v','${id}','${k}',${!!m},event)`,P=k=>`openPick('v','${id}','${k}',event)`;
-  document.getElementById('detailBody').innerHTML=`${full?`<div class="c-h">${heroPic(full)}</div>`:''}${pageTop(`menuVideo('${id}')`)}
+  document.getElementById('detailBody').innerHTML=`${full?`<div class="c-h">${heroPic(full)}${platBadge(i)}</div>`:''}${pageTop(`menuVideo('${id}')`)}
     <div class="c-dt ${full?'':'np'}"><h1 onclick="${E('title')}">${tx(i.title)}</h1>
       <p><span onclick="${E('who')}">${i.who?tx(i.who):'Add creator'}</span>, <span onclick="${P('source')}">${esc(i.source)}</span>, <span onclick="${P('len')}">${esc(low(i.len))}</span></p>
       ${['source','len'].includes(pickOpen)?pickPanelHTML('v',id):''}
