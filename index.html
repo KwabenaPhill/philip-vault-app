@@ -739,6 +739,46 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
 @media (prefers-reduced-motion:reduce){html:not(.rdy)::after{animation:none}}
 @supports (corner-shape:squircle){}
 </style>
+<style id="v30">
+/* v30 (Philip, 1 Jan 2027): pin, platform badge, days, today's pick, how far, notes, swipe rows, open with, grouped settings, own boxes */
+.c-plb{position:absolute;z-index:3;left:12px;top:64px;height:30px;padding:0 10px 0 7px;border-radius:15px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;pointer-events:none}
+.tk{position:relative;display:inline-block;flex:none}.tk i{position:absolute;inset:0;display:block;font-style:normal}.tk i:nth-child(1):not(:only-child){transform:translate(-1px,-1px)}.tk i:nth-child(2){transform:translate(1px,1px)}
+.c-lab{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.12em;font-weight:700;margin-bottom:6px}.c-lab.pin{color:#FACC15}.c-lab.go{color:#4ADE80}.c-lab.old{color:#A9ADB5}
+.c-vr em{font-style:normal}.c-vr .dy.hot{color:#FACC15}.c-vr .im{color:#FF9F0A}.c-vr .pg{color:#4ADE80}
+.c-pgm{display:block;height:3px;width:120px;border-radius:2px;background:#26282C;margin-top:7px;overflow:hidden;text-decoration:none}.c-pgm s{display:block;height:100%;background:#22C55E;border-radius:2px}
+/* today's pick */
+.c-tp{display:flex;align-items:center;gap:8px;margin:2px 16px 8px;padding:10px 10px 10px 12px;border-radius:14px;background:#141417}.c-tp>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:#F1F2F4;text-align:left}
+.c-tp .cv{width:64px;height:48px;border-radius:8px;flex:none}.c-tp i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;font-weight:700;color:#4ADE80;white-space:nowrap}.c-tp b{display:block;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.c-tp small{display:block;font-size:13px;color:#8E939B;margin-top:1px}.c-tp>button:first-child>div{min-width:0}
+.c-tp>span{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.c-mini{white-space:nowrap;height:34px;padding:0 14px;border-radius:9px;border:0;background:#F1F2F4;color:#0B0B0C;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.c-lt{background:none;border:0;color:#A9ADB5;font-size:14px;font-weight:500;min-height:36px;padding:0 12px;width:100%}
+/* the notes box and the second big button */
+.c-les.nb{padding:12px 16px 0}.c-les.nb .modal-label{font-size:15px;font-weight:600;color:#F1F2F4}.c-les.nb .modal-label .c-no{font-weight:400;font-size:13px}.c-les.nb textarea{min-height:96px}.c-les.nb .c-go{margin-top:2px}
+.c-go.o{background:#1D1F22;color:#F1F2F4;margin-top:8px;font-size:15px;padding:0 14px;justify-content:flex-start}.c-ls>*>span.tk{margin-left:0;flex:none}.c-go.o:active{background:#2C2F34}.c-go.o .ci:last-child{margin-left:auto;color:#8E939B}
+/* how far, open with */
+.c-sub{font-size:14px;line-height:20px;color:#A9ADB5;padding:0 16px 14px}
+.c-pg4{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px}.c-pg4 button{height:64px;border-radius:12px;border:0;background:#26282C;color:#F1F2F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:16px;font-weight:600}.c-pg4 button small{font-size:12px;font-weight:400;color:#A9ADB5}.c-pg4 button.pri{background:#F1F2F4;color:#0B0B0C}.c-pg4 button.pri small{color:#55585E}
+#menuBody .c-ls>button>span{color:#4ADE80;font-size:13px}
+.c-ck{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;font-size:15px;color:#D7DADF}.c-ck input{position:absolute;opacity:0;width:0;height:0}.c-ck i{width:22px;height:22px;border-radius:6px;border:2px solid #7A7F87;flex:none;display:flex;align-items:center;justify-content:center}.c-ck input:checked+i{background:#22C55E;border-color:#22C55E}.c-ck input:checked+i:after{content:"";width:6px;height:11px;border:solid #000;border-width:0 2.4px 2.4px 0;transform:translateY(-1px) rotate(45deg)}
+/* sort chips in See all */
+.c-sc{display:flex;gap:8px;padding:4px 16px 2px;overflow-x:auto;scrollbar-width:none}.c-sc::-webkit-scrollbar{display:none}.c-sc button{flex:none;height:32px;padding:0 14px;border-radius:16px;border:0;background:#1D1F22;color:#A9ADB5;font-size:14px;font-weight:500}.c-sc .on{background:#F1F2F4;color:#0B0B0C;font-weight:600}
+/* rows that slide */
+.c-sw{position:relative;overflow:hidden;--sx:0px;touch-action:pan-y}.c-sw img{-webkit-user-drag:none;user-drag:none}.c-sw .c-vr{position:relative;z-index:1;background:#000;margin:0;padding:8px 16px;transform:translateX(var(--sx));transition:transform .22s cubic-bezier(.22,.8,.24,1)}.c-sw.mv .c-vr{transition:none}
+.c-sw+.c-sw .c-vr{border-top:1px solid #1C1E21}.c-sw .c-vr>button:first-child{user-select:none;-webkit-user-select:none}
+.c-u{position:absolute;top:0;bottom:0;display:flex;z-index:0}.c-u.l{left:0;right:0;background:#16A34A;align-items:center;padding-left:26px;gap:8px;font-size:14px;font-weight:600;color:#fff}.c-u.l .ci{color:#fff}.c-u.r{right:0}
+.c-u.r button{width:84px;border:0;color:#fff;background:#2A2D31;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;padding:0}.c-u.r button .ci{color:#FACC15}.c-u.r button.x{background:#DC2626}.c-u.r button.x .ci{color:#fff}
+.c-sw:not(.r) .c-u.l{display:none}.c-sw.r .c-u.r{display:none}
+/* stats: this week */
+.c-se>span{margin-left:auto;font-size:14px;font-weight:400;color:#A9ADB5}
+.c-nu em{font-style:normal;font-size:14px;font-weight:600;margin-left:4px;vertical-align:4px}.c-nu em.up{color:#4ADE80}.c-nu em.dn{color:#A9ADB5}
+.c-w7{display:flex;gap:8px;align-items:flex-end;padding:8px 16px 4px}.c-w7>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}.c-w7 i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:#26282C}.c-w7 i.on{background:#22C55E}.c-w7 span{font-size:12px;color:#8E939B}
+/* settings */
+#page-settings .c-se{margin-top:10px;height:36px;font-size:15px;color:#A9ADB5;font-weight:500}.c-pf{padding-bottom:0}.c-pf p{margin-bottom:6px}
+.c-dot{width:10px;height:10px;border-radius:50%;background:#22C55E;flex:none;margin:0 5px}#page-settings .c-ls>button>span .c-mini{height:32px;padding:0 12px;font-size:13px}
+/* own boxes */
+.ask-box .modal-input{margin:14px 0 14px;width:100%}.ask-box .btn-half.pri{background:#F1F2F4!important;color:#0B0B0C!important}.ask-box .btn-row{display:flex;gap:8px}
+</style>
+
 </head>
 <body>
 
@@ -754,22 +794,33 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
     <button class="v26-lk" id="v26AvRm" onclick="v26RmProfile()" style="display:none">Remove picture</button>
     <input type="file" id="v26AvFile" accept="image/*" style="display:none" onchange="v26SetProfile(event)">
     <h1>Philip</h1><p id="v26Lib">checking</p>
-    <button class="c-go" onclick="exportData()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Download backup</button>
-    <p class="c-bk" id="v26Bk">Never downloaded</p>
   </div>
+  <div class="c-se">Backup</div>
   <div class="c-ls">
-    <button id="v26Inst" style="display:none" onclick="v26Install()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><div>Install Vault<small id="v26InstSub">Put Vault on your home screen</small></div><span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <button onclick="exportData()"><i class="c-dot" id="bkDot"></i><div>Download backup<small id="v26Bk">Never downloaded</small></div><span><b class="c-mini">Back up</b></span></button>
     <button onclick="document.getElementById('impFile').click()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Restore a backup<span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <button id="v26Inst" style="display:none" onclick="v26Install()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg><div>Install Vault<small id="v26InstSub">Put Vault on your home screen</small></div><span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+  </div>
+  <div class="c-se">Vault</div>
+  <div class="c-ls">
+    <button onclick="openWithSettings()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>Open videos with<span><i id="stOpen">checking</i><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <button onclick="pinnedSetting()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M5 17h14l-2-5V6l1-3H6l1 3v6z" /></svg>Pinned video<span><i id="stPin">None</i><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+    <button onclick="menuSort()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6" /></svg>To watch order<span><i id="stSort">Oldest</i><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
+  </div>
+  <div class="c-se">Storage</div>
+  <div class="c-ls">
     <button onclick="askPersist()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>Protected storage<span><i id="persistState">checking</i><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
     <div><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg>Storage<span id="stoTxt">checking</span></div>
     <div><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>Screenshots<span id="stoShots">checking</span></div>
     <div><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg>Text<span id="stoNote">checking</span></div>
+  </div>
+  <div class="c-ls" style="margin-top:14px">
     <button class="red" onclick="wipeAll()"><svg class="ci" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Clear data<span><svg class="ci" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></span></button>
   </div>
   <span id="stoPct" hidden></span>
   <input type="file" id="impFile" accept="application/json" style="display:none" onchange="importData(event)">
   <p class="c-note">Everything lives inside Chrome on this phone. Download a backup every Sunday and keep it in Google Drive: it is the only copy that survives a wipe.</p>
-  <p class="c-note">Vault <span class="ver">v29.0</span></p>
+  <p class="c-note">Vault <span class="ver">v30.0</span></p>
 </div>
 
 <div id="cxb" aria-hidden="true"></div>
@@ -813,7 +864,7 @@ h1,h2,h3{text-wrap:balance}.c-note,.c-em p{text-wrap:pretty}input,.toast{font-va
       </div>
       <div>
         <label class="modal-label">Priority</label>
-        <select class="modal-input" id="fPri"><option>Important</option><option>Very Important</option><option>Normal</option></select>
+        <select class="modal-input" id="fPri"><option>Very Important</option><option>Important</option><option>Normal</option></select>
       </div>
     </div>
     <label class="modal-label">What I will learn from this video</label>
@@ -997,7 +1048,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function toast(m){const t=document.getElementById('toast');if(SBAD&&Date.now()-SBAD<900)m=FULLMSG;t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),m===FULLMSG?6000:2600);}
 /* ================= v28: the same in all of Philip's apps =================
    Undo for 5 seconds, green Done, new version by itself, pull down to refresh, right day after midnight */
-const KIT={ver:'29.0',pre:'plv_'};
+const KIT={ver:'30.0',pre:'plv_'};
 const STILL=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 const UX=document.createElement('div');UX.id='cxu';UX.setAttribute('role','status');document.body.appendChild(UX);
 const PX=document.createElement('div');PX.id='cxp';PX.setAttribute('aria-hidden','true');PX.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.4h-4.4"/></svg>';document.body.appendChild(PX);
@@ -1156,7 +1207,7 @@ function openModal(id){
 }
 function hideModal(id){
   if(id==='pasteModal'&&pasteRes){const r=pasteRes;pasteRes=null;r(null);}
-  if(id==='detailModal'){if(curEdit)curEdit.finish('silent');curDetail='';planPick=null;}
+  if(id==='detailModal'){if(curEdit)curEdit.finish('silent');curDetail='';planPick=null;NOTE=null;}
   if(SHEETS.includes(id)){sheetOut(id);return;}
   const el=document.getElementById(id),was=el.classList.contains('open');el.classList.remove('open');
   if(!was||STILL)return;
@@ -1222,7 +1273,7 @@ const FORM_DIRTY={
   planModal:()=>!!(document.getElementById('pfName').value.trim()||document.getElementById('pfText').value.trim()||pfImgs.length)
 };
 function isDirty(id){try{return !!(FORM_DIRTY[id]&&isOpen(id)&&FORM_DIRTY[id]());}catch(e){return false;}}
-function askDiscard(){return new Promise(res=>{askRes=res;askOpen=true;document.getElementById('askOv').classList.add('open');});}
+function askDiscard(){return ask('Discard this?','What you typed here has not been saved yet.','Discard',{red:1,cancel:'Keep editing'});}
 function finishAsk(v){
   document.getElementById('askOv').classList.remove('open');askOpen=false;
   const r=askRes;askRes=null;if(r)r(v);
@@ -1507,7 +1558,7 @@ async function saveItem(){
   const link=document.getElementById('fLink').value.trim();
   if(!title&&!link){toast('Add a link or a title first');return;}
   if(SAVING||!isOpen('formModal'))return;
-  if(!editId&&link&&isDupe(link)){if(!confirm('That link is already in your vault. Save it again anyway?'))return;}
+  if(!editId&&link&&isDupe(link)){if(!await ask('Already in your vault','That link is saved already. Save it again anyway?','Save again'))return;}
   SAVING=true;try{
   const d={link:link,title:title||'Untitled video',
     who:document.getElementById('fWho').value.trim(),source:pickedSource,cls:pickedClass,
@@ -1562,7 +1613,7 @@ function cPlay(z){return `<svg class="ci" width="${z||18}" height="${z||18}" vie
 const CLS_CI={Tech:'cpu',Business:'brief',Content:'clap',Mindset:'brain',Money:'wallet',Health:'heart',Skills:'tools',Other:'layers'};
 const VNAME={vault:'To watch',watching:'Watching',learned:'Learned',all:'All videos'};
 const INAME={idea:'Ideas',making:'Making',done:'Done',all:'All ideas'};
-const SORTN={new:'Newest',old:'Oldest',pri:'Importance'};
+const SORTN={old:'Oldest',new:'Newest',short:'Shortest',pri:'Importance'},LI={'Under 5 min':0,'5 to 15 min':1,'15 to 45 min':2,'Over 45 min':3};
 let LS={kind:'v',st:'vault',f:'All',q:'',search:false}, gSort='pri', curShots=[], heroTok=0;
 function niceDate(s){const d=new Date(String(s||'')+'T00:00:00');return isNaN(d)?(s||''):d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'})+' '+d.getFullYear();}
 function ib(k,lab,js){return `<button class="c-ib" aria-label="${lab}" onclick="${js}">${cI(k,k==='plus'?24:22)}</button>`;}
@@ -1589,14 +1640,20 @@ function heroPic(src,cls){return src?`<div class="c-pic"><img class="bl" src="${
 
 function poster(id,src,title,ic,js,it){return `<button class="c-po" onclick="${js}">${cover('po',src,it,ic)}<p>${tx(title)}</p></button>`;}
 
-function sortV(a){return a.slice().sort(sortBy==='pri'?(x,y)=>((PO[x.pri]??9)-(PO[y.pri]??9))||(tsOf(y)-tsOf(x)):sortBy==='old'?(x,y)=>tsOf(x)-tsOf(y):(x,y)=>tsOf(y)-tsOf(x));}
+function sortV(a){return a.slice().sort(sortBy==='pri'?(x,y)=>((PO[x.pri]??9)-(PO[y.pri]??9))||(tsOf(x)-tsOf(y)):sortBy==='short'?(x,y)=>((LI[x.len]??9)-(LI[y.len]??9))||(tsOf(x)-tsOf(y)):sortBy==='new'?(x,y)=>tsOf(y)-tsOf(x):(x,y)=>tsOf(x)-tsOf(y));}
 function byWatch(a){return a.slice().sort((x,y)=>(y.watchAt||tsOf(y))-(x.watchAt||tsOf(x)));}
 function vPoster(i){return poster(i.id,thumbOf(i),i.title,CLS_CI[i.cls]||'layers',`openV('${i.id}')`,i);}
 function iPoster(i){return poster(i.id,thumbOf(i),i.title,'bulb',`openI('${i.id}')`,i);}
 /* one line of the easy list: cover, title, topic and length, round play button */
 function easyRow(i,V){
-  const s=(V?[i.cls,low(i.len)]:[i.cls,i.source]).filter(Boolean).map(tx).join(', ');
-  return `<div class="c-vr" data-r="${i.id}"><button onclick="${V?'openV':'openI'}('${i.id}')">${cover('row',thumbOf(i),i,V?CLS_CI[i.cls]||'layers':'bulb')}<div><b>${tx(i.title)}</b><small>${s}</small></div></button>${V||i.link?`<button class="c-pb" aria-label="Watch ${tx(i.title)}" onclick="${V?`watchItem('${i.id}',event)`:`watchIdea('${i.id}')`}">${cPlay(15)}</button>`:cI('chevR',18,2).replace('class="ci"','class="ci cvn"')}</div>`;}
+  let s=(V?[i.cls,low(i.len)]:[i.cls,i.source]).filter(Boolean).map(tx).join(', ');
+  if(V&&i.status==='vault'){const d=daysOf(i);s+=`, <em class="dy${d>=30?' hot':''}">${d<1?'today':d===1?'1 day':d+' days'}</em>`+(i.pri!=='Normal'?`, <em class="${i.pri==='Very Important'?'vi':'im'}">${i.pri.toLowerCase()}</em>`:'');}
+  if(V&&i.status==='watching'&&PROGN[i.prog])s+=`, <em class="pg">${PROGN[i.prog]}</em>`;
+  const bar=V&&i.status==='watching'&&PROGP[i.prog]?`<u class="c-pgm"><s style="width:${PROGP[i.prog]}%"></s></u>`:'',sw=V&&i.status!=='learned';
+  const r=`<div class="c-vr" ${sw?'':`data-r="${i.id}"`}><button onclick="${V?'openV':'openI'}('${i.id}')">${cover('row',thumbOf(i),i,V?CLS_CI[i.cls]||'layers':'bulb')}<div><b>${tx(i.title)}</b><small>${s}</small>${bar}</div></button>${V||i.link?`<button class="c-pb" aria-label="Watch ${tx(i.title)}" onclick="${V?`watchItem('${i.id}',event)`:`watchIdea('${i.id}')`}">${cPlay(15)}</button>`:cI('chevR',18,2).replace('class="ci"','class="ci cvn"')}</div>`;
+  if(!sw)return r;
+  /* v30: the row slides. Right = Learned, left = Pin or Delete */
+  return `<div class="c-sw" data-r="${i.id}"><div class="c-u l">${cI('check',20,2.6)}Learned</div><div class="c-u r"><button onclick="pinVideo('${i.id}')">${cI('pin',18)}${i.pin?'Unpin':'Pin'}</button><button class="x" onclick="delItem('${i.id}')">${cI('trash',18)}Delete</button></div>${r}</div>`;}
 function watchIdea(id){const i=DB.ideas.find(x=>x.id===id),u=i&&linkOf(i.link);if(u)window.open(u,'_blank','noopener');}
 const HOMEROWS=8;
 function openV(id){vt('pf',()=>{pickOpen=null;lessonOpen=false;openDetail(id);});}
@@ -1611,21 +1668,100 @@ function watchItem(id,ev){
   const i=DB.items.find(x=>x.id===id);if(!i)return;
   const u=linkOf(i.link);
   if(!u){if(!isOpen('detailModal'))openV(id);toast('This one has no link yet. Add it under Details.');return;}
-  if(i.status!=='learned'){i.status='watching';i.watchAt=Date.now();save();render();if(isOpen('detailModal')&&curDetail==='v:'+id)openDetail(id);}
-  window.open(u,'_blank','noopener');
+  if(i.status!=='learned'){i.status='watching';i.watchAt=Date.now();save();render();if(isOpen('detailModal')&&curDetail==='v:'+id)openDetail(id);PEND={id:id,t:Date.now()};}
+  openLink(u,i.source);
 }
+
+/* ================= v30 (Philip, 1 Jan 2027): pin, platform badge, days, today's pick, how far, notes, swipe, open with, own boxes ================= */
+let PEND=null,NOTE=null,OW=null,pfFrom='';
+const PROGN={start:'Just started',half:'About half',near:'Nearly done'},PROGL={start:'just started',half:'about half left',near:'a few minutes left'},PROGP={start:15,half:50,near:85};
+function daysOf(i){return Math.max(0,Math.floor((dayNum(Date.now())-dayNum(tsOf(i)||Date.now()))/86400000));}
+CI.pin='<path d="M12 17v5M5 17h14l-2-5V6l1-3H6l1 3v6z"/>';CI.globe='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>';
+const PLOGO={TikTok:'<path d="M16 3c.4 2.6 2 4.2 4.5 4.4v3.2c-1.7 0-3.2-.5-4.5-1.4v6.3a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.1.1v3.3a2.4 2.4 0 1 0 1.3 2.2V3H16z" fill="currentColor" stroke="none"/>',
+  YouTube:'<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z" fill="currentColor" stroke="none"/>',
+  Instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/>',X:'<path d="M4 4l16 16M20 4 4 20"/>',Facebook:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v6h4v-6h3l1-4h-4V8z" fill="currentColor" stroke="none"/>'};
+const PLCOL={TikTok:'#fff',YouTube:'#FF0000',Instagram:'#E1306C',X:'#fff',Facebook:'#1877F2'};
+function lsvg(d,z){return `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;}
+function plIcon(p,z){const d=PLOGO[p];if(!d)return '';if(p==='TikTok')return `<span class="tk" style="width:${z}px;height:${z}px">${['#25F4EE','#FE2C55','#fff'].map(c=>`<i style="color:${c}">${lsvg(d,z)}</i>`).join('')}</span>`;return `<span class="tk" style="width:${z}px;height:${z}px;color:${PLCOL[p]}"><i>${lsvg(d,z)}</i></span>`;}
+function platBadge(i){return PLOGO[i.source]?`<span class="c-plb">${plIcon(i.source,16)}${esc(i.source)}</span>`:'';}
+/* today's pick: the shortest of the 10 that waited longest, never the one in the big spot. Skip hides it for today */
+function todayPick(v,hero){const sk=DB.skip&&DB.skip.d===today()?DB.skip.ids||[]:[];
+  return v.filter(i=>!hero||i.id!==hero.id).sort((a,b)=>tsOf(a)-tsOf(b)).slice(0,10).filter(i=>!sk.includes(i.id)).sort((a,b)=>((LI[a.len]??9)-(LI[b.len]??9))||(tsOf(a)-tsOf(b)))[0]||null;}
+function skipPick(id){const d=today();DB.skip=DB.skip&&DB.skip.d===d?DB.skip:{d:d,ids:[]};DB.skip.ids.push(id);save();render();}
+/* pin: one video at a time */
+function pinVideo(id){const i=DB.items.find(x=>x.id===id);if(!i)return;const on=!i.pin;swClose();
+  can(on?'Pinned to the top':'Unpinned',()=>{DB.items.forEach(x=>{x.pin=false;});const x=DB.items.find(y=>y.id===id);if(on&&x)x.pin=true;save();});redraw();
+  if(on&&page==='home'&&DB.mode==='learn')window.scrollTo({top:0,behavior:STILL?'auto':'smooth'});}
+function pinnedSetting(){const i=DB.items.find(x=>x.pin&&x.status!=='learned');if(!i){toast('Nothing pinned. Open a video, tap the 3 dots, Pin to the top.');return;}openMenu('',[{i:'play',t:tx(i.title),s:'Pinned to the big spot',f:()=>openV(i.id)},{i:'pin',t:'Unpin',f:()=>pinVideo(i.id)}]);}
+/* learned in one move: status, then the notes box opens on the video page */
+function learnNow(id){const i=DB.items.find(x=>x.id===id);if(!i||i.status==='learned')return;PEND=null;
+  can('Marked as learned',()=>{const x=DB.items.find(y=>y.id===id);if(!x)return;x.status='learned';x.done=today();x.pin=false;x.prog='';save();});
+  NOTE=id;if(isOpen('detailModal')&&curDetail==='v:'+id)openDetail(id);else{redraw();openV(id);}}
+function saveNotes(id){const t=document.getElementById('dLesson'),v=t?t.value.trim():'',i=DB.items.find(x=>x.id===id);if(!i)return;if(v!==(i.lesson||'')){i.lesson=v;if(!save())unsave();}NOTE=null;toast(v?'Notes saved':'Saved');openDetail(id);render();}
+/* back from TikTok or YouTube: how far did you get? */
+function openProg(id){const i=DB.items.find(x=>x.id===id);if(!i||i.status!=='watching')return;MENU=[];
+  document.getElementById('menuBody').innerHTML=`<div class="c-gb"></div><h3>How far did you get?</h3><p class="c-sub">${tx(i.title)} · you just came back from ${esc(i.source)}</p><div class="c-pg4">${[['start','Just started','under a quarter'],['half','Half','about the middle'],['near','Nearly done','a few minutes left'],['done','Finished','marks it Learned']].map(([k,a,b])=>`<button class="${k==='done'?'pri':''}" onclick="setProg('${id}','${k}')">${a}<small>${b}</small></button>`).join('')}</div><button class="c-lt" onclick="closeModal('menuModal')">Ask me later</button>`;
+  openModal('menuModal');}
+function setProg(id,k){closeModal('menuModal');if(k==='done'){learnNow(id);return;}const i=DB.items.find(x=>x.id===id);if(!i)return;i.prog=k;i.progAt=Date.now();if(!save())unsave();toast(PROGN[k]);redraw();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!PEND)return;const p=PEND;PEND=null;if(Date.now()-p.t<4000)return;const i=DB.items.find(x=>x.id===p.id);if(!i||i.status!=='watching'||isOpen('menuModal')||HOLD)return;setTimeout(()=>openProg(p.id),350);});
+/* open in the real app on Android, the browser elsewhere. He chooses once per platform */
+const PKG={TikTok:'com.zhiliaoapp.musically',YouTube:'com.google.android.youtube',Instagram:'com.instagram.android',X:'com.twitter.android',Facebook:'com.facebook.katana'},ANDROID=/Android/i.test(navigator.userAgent);
+function openLink(u,p){if(!ANDROID||!PKG[p]){window.open(u,'_blank','noopener');return;}const c=(DB.open||{})[p];if(!c){openWith(u,p);return;}goLink(u,p,c);}
+function goLink(u,p,c){const m=c==='app'&&/^https?:\/\/(.+)$/i.exec(u);if(m){window.open(`intent://${m[1]}#Intent;scheme=https;package=${PKG[p]};S.browser_fallback_url=${encodeURIComponent(u)};end`,'_blank');return;}window.open(u,'_blank','noopener');}
+function openWith(u,p){OW={u:u,p:p};MENU=[];
+  document.getElementById('menuBody').innerHTML=`<div class="c-gb"></div><h3>Open with</h3><p class="c-sub">Set once. Change it any time in Settings.</p><div class="c-ls"><button onclick="chooseOpen('app')">${plIcon(p,22)}<div>${esc(p)} app</div><span>Recommended</span></button><button onclick="chooseOpen('web')">${cI('globe',22)}<div>Browser</div></button></div><label class="c-ck"><input type="checkbox" id="owAlways" checked><i></i>Always do this for ${esc(p)}</label>`;
+  openModal('menuModal');}
+function chooseOpen(c){const o=OW;OW=null;const al=document.getElementById('owAlways');closeModal('menuModal');if(!o)return;if(al&&al.checked){DB.open=DB.open||{};DB.open[o.p]=c;save();settingRows();}goLink(o.u,o.p,c);}
+function openWithSettings(){const o=DB.open||{};openMenu('Open videos with',Object.keys(PKG).map(p=>({t:p,s:o[p]==='app'?p+' app':o[p]==='web'?'Browser':'Asks the first time',on:o[p]==='app',f:()=>{DB.open=DB.open||{};DB.open[p]=o[p]==='app'?'web':'app';save();settingRows();openWithSettings();}})));}
+function settingRows(){const o=DB.open||{},e=document.getElementById('stOpen');if(e){const a=Object.keys(PKG).filter(p=>o[p]==='app');e.textContent=!ANDROID?'Browser':a.length?a.join(', ')+(a.length<5?', rest asks':''):'Asks each platform once';}
+  const p=document.getElementById('stPin'),i=DB.items.find(x=>x.pin&&x.status!=='learned');if(p)p.textContent=i?noEmo(i.title).slice(0,18)+(i.title.length>18?'…':''):'None';
+  const so=document.getElementById('stSort');if(so)so.textContent=SORTN[sortBy]||'Oldest';}
+/* this week, for Stats */
+function weekStats(){const ws=weekStart(),D=86400000,we=ws+7*D,pw=ws-7*D,dn=i=>dayNum(Date.parse((i.done||'')+'T00:00:00')||0),L=DB.items.filter(i=>i.status==='learned');
+  const inW=L.filter(i=>{const d=dn(i);return d>=ws&&d<we;}),last=L.filter(i=>{const d=dn(i);return d>=pw&&d<ws;}).length,per=[0,0,0,0,0,0,0];
+  inW.forEach(i=>{per[Math.min(6,Math.floor((dn(i)-ws)/D))]++;});const max=Math.max(...per),bi=per.indexOf(max);
+  const watched=DB.items.filter(i=>(i.watchAt>=ws&&i.watchAt<we)||inW.includes(i)).length,f=t=>{const d=new Date(t);return d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'short'});};
+  return {n:inW.length,diff:inW.length-last,per:per,max:max,best:max?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][bi]:'–',watched:watched,range:f(ws)+' to '+f(we-D)};}
+/* the app's own boxes instead of Chrome's grey ones */
+function ask(title,sub,ok,o){o=o||{};return new Promise(res=>{const b=document.querySelector('#askOv .ask-box');
+  b.innerHTML=`<h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:''}<div class="btn-row" style="margin-top:0">${ok===null?`<button class="btn-half" style="flex:1" onclick="finishAsk(true)">OK</button>`:`<button class="btn-half" onclick="finishAsk(false)">${esc(o.cancel||'Cancel')}</button><button class="${o.red?'btn-danger':'btn-half pri'}" style="flex:1" onclick="finishAsk(true)">${esc(ok)}</button>`}</div>`;
+  askRes=res;askOpen=true;document.getElementById('askOv').classList.add('open');});}
+function askName(title,sub,val,ok,type){return new Promise(res=>{const b=document.querySelector('#askOv .ask-box');
+  b.innerHTML=`<h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:''}<input class="modal-input" id="askIn" type="${type||'text'}" value="${esc(val||'')}" maxlength="${type?200:40}" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();finishAsk(this.value);}"><div class="btn-row" style="margin-top:0"><button class="btn-half" onclick="finishAsk(false)">Cancel</button><button class="btn-half pri" style="flex:1" onclick="finishAsk(document.getElementById('askIn').value)">${esc(ok||'Save')}</button></div>`;
+  askRes=res;askOpen=true;document.getElementById('askOv').classList.add('open');setTimeout(()=>{const i=document.getElementById('askIn');if(i){i.focus();if(i.type==='text')i.select();}},120);});}
+/* rows that slide: right marks it Learned, left shows Pin and Delete. Starts clear of the edge so the phone's Back swipe still works */
+let SW=null,SWO=null;
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('.c-sw');if(!w||HOLD||(e.pointerType==='mouse'&&e.button!==0))return;if(e.clientX-(w.getBoundingClientRect().left)<24&&!w.classList.contains('op'))return;if(SWO&&SWO!==w)swClose();
+  SW={w:w,x:e.clientX,y:e.clientY,dx:0,on:false,id:e.pointerId,open:w.classList.contains('op')?-168:0};},{passive:true});
+document.addEventListener('pointermove',e=>{if(!SW||e.pointerId!==SW.id)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y;
+  if(!SW.on){if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){SW=null;return;}if(Math.abs(dx)<10)return;SW.on=true;SW.w.classList.add('mv');try{SW.w.setPointerCapture(e.pointerId);}catch(x){}}
+  let t=SW.open+dx;if(t>130)t=130+(t-130)*.25;if(t<-200)t=-200+(t+200)*.25;SW.dx=t;SW.w.style.setProperty('--sx',t+'px');SW.w.classList.toggle('r',t>0);},{passive:true});
+function swEnd(e){if(!SW||(e&&e.pointerId!==SW.id))return;const s=SW;SW=null;s.w.classList.remove('mv');if(!s.on)return;s.w._sw=Date.now();const t=s.dx,id=s.w.dataset.r;
+  if(t>96){s.w.style.setProperty('--sx','110%');setTimeout(()=>learnNow(id),STILL?0:170);}
+  else if(t<-70){s.w.style.setProperty('--sx','-168px');s.w.classList.add('op');s.w.classList.remove('r');SWO=s.w;}
+  else swClose(s.w);}
+document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
+document.addEventListener('click',e=>{const w=e.target.closest('.c-sw');if(w&&w._sw&&Date.now()-w._sw<400&&!e.target.closest('.c-u')){e.stopPropagation();e.preventDefault();return;}if(SWO&&!(w===SWO&&e.target.closest('.c-u')))swClose();},true);
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.c-sw'))e.preventDefault();});
+function swClose(w){w=w||SWO;if(!w)return;w.style.setProperty('--sx','0px');w.classList.remove('op','r');if(SWO===w)SWO=null;}
+function planFromIdea(id){const i=DB.ideas.find(x=>x.id===id);if(!i)return;openPlanForm({title:noEmo(i.title).slice(0,80),text:pts(i.angle).join('\n'),idea:id});}
 function homeTop(ideas){return `<div class="c-top"><button class="c-tab ${ideas?'':'on'}" onclick="setMode('learn')">Learn</button><button class="c-tab ${ideas?'on':''}" onclick="setMode('ideas')">Ideas</button><span>${ib('search','Search','openFind()')}${ib('plus',ideas?'Add an idea':'Add a video','openAdd()')}${ib('dots','More','menuHome()')}</span></div>`;}
 function homeLearn(){
   const el=document.getElementById('page-home'),by=s=>DB.items.filter(i=>i.status===s);
   const v=sortV(by('vault')),w=byWatch(by('watching')),l=by('learned');
-  let hero=w[0]||null;const cont=!!hero;
-  if(!hero&&v.length){const imp=v.filter(i=>i.pri==='Very Important'||i.pri==='Important');
-    hero=(imp.length?imp:v).slice().sort((a,b)=>((PO[a.pri]??9)-(PO[b.pri]??9))||(tsOf(a)-tsOf(b)))[0];}
+  /* v30 rule: pinned, else the one he is watching, else the one that waited longest */
+  const pin=DB.items.find(i=>i.pin&&i.status!=='learned');
+  let hero=pin||w[0]||null,kind=pin?'pin':hero?'cont':'';
+  if(!hero&&v.length){hero=v.slice().sort((a,b)=>tsOf(a)-tsOf(b))[0];kind='old';}
   let h='';
-  if(hero)h+=homeHero(hero,`openV('${hero.id}')`,CLS_CI[hero.cls]||'layers',[hero.who&&noAt(hero.who),hero.source,low(hero.len)],`<button class="c-go" onclick="watchItem('${hero.id}',event)">${cPlay()}${cont?'Continue watching':'Start watching'}</button>`);
+  if(hero){const d=daysOf(hero),lab=kind==='pin'?`<div class="c-lab pin">${cI('pin',13)}PINNED</div>`:kind==='cont'?`<div class="c-lab go">${cPlay(12)}CONTINUE</div>`:`<div class="c-lab old">WAITING LONGEST${d>=1?' · '+d+(d===1?' DAY':' DAYS'):''}</div>`;
+    h+=homeHero(hero,`openV('${hero.id}')`,CLS_CI[hero.cls]||'layers',[hero.who&&noAt(hero.who),hero.source,hero.status==='watching'&&PROGL[hero.prog]?PROGL[hero.prog]:low(hero.len)],`<button class="c-go" onclick="watchItem('${hero.id}',event)">${cPlay()}${hero.status==='watching'?'Continue watching':'Start watching'}</button>`,lab);}
   h+=homeTop(false);
+  const pk=hero?todayPick(v,hero):null;
+  if(pk)h+=`<div class="c-tp" data-r="${pk.id}"><button onclick="openV('${pk.id}')">${cover('row',thumbOf(pk),pk,CLS_CI[pk.cls]||'layers')}<div><i>TODAY'S PICK</i><b>${tx(pk.title)}</b><small>${esc(pk.len)} · ${daysOf(pk)} days</small></div></button><span><button class="c-mini" onclick="watchItem('${pk.id}',event)">Watch</button><button class="c-lt" onclick="skipPick('${pk.id}')">Skip</button></span></div>`;
   const row=(k,n,a)=>n?rowHead(VNAME[k],n,`openList('v','${k}')`)+a.slice(0,HOMEROWS).map(i=>easyRow(i,1)).join(''):'';
-  h+=row('vault',v.length,v.filter(i=>!hero||i.id!==hero.id))+(w.length>1?row('watching',w.length,w.slice(1)):'')+row('learned',l.length,[]);
+  const wr=w.filter(i=>!hero||i.id!==hero.id);
+  h+=(wr.length?row('watching',w.length,wr):'')+row('vault',v.length,v.filter(i=>!hero||i.id!==hero.id))+row('learned',l.length,[]);
   if(!DB.items.length)h+=`<div class="c-em" style="padding-top:150px"><h3>Your Vault is empty</h3><p>Send a screenshot and link to Claude with the word VAULT, then tap + and Paste.</p><button class="c-go" onclick="openAdd()">${cI('plus',21,2.3)}Add a video</button></div>`;
   else if(!hero)h+=emptyC('You watched everything','Tap + to add the next video.');
   setH(el,`<div class="${hero?'':'c-np'}">${h}</div>`);
@@ -1633,7 +1769,7 @@ function homeLearn(){
 }
 /* "Nandre (@dresdistrict)": the name without the handle */
 function noAt(s){const a=noEmo(s).replace(/\s*\(@[^)]*\)\s*$/,'').trim();return a||s;}
-function homeHero(x,js,ic,sub,btn){return `<div class="c-h v" onclick="${js}"><div class="c-pic ${thumbOf(x)?'':'none'}">${thumbOf(x)||FULL.has(x.id)?cover('hero',FULL.get(x.id)||thumbOf(x),x):cI(ic,96,1)}</div><div class="c-t"><h1>${tx(x.title)}</h1><p>${sub.filter(Boolean).map(tx).join(', ')}</p>${btn}</div></div>`;}
+function homeHero(x,js,ic,sub,btn,lab){return `<div class="c-h v" onclick="${js}"><div class="c-pic ${thumbOf(x)?'':'none'}">${thumbOf(x)||FULL.has(x.id)?cover('hero',FULL.get(x.id)||thumbOf(x),x):cI(ic,96,1)}</div>${lab?platBadge(x):''}<div class="c-t">${lab||''}<h1>${tx(x.title)}</h1><p>${sub.filter(Boolean).map(tx).join(', ')}</p>${btn}</div></div>`;}
 function homeIdeas(){
   const el=document.getElementById('page-home'),all=DB.ideas,by=s=>all.filter(i=>i.status===s).sort((a,b)=>tsOf(b)-tsOf(a));
   const a=by('idea'),m=by('making'),d=by('done'),hero=m[0]||a[0]||null,mk=!!m[0];
@@ -1665,7 +1801,7 @@ function go(p){
   else if(p==='settings')renderStorage();
   else render();
 }
-function setSort(s){sortBy=s;render();}
+function setSort(s){sortBy=s;DB.sort=s;save();render();const e=document.getElementById('stSort');if(e)e.textContent=SORTN[s];}
 
 /* ---- See all: videos, ideas, plans and groups ---- */
 function openList(kind,st,search,f){if(search){listOpen(kind,st,search,f);return;}vt('pf',()=>listOpen(kind,st,search,f));}
@@ -1676,6 +1812,7 @@ function listHead(){
   const sw=LS.kind!=='g';
   document.getElementById('listTop').innerHTML=`<div class="c-top st">${ib('back','Back',"vback('listModal')")}<${sw?'button onclick="menuSwitch()"':'div'} class="c-dr">${lsTitle()}${sw?cI('chevD',20):''}</${sw?'button':'div'}><span>${ib('search','Search','toggleSearch()')}${LS.kind==='v'||LS.kind==='p'?ib('sort','Sort','menuSort()'):''}${LS.kind==='g'?ib('plus','New group','newGroup()'):''}${ib('dots','More','menuList()')}</span></div>
     ${LS.search?`<input class="search-input c-q" id="lsQ" placeholder="${LS.kind==='v'?'Title, creator or keyword':LS.kind==='i'?'Search your ideas':LS.kind==='g'?'Search your groups':'Search your plans'}" oninput="LS.q=this.value;listBody()">`:''}
+    ${LS.kind==='v'&&LS.st!=='watching'?`<div class="c-sc">${['old','new','short','pri'].map(k=>`<button class="${sortBy===k?'on':''}" onclick="setSort('${k}');listHead();listBody()">${SORTN[k]}</button>`).join('')}</div>`:''}
     <div class="c-fl" id="lsF"></div>`;
   const s=document.getElementById('lsQ');if(s)s.value=LS.q;
 }
@@ -1749,7 +1886,7 @@ function menuHome(){const i=DB.mode==='ideas';openMenu('',[
   i?null:{i:'sort',t:'Sort',s:SORTN[sortBy],f:menuSort}]);}
 function menuList(){const k=LS.kind;if(k==='g'||k==='p'){openMenu('',[{i:'send',t:planGroup?'Send this group to Claude':'Send all plans to Claude',s:'Every plan left to do',f:()=>sendAllToClaude('p')},mFix()]);return;}
   openMenu('',[{i:'send',t:k==='i'?'Send all ideas to Claude':'Send all to Claude',s:k==='i'?'Every idea, with pictures':'Every video you have not learned yet',f:()=>sendAllToClaude(k)},mFix()]);}
-function menuSort(){const p=isOpen('listModal')&&LS.kind==='p',dn=p&&LS.st==='done',cur=dn&&pSort==='pri'?'new':p?pSort:sortBy;openMenu('Sort',(dn?['new','old']:['new','old','pri']).map(s=>({t:SORTN[s],on:cur===s,f:()=>{if(p){pSort=s;listBody();}else setSort(s);}})));}
+function menuSort(){const p=isOpen('listModal')&&LS.kind==='p',dn=p&&LS.st==='done',cur=dn&&pSort==='pri'?'new':p?pSort:sortBy;openMenu('Sort',(dn?['new','old']:p?['new','old','pri']:['old','new','short','pri']).map(s=>({t:SORTN[s]+(s==='old'||s==='new'?' first':''),on:cur===s,f:()=>{if(p){pSort=s;listBody();}else setSort(s);}})));}
 function menuSwitch(){
   const V=LS.kind==='v',I=LS.kind==='i';
   const o=V?Object.keys(VNAME).map(s=>[s,VNAME[s],s==='all'?DB.items.length:DB.items.filter(i=>i.status===s).length]):I?Object.keys(INAME).map(s=>[s,INAME[s],s==='all'?DB.ideas.length:DB.ideas.filter(i=>i.status===s).length]):[['left','To do',DB.plans.filter(p=>!p.done).length],['done','Done',DB.plans.filter(p=>p.done).length]];
@@ -1769,6 +1906,7 @@ function renderStats(){
   const C=count(i=>i.cls),W=count(i=>i.who&&noAt(i.who)).slice(0,8);
   setH(document.getElementById('page-stats'),`<div class="c-h sh"><img class="hp" src="./icons/c-bars.webp" alt="" decoding="sync"><div class="c-t"><h1 class="big">${l.length} of ${all.length} learned</h1><p>${n('vault')} to watch, ${n('watching')} watching</p><u class="c-pg"><s style="width:${pct}%"></s></u></div></div>
   <div class="c-top"><b class="c-tt">Stats</b><span>${ib('search','Search','openFind()')}${ib('dots','More','menuFix()')}</span></div>
+  ${(()=>{const k=weekStats();return `<div class="c-se">This week<span>${k.range}</span></div>${nums([[k.n+(k.diff?`<em class="${k.diff>0?'up':'dn'}">${k.diff>0?'+':''}${k.diff}</em>`:''),'learned'],[k.watched,'watched'],[k.best,'best day']])}<div class="c-w7">${k.per.map((n,j)=>`<div><i style="height:${k.max?Math.max(4,Math.round(n/k.max*56)):4}px" class="${n&&n===k.max?'on':''}"></i><span>${'MTWTFSS'[j]}</span></div>`).join('')}</div>`;})()}
   ${nums([[all.filter(i=>i.status!=='learned'&&(i.len==='Under 5 min'||i.len==='5 to 15 min')).length,'Short videos'],[DB.plans.filter(p=>p.done).length,'Plans done'],[l.filter(i=>i.applied).length,'Used in real life']])}
   <div class="c-se">Topics</div>${bars(C)||'<p class="c-no" style="padding:0 16px">Nothing saved yet.</p>'}
   <div class="c-se">Creators</div>${bars(W)||'<p class="c-no" style="padding:0 16px">Add creator names and they will rank here.</p>'}
@@ -1796,6 +1934,7 @@ async function renderStorage(){
     ps.textContent=p?'On':'Off, tap to turn on';ps.style.color=p?'#4ADE80':'#FBBF24';
   }else ps.textContent='Not available';
   if(typeof v26ShowProfile==='function')v26ShowProfile();
+  settingRows();
 }
 async function askPersist(){
   if(!navigator.storage||!navigator.storage.persist){toast('Not supported here');return;}
@@ -1902,7 +2041,8 @@ async function openDetail(id){
       ${lost?'<p class="c-no">The screenshot for this one was lost. Tap Picture to add it again.</p>':''}</div>
     <div class="c-ac">${act('cap','Learned',L?`toast('You learned this one. Use the 3 dots to move it back.')`:`openLesson('${id}')`,L)}${act('bulb','To Ideas',`sendToIdeas('${id}')`)}${act('copy','Copy',`copyAll('${id}')`)}${full?act('send','Claude',`sendOneToClaude('v','${id}')`):act('cam','Picture',`addShotTo('${id}')`)}</div>
     ${!L&&lessonOpen?`<div class="c-les"><label class="modal-label">What did you learn</label><textarea class="modal-input" id="dLesson" placeholder="One or two lines you can actually use">${esc(DRAFT[id]!=null?DRAFT[id]:i.lesson)}</textarea><button class="c-go" onclick="markLearned('${id}',this)">Mark as learned</button></div>`:''}
-    ${L?textSec('What you learned',i.lesson,E('lesson',1)):''}
+    ${L&&NOTE===id?`<div class="c-les nb"><label class="modal-label">What did you learn? <span class="c-no">3 lines is enough</span></label><textarea class="modal-input" id="dLesson" placeholder="One thing you will actually use">${esc(i.lesson)}</textarea><button class="c-go" onclick="saveNotes('${id}')">Save notes</button><button class="c-lt" onclick="NOTE=null;openDetail('${id}')">Not now</button><p class="c-no" style="text-align:center;margin-top:4px">Search finds these notes later</p></div>`:''}
+    ${L&&NOTE!==id?textSec('What you learned',i.lesson,E('lesson',1)):''}
     ${listSec('What you will learn',pts(i.learn),E('learn',1))}
     ${textSec('Why you saved it',i.why,E('why',1))}
     <div class="c-se">Details</div><div class="c-ls c-de">
@@ -1920,6 +2060,7 @@ function menuVideo(id){const i=DB.items.find(x=>x.id===id);if(!i)return;openMenu
   {i:'send',t:'Send to Claude',s:'Teach me this one',f:()=>sendOneToClaude('v',id)},
   i.status!=='watching'?{i:'eye',t:'Move to Watching',f:()=>setStatus(id,'watching')}:null,
   i.status!=='vault'?{i:'undo',t:'Move back to To watch',f:()=>setStatus(id,'vault')}:null,
+  i.status!=='learned'?{i:'pin',t:i.pin?'Unpin from the top':'Pin to the top',s:i.pin?'':'It stays in the big spot on Home',f:()=>pinVideo(id)}:null,
   i.link?{i:'link',t:'Copy link',f:()=>copyLink(id)}:null,
   {i:'cam',t:i.hasImg||i.thumb?'Change picture':'Add picture',f:()=>addShotTo(id)},mFix(),
   {i:'trash',t:'Delete',red:1,f:()=>delItem(id)}]);}
@@ -1947,8 +2088,7 @@ function toggleApplied(id){
   const o=DB.items.find(x=>x.id===id);if(!o)return;
   can(o.applied?'Not used in real life yet':'Used in real life',()=>{const i=DB.items.find(x=>x.id===id);i.applied=!i.applied;save();});redraw();
 }
-async function delItem(id){
-  if(!confirm('Delete this video from the vault?'))return;
+async function delItem(id){swClose();
   can('Video deleted',()=>{DB.items=DB.items.filter(x=>x.id!==id);toBin([id]);save();});closeModal('detailModal');redraw();
 }
 
@@ -1961,6 +2101,7 @@ async function exportData(){
   let bin=[];try{bin=JSON.parse(localStorage.getItem('plv_bin')||'[]');}catch(e){}bin.forEach(k=>{delete images[k];delete thumbs[k];});
   const pack={v:7,items:DB.items,ideas:DB.ideas||[],groups:DB.groups||[],plans:DB.plans||[],images:images,thumbs:thumbs};
   let me='';try{me=localStorage.getItem('plv_profile')||'';}catch(e){}if(me)pack.profile=me;
+  pack.prefs={open:DB.open||{},sort:DB.sort||'old'};   /* v30: open-with and sort choices travel with the backup */
   const b=new Blob([JSON.stringify(pack)],{type:'application/json'});
   const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;
   a.download='LearnVault_backup_'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
@@ -1981,7 +2122,7 @@ function readBackup(d){
     groups:groups.map(g=>({id:g.id,ts:+g.ts||0,name:g.name,added:g.added||today()})),plans:plans.map(p=>{const n=tidy(normPlan(p),'title text gid added');n.imgs=n.imgs.filter(x=>x.id).map(x=>({id:x.id,thumb:th(x.thumb)}));return n;}),
     images:pics(d.images),thumbs:pics(d.thumbs),profile:th(d.profile)};
 }
-function importData(e){
+async function importData(e){
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const no=()=>toast('That file is not a Vault backup. Nothing was changed.');
   const rd=new FileReader();rd.onerror=no;
@@ -1989,11 +2130,11 @@ function importData(e){
     let d,p;try{d=JSON.parse(ev.target.result);p=readBackup(d);}catch(err){p=null;}
     if(!p){no();return;}
     const np=Object.keys(p.images).length;
-    if(!confirm('Restore this backup?\n\nIt has '+many(p.items.length,'video')+', '+many(p.ideas.length,'idea')+', '+many(p.plans.length,'plan')+' in '+many(p.groups.length,'group')+' and '+many(np,'picture')+'.\n\nIt replaces what is in Vault now. Your other apps are not touched.'))return;
+    if(!await ask('Restore this backup?','It has '+many(p.items.length,'video')+', '+many(p.ideas.length,'idea')+', '+many(p.plans.length,'plan')+' in '+many(p.groups.length,'group')+' and '+many(np,'picture')+'.\n\nIt replaces what is in Vault now. Your other apps are not touched.','Restore'))return;
     await noUndo();
     if(!(d.v>=3)){const o=await v2pics(d.items,p.items);Object.assign(p.images,o.images);Object.assign(p.thumbs,o.thumbs);}
     p.items.concat(p.ideas).forEach(x=>{if(!x.thumb&&p.thumbs[x.id])x.thumb=p.thumbs[x.id];});
-    const old=localStorage.getItem(KEY),nw={items:p.items,ideas:p.ideas,groups:p.groups,plans:p.plans,mode:DB.mode||'learn'};
+    const old=localStorage.getItem(KEY),nw={items:p.items,ideas:p.ideas,groups:p.groups,plans:p.plans,mode:DB.mode||'learn'};if(p.prefs){if(p.prefs.open)nw.open=p.prefs.open;if(p.prefs.sort)nw.sort=p.prefs.sort;}
     const bad=()=>{try{old==null?localStorage.removeItem(KEY):localStorage.setItem(KEY,old);}catch(x){}toast('Not restored. Your phone storage is full. Nothing was changed.');};
     try{localStorage.setItem(KEY,JSON.stringify(nw));}catch(x){bad();return;}
     if(!(await idbSwap(p.images,p.thumbs))){bad();return;}
@@ -2004,8 +2145,7 @@ function importData(e){
   rd.readAsText(f);
 }
 async function wipeAll(){
-  if(!confirm('Erase every saved video, lesson, idea, plan and screenshot? This cannot be undone.'))return;
-  if(!confirm('Last check. Export a backup first if you want to keep anything.'))return;
+  if(!await ask('Clear everything?','Every video, lesson, idea, plan and screenshot goes. Download a backup first if you want to keep anything. This cannot be undone.','Clear everything',{red:1}))return;
   await noUndo();DB={items:[],ideas:[],groups:[],plans:[],mode:'learn'};THUMBS={};FULL.clear();planGroup=null;
   await idbClear('images');await idbClear('thumbs');
   save();try{localStorage.removeItem('plv_bin');}catch(e){}render();renderPlans();renderStorage();toast('Vault erased');
@@ -2114,7 +2254,7 @@ async function saveIdea(){
   const link=document.getElementById('iLink').value.trim();
   if(!title&&!link){toast('Add the idea or a link first');return;}
   if(SAVING||!isOpen('ideaModal'))return;
-  if(!iEditId&&link&&isIdeaDupe(link)){if(!confirm('That link is already in your ideas. Save it again anyway?'))return;}
+  if(!iEditId&&link&&isIdeaDupe(link)){if(!await ask('Already in your ideas','That link is saved already. Save it again anyway?','Save again'))return;}
   SAVING=true;try{
   const d={title:title||'Untitled idea',link:link,who:document.getElementById('iWho').value.trim(),
     source:iSource,cls:iClass,angle:document.getElementById('iAngle').value.trim()};
@@ -2140,6 +2280,7 @@ async function openIdea(id){
       <p><span onclick="${E('who')}">${i.who?tx(i.who):'Add creator'}</span>, <span onclick="${P('source')}">${esc(i.source)}</span></p>
       ${pickOpen==='source'?pickPanelHTML('i',id):''}
       ${i.status!=='done'?`<button class="c-go" onclick="setIdeaStatus('${id}','${i.status==='making'?'done':'making'}',this)">${i.status==='making'?cI('circ',19,2.4)+'Mark as done':cI('hammer',19,2.1)+'Start making it'}</button>`:''}
+      ${(()=>{const p=DB.plans.find(x=>x.idea===id);return p?`<button class="c-go o" onclick="openP('${p.id}')">${cI('check',19,2.2)}Plan: ${tx(planTitle(p))}${cI('chevR',18)}</button>`:`<button class="c-go o" onclick="planFromIdea('${id}')">${cI('plus',20,2.3)}Make a plan from this</button>`;})()}
       ${lost?'<p class="c-no">The screenshot for this one was lost. Tap Picture to add it again.</p>':''}</div>
     <div class="c-ac">${i.link?act('play','Video',`window.open(linkOf(DB.ideas.find(x=>x.id==='${id}').link),'_blank','noopener')`):''}${act('copy','Copy',`copyIdea('${id}')`)}${act('cam','Picture',`addShotToIdea('${id}')`)}${act('send','Claude',`sendOneToClaude('i','${id}')`)}</div>
     ${listSec('What makes it a good idea',pts(i.angle),E('angle',1))}
@@ -2163,7 +2304,6 @@ function setIdeaStatus(id,s,b){
   else{f();closeModal('detailModal');redraw();}
 }
 async function delIdea(id){
-  if(!confirm('Delete this idea?'))return;
   can('Idea deleted',()=>{DB.ideas=DB.ideas.filter(x=>x.id!==id);toBin([id]);save();});closeModal('detailModal');redraw();
 }
 function copyIdea(id){
@@ -2172,7 +2312,6 @@ function copyIdea(id){
 }
 function sendToIdeas(id){
   const i=DB.items.find(x=>x.id===id);if(!i)return;
-  if(!confirm('Move this video out of Learn and into Ideas?'))return;
   const angle=[i.learn,i.why].filter(Boolean).join('\n');
   can('Moved to Ideas',()=>{
   DB.ideas.unshift({id:i.id,ts:Date.now(),title:i.title,link:i.link,who:i.who,source:i.source,cls:i.cls,
@@ -2196,8 +2335,8 @@ function planTitle(p){
 function pctCol(pct,n){return !n?'#8A8A8A':pct>=100?'#30D158':pct>0?'#FF9F0A':'#FF453A';}
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime();}
 function sameGroup(n,not){const k=noEmo(n).trim().toLowerCase();return DB.groups.find(g=>g.id!==not&&noEmo(g.name).trim().toLowerCase()===k);}
-function newGroup(){
-  const name=prompt('Name this group','');
+async function newGroup(){
+  const name=await askName('New group','A name of 1 to 3 words','','Create');
   if(!name||!name.trim())return;
   if(sameGroup(name)){toast('You already have a group with that name');return;}
   DB.groups.unshift({id:uid(),ts:Date.now(),name:name.trim(),added:today()});
@@ -2267,17 +2406,17 @@ function menuPlans(){openMenu('',[{i:'send',t:'Send all plans to Claude',s:'Ever
 function menuGroup(){const id=planGroup;openMenu('',[{i:'send',t:'Send this group to Claude',s:'Every plan left to do',f:()=>sendAllToClaude('p')},mFix(),
   {i:'pencil',t:'Rename group',f:()=>renameGroup(id,{stopPropagation(){}})},{i:'trash',t:'Delete this group',red:1,f:()=>delGroup(id)}]);}
 function menuGSort(){openMenu('Sort',['pri','new','old'].map(s=>({t:SORTN[s],on:gSort===s,f:()=>{gSort=s;renderPlans();}})));}
-function renameGroup(gid,ev){
+async function renameGroup(gid,ev){
   ev.stopPropagation();
   const g=DB.groups.find(x=>x.id===gid);
-  const name=prompt('Rename this group',g.name);
+  const name=await askName('Rename group','',g.name,'Save');
   if(!name||!name.trim()||name.trim()===g.name)return;
   if(sameGroup(name,gid)){toast('You already have a group with that name');return;}
   g.name=name.trim();if(!save())unsave();renderPlans();toast('Saved');
 }
 async function delGroup(gid){
   const st=groupStats(gid);
-  if(!confirm('Delete this group and its '+st.n+' plan'+(st.n===1?'':'s')+'?'))return;
+  if(!await ask('Delete this group?',st.n?'Its '+st.n+' plan'+(st.n===1?' goes':'s go')+' too. You can undo for 5 seconds.':'','Delete',{red:1}))return;
   can('Group deleted',()=>{const pics=[];DB.plans.filter(x=>x.gid===gid).forEach(p=>(p.imgs||[]).forEach(im=>pics.push(im.id)));
     DB.plans=DB.plans.filter(x=>x.gid!==gid);DB.groups=DB.groups.filter(x=>x.id!==gid);toBin(pics);save();});
   closeGroupView();
@@ -2295,7 +2434,8 @@ async function openPlan(id){
     <div class="c-se">Details</div><div class="c-ls c-de">
       ${dRow('Importance',esc(p.pri),`openPlanPick('${id}',event)`,p.pri==='Very Important'?'vi':'')}
       ${planPick===id?`<div class="pickpanel"><div class="row2">${PRIS.map(o=>`<button class="chip ${o===p.pri?'on':''}" onclick="setPlanPri('${id}','${o}')">${o}</button>`).join('')}</div></div>`:''}
-      ${dRow('Status',p.done?'Done'+(p.doneAt?' '+AGE(p.doneAt).lab:''):'To do')}${dRow('Added',niceDate(p.added)+', '+AGE(tsOf(p)).lab)}</div>
+      ${dRow('Status',p.done?'Done'+(p.doneAt?' '+AGE(p.doneAt).lab:''):'To do')}${dRow('Added',niceDate(p.added)+', '+AGE(tsOf(p)).lab)}
+      ${(()=>{const i=p.idea&&DB.ideas.find(x=>x.id===p.idea);return i?dRow('From idea',tx(noEmo(i.title).length>26?noEmo(i.title).slice(0,25)+'…':i.title),`openI('${i.id}')`):'';})()}</div>
     ${curShots.length?`<div class="c-se">Pictures</div>${curShots.map((s,n)=>`<img class="big-shot" src="${s.src}" alt=""><div class="c-2"><button onclick="saveImage(curShots[${n}].src,${n})">${cI('down',18)}Save to gallery</button><button class="red" onclick="removeShot('${id}','${s.id}')">${cI('trash',18)}Remove</button></div>`).join('')}`:''}
     <p class="c-note">Tap the title or the text to change it.</p>`;
   openModal('detailModal');
@@ -2340,11 +2480,9 @@ document.getElementById('pImg').addEventListener('change',async e=>{
   renderPlans();openPlan(back);toast(word);
 });
 async function removeShot(pid,imId){
-  if(!confirm('Remove this screenshot?'))return;
   can('Picture removed',()=>{const p=DB.plans.find(x=>x.id===pid);p.imgs=(p.imgs||[]).filter(x=>x.id!==imId);toBin([imId]);save();});redraw();
 }
 async function delPlan(id){
-  if(!confirm('Delete this plan?'))return;
   can('Plan deleted',()=>{const p=DB.plans.find(x=>x.id===id);DB.plans=DB.plans.filter(x=>x.id!==id);toBin((p.imgs||[]).map(x=>x.id));save();});closeModal('detailModal');redraw();
 }
 function normPlan(o){return {id:o.id||uid(),ts:o.ts||0,gid:o.gid||'',title:o.title||'',text:o.text||'',done:!!o.done,
@@ -2407,7 +2545,7 @@ function fillPlanForm(d){
   buildPfPicks();buildPfGroups();
 }
 function openPlanForm(prefill){
-  pfImgs=[];pfPri='Important';
+  pfImgs=[];pfPri='Important';pfFrom=prefill&&prefill.idea||'';
   pfGid=planGroup||(DB.groups.length?'':'__new__');
   document.getElementById('pfTitle').textContent=prefill?'Review and add':'New plan';
   document.getElementById('pfName').value='';
@@ -2435,9 +2573,9 @@ async function savePlanForm(){
   if(!gid||!DB.groups.some(g=>g.id===gid)){toast('Pick a group for this plan');return;}
   const id=uid(),imgs=[];
   for(const im of pfImgs){const imId=uid();await idbPut('images',imId,im.full);imgs.push({id:imId,thumb:im.thumb});}
-  DB.plans.unshift({id:id,ts:Date.now(),gid:gid,title:ti,text:t,done:false,doneAt:0,pri:pfPri,imgs:imgs,added:today()});
+  DB.plans.unshift({id:id,ts:Date.now(),gid:gid,title:ti,text:t,done:false,doneAt:0,pri:pfPri,imgs:imgs,added:today(),idea:pfFrom||undefined});
   if(!save()){unsave();return;}
-  pfImgs=[];closeModal('planModal');renderPlans();toast('Added to '+groupName(gid));
+  pfImgs=[];closeModal('planModal');renderPlans();toast('Added to '+groupName(gid));if(pfFrom&&curDetail==='i:'+pfFrom)openIdea(pfFrom);pfFrom='';
   }finally{SAVING=false;}
 }
 /* ---- PLAN paste blocks ---- */
@@ -2549,7 +2687,7 @@ async function migrate(){
 document.querySelectorAll('.modal-overlay').forEach(m=>m.onclick=e=>{if(e.target===m)closeFormSafely(m.id);});
 
 (async function init(){
-  loadText();
+  loadText();sortBy=SORTN[DB.sort]?DB.sort:'old';
   buildPickers();
   ['c-clip','c-bars'].forEach(k=>{const m=new Image();m.src='./icons/'+k+'.webp';(window.keepPics=window.keepPics||[]).push(m);});   /* ready before he opens the page */
   let at=null;try{at=JSON.parse(sessionStorage.getItem('plv_at')||'null');sessionStorage.removeItem('plv_at');}catch(e){}   /* opened again by itself for a new version: same page, same place */
@@ -2584,7 +2722,7 @@ function v26InstShow(){
 }
 function v26Install(){
   if(v26Deferred){var d=v26Deferred;d.prompt();d.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{localStorage.setItem('plv_installed','1');}catch(e){}v26Deferred=null;}v26InstShow();});return;}
-  alert('Chrome is not ready to install yet.\n\n1. Wait 10 seconds on this page, then tap Install Vault again.\n2. Or tap the 3 dots at the top right of Chrome, then "Install app".');
+  ask('Chrome is not ready to install yet','Wait 10 seconds on this page and tap Install Vault again. Or tap the 3 dots at the top right of Chrome, then Install app.',null);
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();v26Deferred=e;v26InstShow();});
 window.addEventListener('appinstalled',function(){v26Deferred=null;try{localStorage.setItem('plv_installed','1');}catch(e){}v26InstShow();});
@@ -2602,14 +2740,14 @@ window.addEventListener('load',v26InstShow);
     box.dataset.vt='1';
     var b=document.createElement('button'); b.type='button'; b.className='vt-mic'; b.innerHTML=cI('mic',17)+'Speak';
     b.onclick=function(){
-      if(!SR){ alert('Voice typing is not in this browser. Tap the box and use the microphone on your keyboard instead.'); box.focus(); return; }
+      if(!SR){ toast('Voice typing is not in this browser. Use the microphone on your keyboard.'); box.focus(); return; }
       if(live){ var was=live.btn; live.rec.stop(); if(was===b) return; }
       var rec=new SR(); rec.lang='en-GB'; rec.continuous=true; rec.interimResults=false;
       var base=box.value, got='';
       rec.onresult=function(e){ for(var i=e.resultIndex;i<e.results.length;i++) if(e.results[i].isFinal) got+=e.results[i][0].transcript+' ';
         var sep=box.tagName==='TEXTAREA'?'\n':' '; box.value=(base?base+(base.endsWith('\n')?'':sep):'')+got.trim(); box.dispatchEvent(new Event('input',{bubbles:true})); };
       rec.onend=function(){ live=null; b.innerHTML=cI('mic',17)+'Speak'; b.classList.remove('rec'); };
-      rec.onerror=function(ev){ if(ev&&ev.error==='not-allowed') alert('Allow the microphone for this app, then tap Speak again.'); };
+      rec.onerror=function(ev){ if(ev&&ev.error==='not-allowed') toast('Allow the microphone for this app, then tap Speak again.'); };
       rec.start(); live={rec:rec,btn:b}; b.innerHTML=cI('stop',17)+'Stop'; b.classList.add('rec');
     };
     box.insertAdjacentElement('afterend',b);
@@ -2742,7 +2880,7 @@ window.addEventListener('load',v26InstShow);
   $('fxBtn').onclick=()=>{addLayer('fxSheet');sheetIn('fxSheet');draw();kick();};
   $('fxClose').onclick=()=>closeModal('fxSheet');   /* v28: phone Back closes the notes */
   $('fxSheet').onclick=async e=>{if(e.target.id==='fxSheet')closeModal('fxSheet');const d=e.target.closest('[data-del]');
-    if(d&&confirm('Delete this note? (also from the laptop Fix Hub)')){const n=(await all()).find(x=>x.id===+d.dataset.del);if(n){n.gone=true;n.pics=[];n.text='';await save(n);}draw();}};
+    if(d&&await ask('Delete this note?','Also from the laptop Fix Hub.','Delete',{red:1})){const n=(await all()).find(x=>x.id===+d.dataset.del);if(n){n.gone=true;n.pics=[];n.text='';await save(n);}draw();}};
   $('fxPic').onclick=()=>$('fxFile').click();
   $('fxFile').onchange=async e=>{for(const f of e.target.files){const p=await shrink(f);if(p)newPics.push(p);}e.target.value='';drawNew();};
 /* VOICE 3 (30 Oct 2026, Philip: "auto-correct removes my words, long recordings type, clear and type again"):
@@ -2820,21 +2958,21 @@ function voiceTyping(btn,box,tell){
     try{if(navigator.wakeLock)st.lock=await navigator.wakeLock.request('screen');}catch(_){}
     one();};
   return st;}
-  voiceTyping($('fxMic'),$('fxText'),m=>alert(m));
-  $('fxSave').onclick=async()=>{const t=$('fxText').value.trim();if(!t&&!newPics.length){alert('Write something or add a picture first.');return;}
+  voiceTyping($('fxMic'),$('fxText'),m=>toast(m));
+  $('fxSave').onclick=async()=>{const t=$('fxText').value.trim();if(!t&&!newPics.length){toast('Write something or add a picture first.');return;}
     await save({id:Date.now(),text:t,pics:newPics,status:'new',src:'phone'});$('fxText').value='';newPics=[];drawNew();draw();};
   function bundle(L){return `FIXES FOR ${APP.toUpperCase()} (${L.length} notes, ${new Date().toLocaleDateString()})\n\n`+L.map((n,i)=>`${i+1}. ${n.text||'(see picture)'}${(n.pics||[]).length?`  [pictures: ${n.pics.map((_,k)=>`note${i+1}-${k+1}.jpg`).join(', ')}]`:''}`).join('\n\n');}
   async function toFile(data,name){const b=await (await fetch(data)).blob();return new File([b],name,{type:'image/jpeg'});}
   const openNotes=async()=>(await all()).filter(n=>!n.gone&&st(n)==='new');
-  $('fxCopy').onclick=async()=>{const L=await openNotes();try{await navigator.clipboard.writeText(bundle(L));alert('Copied');}catch(e){prompt('Copy this:',bundle(L));}};
-  $('fxSend').onclick=async()=>{const L=await openNotes();if(!L.length){alert('No new notes to send.');return;}
+  $('fxCopy').onclick=async()=>{const L=await openNotes();try{await navigator.clipboard.writeText(bundle(L));toast('Copied');}catch(e){prompt('Copy this:',bundle(L));}};
+  $('fxSend').onclick=async()=>{const L=await openNotes();if(!L.length){toast('No new notes to send.');return;}
     const txt=bundle(L);const files=[new File([txt],'fixes.txt',{type:'text/plain'})];
     for(let i=0;i<L.length;i++)for(let k=0;k<(L[i].pics||[]).length;k++)files.push(await toFile(L[i].pics[k],`note${i+1}-${k+1}.jpg`));
     try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text:txt,title:'Fixes for '+APP});}
         else{await navigator.share({text:txt,title:'Fixes for '+APP});}
-        if(confirm('Did it send? Mark these notes as sent?')){for(const n of L){n.status='sent';await save(n);}draw();}}
-    catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(txt);alert('Sharing is not available here: the text is copied. Add the pictures by hand.');}catch(_){prompt('Copy this:',txt);}}};
-  $('fxDone').onclick=async()=>{const L=(await all()).filter(n=>!n.gone&&st(n)!=='new');if(!L.length){alert('Nothing sent or fixed yet.');return;}if(confirm(`Clear ${L.length} sent or fixed note(s)? (also from the laptop Fix Hub)`)){for(const n of L){n.gone=true;n.pics=[];n.text='';await save(n);}draw();}};
+        if(await ask('Did it send?','Mark these notes as sent.','Yes, sent')){for(const n of L){n.status='sent';await save(n);}draw();}}
+    catch(e){if(e&&e.name==='AbortError')return;try{await navigator.clipboard.writeText(txt);toast('Sharing is not available here: the text is copied. Add the pictures by hand.');}catch(_){prompt('Copy this:',txt);}}};
+  $('fxDone').onclick=async()=>{const L=(await all()).filter(n=>!n.gone&&st(n)!=='new');if(!L.length){toast('Nothing sent or fixed yet.');return;}if(await ask('Clear '+L.length+' sent or fixed note'+(L.length===1?'':'s')+'?','Also from the laptop Fix Hub.','Clear',{red:1})){for(const n of L){n.gone=true;n.pics=[];n.text='';await save(n);}draw();}};
 
   // ---------- laptop Fix Hub sync (private GitHub mailbox) ----------
   const REPO='KwabenaPhill/surestake707-sync';
@@ -2869,10 +3007,10 @@ function voiceTyping(btn,box,tell){
   function kick(){clearTimeout(kt);kt=setTimeout(run,1200);}
   function syncLine(){const e=$('fxSyncLine');if(!e)return;const c=cfg();
     e.textContent=!c.token?'Laptop Fix Hub: off · tap Laptop sync to connect':!c.on?'Laptop Fix Hub: turned off':lastErr?'Laptop Fix Hub: problem · '+lastErr:lastOk?'Laptop Fix Hub: in step '+new Date(lastOk).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'Laptop Fix Hub: on';}
-  $('fxKey').onclick=()=>{const c=cfg();
-    if(!c.token){const t=prompt('Paste the GitHub key for the private mailbox (surestake707-sync). It stays only on this phone:');if(!t||!t.trim())return;
+  $('fxKey').onclick=async()=>{const c=cfg();
+    if(!c.token){const t=await askName('Laptop sync key','Paste the GitHub key for the private mailbox (surestake707-sync). It stays only on this phone.','','Connect','password');if(!t||!t.trim())return;
       try{localStorage.setItem('fixhub_sync',JSON.stringify({repo:REPO,token:t.trim(),on:true}));}catch(e){}run();return;}
-    if(confirm(c.on?'Laptop sync is on. Sync now? (Cancel = turn it off)':'Laptop sync is off. Turn it on?')){if(!c.on){let a={};try{a=JSON.parse(localStorage.getItem('fixhub_sync')||'{}');}catch(e){}a.on=true;localStorage.setItem('fixhub_sync',JSON.stringify(a));}run();}
+    if(await ask(c.on?'Laptop sync is on':'Laptop sync is off',c.on?'Sync now? Cancel turns it off.':'Turn it on?',c.on?'Sync now':'Turn on')){if(!c.on){let a={};try{a=JSON.parse(localStorage.getItem('fixhub_sync')||'{}');}catch(e){}a.on=true;localStorage.setItem('fixhub_sync',JSON.stringify(a));}run();}
     else if(c.on){let a={};try{a=JSON.parse(localStorage.getItem('fixhub_sync')||'{}');}catch(e){}a.on=false;localStorage.setItem('fixhub_sync',JSON.stringify(a));syncLine();}};
   setInterval(()=>{if(!document.hidden)run();},20000);   /* 1.4: every 20 s */
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(run,2000);});
@@ -2933,13 +3071,14 @@ function v26SetProfile(e){
   r.onload=async()=>{try{const s=await shrink(r.result,320,0.8);if(!s)throw 0;localStorage.setItem('plv_profile',s);v26ShowProfile();toast('Profile picture saved');}catch(x){toast('That photo could not be saved');}};
   r.readAsDataURL(f);
 }
-function v26RmProfile(){if(!confirm('Remove your profile picture?'))return;try{localStorage.removeItem('plv_profile');}catch(e){}v26ShowProfile();toast('Profile picture removed');}
+async function v26RmProfile(){if(!await ask('Remove your profile picture?','','Remove',{red:1}))return;try{localStorage.removeItem('plv_profile');}catch(e){}v26ShowProfile();toast('Profile picture removed');}
 try{v26ShowProfile();}catch(e){}
 /* Backup card: remembers the day you last downloaded a backup (own key, plv_lastbackup) */
 function v26Bk(){const el=document.getElementById('v26Bk');if(!el)return;let d='';try{d=localStorage.getItem('plv_lastbackup')||'';}catch(e){}
-  if(!d){el.textContent='Never downloaded';el.style.color='#FBBF24';return;}
-  const days=Math.max(0,Math.round((dayNum(Date.now())-dayNum(+d))/86400000));el.style.color=days>7?'#FBBF24':'';
-  el.textContent='Last download: '+(days<1?'today':days===1?'yesterday':days+' days ago');}
+  const dt=document.getElementById('bkDot');
+  if(!d){el.textContent='Never downloaded';el.style.color='#FBBF24';if(dt)dt.style.background='#FBBF24';return;}
+  const days=Math.max(0,Math.round((dayNum(Date.now())-dayNum(+d))/86400000));el.style.color=days>7?'#FBBF24':'';if(dt)dt.style.background=days>7?'#FBBF24':'#22C55E';
+  el.textContent='Last backup '+(days<1?'today':days===1?'yesterday':days+' days ago');}
 (function(){const ex=exportData;exportData=async function(){if(Date.now()-BKT<1500)return;const r=await ex.apply(this,arguments);try{localStorage.setItem('plv_lastbackup',String(Date.now()));}catch(e){}v26Bk();return r;};})();
 v26Bk();
 </script>
